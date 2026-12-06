@@ -3349,6 +3349,40 @@
       .mt-kartu .mt-chips { grid-template-columns:1fr; }
       .kb-utama .kb-no { margin-top:9px; }
     }
+
+    /* angka tahap tugas di label tugas (Manajemen Tugas & pop-up) */
+    .mt-tt { flex:0 0 auto; display:inline-grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:5px;
+      font-family:var(--font-mono); font-size:10.5px; font-weight:800; line-height:1; background:var(--aksen-soft); color:var(--aksen); border:1px solid var(--aksen-border); }
+
+    /* baris Papan Progres bisa diklik */
+    .pg-baris-klik { cursor:pointer; transition:background .12s ease; }
+    .pg-baris-klik:hover, .pg-baris-klik:focus-visible { background:var(--aksen-soft); outline:none; }
+
+    /* pop-up tugas anggota */
+    .pg-anggota-modal { width:min(980px, 100%); padding:20px 22px; }
+    .pg-am-kepala { display:flex; align-items:center; gap:12px; }
+    .pg-am-nama { flex:1; min-width:0; }
+    .pg-am-nama h2 { margin:0; font-size:18px; text-transform:uppercase; color:var(--teks); }
+    .pg-am-nama small { color:var(--redup); font-size:12.5px; font-weight:600; }
+    .pg-am-tutup { width:34px; height:34px; border-radius:10px; border:1px solid var(--garis); background:var(--panel2); color:var(--teks); font-size:20px; line-height:1; cursor:pointer; }
+    .pg-am-tutup:hover { border-color:var(--merah); color:var(--merah); }
+    .pg-am-progres { margin:12px 0 0; max-width:none; }
+    .mt-kartu.mt-kartu-polos { border:0; box-shadow:none; padding:0; background:transparent; }
+    .mt-kartu.mt-kartu-polos::before { display:none; }
+    .mt-kartu.mt-kartu-polos:hover { box-shadow:none; }
+    .pg-am-aksi { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+
+    /* pilihan tahap tugas di dashboard */
+    .dash-tahap-pilih { display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .dtp-label { font-size:12px; font-weight:700; color:var(--redup); margin-right:2px; }
+    .dtp-btn { display:inline-flex; align-items:center; gap:4px; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--garis);
+      background:var(--panel); color:var(--redup); font-size:12px; font-weight:800; cursor:pointer; transition:all .15s ease; }
+    .dtp-btn i { font-style:normal; font-size:11px; display:none; }
+    .dtp-btn.aktif { background:var(--aksen); border-color:var(--aksen); color:var(--aksen-teks, #fff); }
+    .dtp-btn.aktif i { display:inline; }
+    .dtp-btn:hover:not(.aktif) { border-color:var(--aksen); color:var(--aksen); }
+    .slot-tahap-daftar { display:flex; flex-direction:column; gap:6px; }
+    .slot-tahap-daftar .task-label { margin-bottom:0; }
 </style>
 <style id="mobile-input-standalone-page">
   @media (max-width: 768px) {
@@ -4354,6 +4388,7 @@
         <section class="dashboard-tasks">
           <div class="dashboard-task-heading">
             <h2>Tugas Anggota Labsoma</h2>
+            <div class="dash-tahap-pilih" id="pilihTahapDashboard" role="group" aria-label="Tahap tugas yang ditampilkan"></div>
             <span class="slot-legenda" id="legendaSlotDashboard" hidden><span><i style="background:var(--hijau)"></i>Selesai</span><span><i style="background:var(--kuning)"></i>Berjalan</span><span><i style="background:var(--merah)"></i>Belum/Telat</span><span><i style="background:var(--biru)"></i>Akan datang</span><span><i style="background:transparent;border:1px dashed var(--redup)"></i>Dibebaskan</span></span>
             <div class="pager" id="pagerDashboard"></div>
           </div>
@@ -5081,6 +5116,11 @@
       </section>
 
       <!-- MODAL PENGGUNA -->
+      <!-- Pop-up daftar tugas anggota (dari Papan Progres di menu Progres & Grafik) -->
+      <div class="modal-overlay" id="anggotaPgOverlay" hidden>
+        <div class="modal pg-anggota-modal" role="dialog" aria-modal="true" aria-labelledby="anggotaPgJudul" id="anggotaPgIsi"></div>
+      </div>
+
       <div class="modal-overlay" id="penggunaOverlay" hidden>
         <form class="modal" id="formPengguna">
           <h2 id="judulFormPengguna">Tambah Pengguna</h2>
@@ -7243,7 +7283,8 @@
       let aktif = button.dataset.page === nama &&
         (nama !== 'inputNilai' || button.dataset.inputTab === halamanInputNilaiTerpilih);
       if (aktif && nama === 'dashboard' && button.dataset.dashView) {
-        aktif = (button.dataset.dashView === tampilanDashboardAktif);
+        // (perbaikan: variabel ini tidak pernah dibuat sehingga membuka Dashboard memicu error)
+        aktif = (typeof tampilanDashboardAktif === 'undefined') || button.dataset.dashView === tampilanDashboardAktif;
       }
       button.classList.toggle('active', aktif);
     });
@@ -8854,7 +8895,7 @@
         const angka = function (v, warna) { return `<td style="text-align:center; font-family:var(--font-mono); ${v > 0 && warna ? 'color:' + warna + '; font-weight:700;' : 'color:var(--teks-muted);'}">${v}</td>`; };
         memberTbody.innerHTML = list.map(function (a, idx) {
           const lengkap = a.selesai === a.total && a.total > 0;
-          return `<tr>
+          return `<tr class="pg-baris-klik" data-pg-anggota="${aman(a.nama)}" tabindex="0" title="Klik untuk melihat daftar tugas ${aman(a.nama)}">
             <td style="text-align:center; font-family:var(--font-mono); color:var(--teks-muted);">${idx + 1}</td>
             <td style="font-weight:700;">${aman(a.nama)}</td>
             <td style="text-align:center; font-family:var(--font-mono);">${a.total}</td>
@@ -8898,6 +8939,70 @@
     filterHalamanTahapTugas = 0;
     terapkanFilterProgresHalaman();
   }
+
+
+  // ===== Pop-up daftar tugas anggota (klik baris di Papan Progres) =====
+  // Isinya sama dengan kartu anggota di Manajemen Tugas, mengikuti filter yang sedang dipilih di Progres & Grafik.
+  function bukaPopupAnggotaPg(nama) {
+    const overlay = document.getElementById('anggotaPgOverlay');
+    const isi = document.getElementById('anggotaPgIsi');
+    if (!overlay || !isi || !dataAplikasiTersimpan) return;
+    let milik = kelompokPenugasan(dataAplikasiTersimpan).filter(function(g) { return norm(g.nama) === norm(nama); });
+    if (filterHalamanTahap) milik = milik.filter(function(g) { return normTeksPg(g.tahapUjian) === filterHalamanTahap; });
+    if (filterHalamanTingkat) milik = milik.filter(function(g) { return normTeksPg(g.tingkat) === filterHalamanTingkat; });
+    if (filterHalamanMadrasah) milik = milik.filter(function(g) { return normTeksPg(g.madrasah) === filterHalamanMadrasah; });
+    if (filterHalamanTahapTugas) milik = milik.filter(function(g) { return Number(g.tahapTugas) === filterHalamanTahapTugas; });
+    milik.sort(function(a, b) {
+      return (Number(a.tahapTugas) || 99) - (Number(b.tahapTugas) || 99) || urutTahap(normTahap(a.tahapUjian), normTahap(b.tahapUjian));
+    });
+    const sel = milik.reduce(function(a, g) { return a + g.selesaiN; }, 0);
+    const tot = milik.reduce(function(a, g) { return a + g.total; }, 0);
+    const pct = tot ? Math.round(sel / tot * 100) : 0;
+    const filterAktif = teksFilterAktifPg().filter(function(t) { return t.indexOf('Status:') !== 0; });
+    const admin = document.body.dataset.peran === 'ADMIN';
+    isi.innerHTML =
+      '<div class="pg-am-kepala">' +
+        '<div class="kb-avatar" style="background:' + warnaInisialKB(nama) + '">' + aman(inisialNamaKB(nama)) + '</div>' +
+        '<div class="pg-am-nama"><h2 id="anggotaPgJudul">' + aman(nama) + '</h2>' +
+          '<small>' + milik.length + ' tugas · ' + sel + '/' + tot + ' selesai' + (filterAktif.length ? ' · ' + aman(filterAktif.join(' · ')) : '') + '</small></div>' +
+        '<button type="button" class="pg-am-tutup" data-tutup-pg-anggota aria-label="Tutup">×</button>' +
+      '</div>' +
+      '<div class="mt-kartu-progres pg-am-progres"><div class="mt-kartu-bar"><i style="width:' + pct + '%"></i></div><b>' + (tot ? pct + '%' : '—') + '</b></div>' +
+      '<div class="mt-kartu mt-kartu-polos">' + (milik.length
+        ? '<div class="mt-chips">' + milik.map(function(g) { return chipTugasHtml(g, -1, true); }).join('') + '</div>'
+        : '<div class="kb-kosong kecil">Tidak ada tugas yang sesuai filter.</div>') + '</div>' +
+      '<div class="modal-actions pg-am-aksi">' +
+        (admin ? '<button type="button" class="button secondary" data-pg-ke-manajemen="' + aman(nama) + '">Buka di Manajemen Tugas</button>' : '') +
+        '<button type="button" class="button" data-tutup-pg-anggota>Tutup</button>' +
+      '</div>';
+    overlay.hidden = false;
+    const tombol = isi.querySelector('.pg-am-tutup');
+    if (tombol) tombol.focus();
+  }
+  function tutupPopupAnggotaPg() {
+    const overlay = document.getElementById('anggotaPgOverlay');
+    if (overlay) overlay.hidden = true;
+  }
+  document.addEventListener('click', function(event) {
+    const baris = event.target.closest('[data-pg-anggota]');
+    if (baris) { bukaPopupAnggotaPg(baris.dataset.pgAnggota); return; }
+    if (event.target.closest('[data-tutup-pg-anggota]') || event.target.id === 'anggotaPgOverlay') { tutupPopupAnggotaPg(); return; }
+    const keMt = event.target.closest('[data-pg-ke-manajemen]');
+    if (keMt) {
+      tutupPopupAnggotaPg();
+      bukaHalaman('manajemenTugas');
+      const cari = document.getElementById('mtCari');
+      if (cari) { cari.value = keMt.dataset.pgKeManajemen; if (typeof renderManajemenTugas === 'function') renderManajemenTugas(); }
+    }
+  });
+  document.addEventListener('keydown', function(event) {
+    const overlay = document.getElementById('anggotaPgOverlay');
+    if (event.key === 'Escape' && overlay && !overlay.hidden) { tutupPopupAnggotaPg(); return; }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches && event.target.matches('[data-pg-anggota]')) {
+      event.preventDefault();
+      bukaPopupAnggotaPg(event.target.dataset.pgAnggota);
+    }
+  });
 
   // ---------- CETAK LAPORAN PROGRES (sesuai filter yang sedang dipilih) ----------
   function cetakProgresHalaman() {
@@ -9021,17 +9126,71 @@
     if (sama >= a.length) return b.join(' ');                           // tanggal sama
     return a.slice(0, a.length - sama).join(' ') + '–' + b.join(' ');
   }
-  // Kartu anggota: nomor tugas tahap berjalan (milik semua tugas) berwarna menurut banyaknya tugas selesai.
+  // Tahap tugas yang ditampilkan di dashboard: pilihan (centang) tersimpan di perangkat ini.
+  // Kosong = otomatis (tahap tugas yang sedang berjalan menurut menu Tanggal Tugas).
+  const KUNCI_TAHAP_DASHBOARD = 'labsomaTahapDashboard';
+  function bacaTahapDashboard() {
+    try { return (JSON.parse(localStorage.getItem(KUNCI_TAHAP_DASHBOARD) || '[]') || []).map(Number).filter(Boolean); }
+    catch (e) { return []; }
+  }
+  function simpanTahapDashboard(daftar) {
+    try { localStorage.setItem(KUNCI_TAHAP_DASHBOARD, JSON.stringify(daftar)); } catch (e) {}
+  }
+  function tahapDashboardDipakai() {
+    const ada = tahapTugasTersedia();
+    const pilih = bacaTahapDashboard().filter(function(t) { return ada.indexOf(t) >= 0; });
+    if (pilih.length) return pilih.sort(function(a, b) { return a - b; });
+    const jalan = tahapTugasBerjalan();
+    return jalan ? [jalan] : [];
+  }
+  function tahapTugasTersedia() {
+    const ada = {};
+    ((dataAplikasiTersimpan || {}).semuaTugas || []).forEach(function(x) { const t = Number(x.tahapTugas); if (t) ada[t] = true; });
+    return Object.keys(ada).map(Number).sort(function(a, b) { return a - b; });
+  }
+  function gambarPilihTahapDashboard() {
+    const wadah = document.getElementById('pilihTahapDashboard');
+    if (!wadah) return;
+    const ada = tahapTugasTersedia();
+    if (!ada.length) { wadah.innerHTML = ''; return; }
+    const pilih = bacaTahapDashboard().filter(function(t) { return ada.indexOf(t) >= 0; });
+    const jalan = tahapTugasBerjalan();
+    wadah.innerHTML = '<span class="dtp-label">Tahap:</span>' +
+      '<button type="button" class="dtp-btn' + (pilih.length ? '' : ' aktif') + '" data-tahap-dashboard="auto" aria-pressed="' + !pilih.length + '" title="Ikuti tahap tugas yang sedang berjalan (menu Tanggal Tugas)">Berjalan' + (jalan ? ' (' + jalan + ')' : '') + '</button>' +
+      ada.map(function(t) {
+        const aktif = pilih.indexOf(t) >= 0;
+        return '<button type="button" class="dtp-btn' + (aktif ? ' aktif' : '') + '" data-tahap-dashboard="' + t + '" aria-pressed="' + aktif + '" title="Centang untuk menampilkan Tahap Tugas ' + t + '">' +
+          '<i aria-hidden="true">' + (aktif ? '✓' : '') + '</i>' + t + '</button>';
+      }).join('');
+  }
+  document.addEventListener('click', function(event) {
+    const b = event.target.closest('[data-tahap-dashboard]');
+    if (!b) return;
+    let pilih = bacaTahapDashboard();
+    if (b.dataset.tahapDashboard === 'auto') pilih = [];
+    else {
+      const t = Number(b.dataset.tahapDashboard);
+      pilih = pilih.indexOf(t) >= 0 ? pilih.filter(function(x) { return x !== t; }) : pilih.concat(t);
+    }
+    simpanTahapDashboard(pilih);
+    halamanAnggota = 0;
+    if (dataDashboardTersimpan) { tampilkanHalamanAnggotaDashboard(dataDashboardTersimpan); mulaiRotasiAnggotaDashboard(dataDashboardTersimpan); }
+  });
+
+  // Kartu anggota: nomor tugas per tahap tugas yang dipilih, berwarna menurut banyaknya tugas selesai.
   function anggotaDashboardBernomor() {
     const d = dataAplikasiTersimpan || {};
-    const tahap = tahapTugasBerjalan();
-    if (!tahap) return null;
+    const daftarTahap = tahapDashboardDipakai();
+    if (!daftarTahap.length) return null;
     const nama = {};
-    (d.semuaTugas || []).forEach(function(x) { if (Number(x.tahapTugas) === tahap) nama[norm(x.nama)] = x.nama; });
+    (d.semuaTugas || []).forEach(function(x) { if (daftarTahap.indexOf(Number(x.tahapTugas)) >= 0) nama[norm(x.nama)] = x.nama; });
     const hasil = Object.keys(nama).map(function(k) {
-      const p = progresNomor(nama[k], tahap);
-      const n = function(st) { return p.nomor.filter(function(t) { return t.status === st; }).length; };
-      return { nama: nama[k], tahap: 'Tahap Tugas ' + tahap, tahapAngka: tahap, total: p.total, daftarTugas: p.nomor, selesai: n('Selesai'), proses: n('Berjalan'), telat: n('Terlambat'), bernomor: true };
+      const baris = daftarTahap.map(function(t) { return progresNomor(nama[k], t); }).filter(function(p) { return p.punyaTugas; });
+      const semua = [].concat.apply([], baris.map(function(p) { return p.nomor; }));
+      const n = function(st) { return semua.filter(function(t) { return t.status === st; }).length; };
+      const p0 = baris[0];
+      return { nama: nama[k], tahap: 'Tahap Tugas ' + p0.tahap, tahapAngka: p0.tahap, total: p0.total, daftarTugas: p0.nomor, baris: baris,
+        selesai: n('Selesai'), proses: n('Berjalan'), telat: n('Terlambat'), bernomor: true };
     }).sort(function(a, b) { return String(a.nama).localeCompare(String(b.nama), 'id'); });
     return hasil.length ? hasil : null;
   }
@@ -9039,6 +9198,7 @@
   function tampilkanHalamanAnggotaDashboard(data) {
     const dataAktif = data || dataDashboardTersimpan;
     if (!dataAktif) return;
+    gambarPilihTahapDashboard();
     const bernomor = anggotaDashboardBernomor();
     const anggota = bernomor || dataAktif.anggota || [];
     const legenda = document.getElementById('legendaSlotDashboard');
@@ -9063,17 +9223,20 @@
     } else {
       wadah.innerHTML = terlihat.map(function(orang, indeks) {
         if (orang.bernomor) {
-          const angka = angkaNomorHtml(orang.daftarTugas, { nama: orang.nama, tahap: orang.tahapAngka });
-          const jalan = orang.daftarTugas.filter(function(t) { return t.status === 'Berjalan'; })[0];
-          const telat = orang.daftarTugas.filter(function(t) { return t.status === 'Terlambat'; }).length;
+          const baris = orang.baris || [{ tahap: orang.tahapAngka, total: orang.total, nomor: orang.daftarTugas }];
+          const isiTahap = baris.map(function(p) {
+            return '<div class="task-label">Tahap Tugas ' + p.tahap + ' · ' + p.total + ' tugas</div>' +
+              angkaNomorHtml(p.nomor, { nama: orang.nama, tahap: p.tahap });
+          }).join('');
+          let jalan = null, tahapJalan = 0;
+          baris.some(function(p) { jalan = p.nomor.filter(function(t) { return t.status === 'Berjalan'; })[0]; tahapJalan = p.tahap; return !!jalan; });
           const info = jalan
-            ? '<div class="slot-jalan">Berjalan: <b>Tugas ' + jalan.ke + '</b> · ' + rentangTanggalRingkas(jalan.mulai, jalan.selesai) + '</div>'
+            ? '<div class="slot-jalan">Berjalan: <b>' + (baris.length > 1 ? 'Tahap ' + tahapJalan + ' · ' : '') + 'Tugas ' + jalan.ke + '</b> · ' + rentangTanggalRingkas(jalan.mulai, jalan.selesai) + '</div>'
             : '<div class="slot-jalan kosong">Tidak ada tugas yang sedang berjalan</div>';
           return `
-          <article class="member-card slot-card ${telat > 0 ? 'ada-tugas-telat' : ''}">
+          <article class="member-card slot-card ${orang.telat > 0 ? 'ada-tugas-telat' : ''}">
             <div class="member-name"><span class="list-index">${awal + indeks + 1}</span>${aman(orang.nama)}</div>
-            <div class="task-label">${aman(orang.tahap)} · ${orang.total} tugas</div>
-            ${angka}
+            <div class="slot-tahap-daftar">${isiTahap}</div>
             ${info}
           </article>`;
         }
@@ -12504,7 +12667,7 @@
     return hasil.sort(function(a, b) { return a.localeCompare(b, 'id'); });
   }
 
-  function chipTugasHtml(g, indeks) {
+  function chipTugasHtml(g, indeks, bacaSaja) {
     const kls = g.persen === 100 ? 'p100' : g.persen === 0 ? 'p0' : 'pmid';
     function tag(x, nama) {
       return x ? '<span class="mt-tag' + (selesaiItem(x) ? ' ok' : '') + '">' + nama + (selesaiItem(x) ? ' ✓' : '') + '</span>' : '';
@@ -12513,9 +12676,11 @@
                     ' · Koreksi Ujian: ' + (g.ujian ? (selesaiItem(g.ujian) ? 'Selesai' : 'Belum') : 'tidak ada') +
                     ' · ' + formatTanggal(g.mulai) + ' – ' + formatTanggal(g.selesai);
     return '<div class="mt-chip ' + kls + '" title="' + aman(rincian) + '">' +
-      '<div class="mt-chip-top"><span class="mt-chip-judul">' + aman(labelTugasChip(g)) + '</span>' +
+      '<div class="mt-chip-top">' +
+      (Number(g.tahapTugas) ? '<span class="mt-tt" title="Tahap Tugas ' + Number(g.tahapTugas) + '">' + Number(g.tahapTugas) + '</span>' : '') +
+      '<span class="mt-chip-judul">' + aman(labelTugasChip(g)) + '</span>' +
       '<span class="mt-pct ' + kls + '">' + g.persen + '%</span>' +
-      '<button type="button" class="mt-x" data-mt-hapus="' + indeks + '" title="Hapus tugas" aria-label="Hapus tugas">×</button></div>' +
+      (bacaSaja ? '' : '<button type="button" class="mt-x" data-mt-hapus="' + indeks + '" title="Hapus tugas" aria-label="Hapus tugas">×</button>') + '</div>' +
       '<div class="mt-chip-sub"><span>' + aman([g.tahapUjian, g.tingkat, g.madrasah].filter(Boolean).join(' · ') || '—') + '</span>' + tag(g.soal, 'Soal') + tag(g.ujian, 'Ujian') + '</div>' +
       '</div>';
   }
