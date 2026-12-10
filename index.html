@@ -3383,6 +3383,75 @@
     .dtp-btn:hover:not(.aktif) { border-color:var(--aksen); color:var(--aksen); }
     .slot-tahap-daftar { display:flex; flex-direction:column; gap:6px; }
     .slot-tahap-daftar .task-label { margin-bottom:0; }
+
+    /* ===== MENU HP (pengganti sidebar di layar HP) ===== */
+    .mh-wrap { max-width: 560px; margin: 0 auto; display: grid; gap: 14px; }
+    .mh-kepala { position: relative; overflow: hidden; padding: 18px 18px 14px; border-radius: 20px; color: #fff;
+      background: linear-gradient(140deg, #0f5f63 0%, #14797d 55%, #1a9a95 100%);
+      background: linear-gradient(140deg, color-mix(in srgb, var(--aksen) 45%, #041a1d) 0%, color-mix(in srgb, var(--aksen) 72%, #041a1d) 58%, color-mix(in srgb, var(--aksen) 90%, #041a1d) 100%);
+      box-shadow: var(--bayangan-sm);
+      --lg-tepi: #ffffff; --lg-garis: color-mix(in srgb, var(--aksen) 55%, #041a1d); --lg-emas: #fde68a; --lg-1: #fde68a; --lg-2: rgba(255,255,255,.55);
+      --lg-kertas: #ffffff; --lg-cair: #fde68a; --lg-lensa: rgba(0,0,0,.28); --lg-pena: color-mix(in srgb, var(--aksen) 40%, #02100f); }
+    .mh-kepala::after { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.07); pointer-events: none; }
+    .mh-kepala-atas { display: flex; align-items: center; justify-content: space-between; }
+    .mh-merek { font-size: 19px; font-weight: 900; letter-spacing: .06em; line-height: 1.1; color: #fde68a; }
+    .mh-kepala-atas { align-items: flex-start; }
+    .mh-merek { margin-top: 4px; }
+    .mh-merek-ikon { position: relative; z-index: 1; margin: -4px -4px -18px 0; }
+    .mh-merek-ikon .logo-labsoma { display: block; width: 104px; height: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,.18)); }
+    .mh-salam { max-width: calc(100% - 90px); }
+    /* logo di kartu masuk: warna mengikuti tema */
+    .logo-masuk { display: flex; justify-content: center; margin: 2px 0 6px; }
+    .logo-masuk .logo-labsoma { width: 150px; height: auto;
+      --lg-tepi: var(--teks); --lg-garis: var(--aksen); --lg-emas: #d4a72c; --lg-1: var(--aksen); --lg-2: var(--aksen);
+      --lg-kertas: var(--panel); --lg-cair: var(--aksen); --lg-lensa: var(--panel); --lg-pena: var(--teks); }
+    .mh-salam { margin: 10px 0 6px; font-size: 21px; line-height: 1.25; font-weight: 800; color: #fff; }
+    .mh-peran { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 12px; font-weight: 700; color: rgba(255,255,255,.92); }
+    .mh-peran:empty { display: none; }
+    .mh-aksi { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 6px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); }
+    .mh-aksi-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 0; border-radius: 12px;
+      background: rgba(255,255,255,.12); color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: background .15s ease; }
+    .mh-aksi-btn:hover, .mh-aksi-btn:active { background: rgba(255,255,255,.22); }
+    .mh-aksi-btn svg { width: 19px; height: 19px; stroke: currentColor; }
+    .mh-aksi-btn em { position: absolute; top: 3px; right: calc(50% - 22px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+      background: #f59e0b; color: #fff; font-style: normal; font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center; }
+    .mh-aksi-btn.bahaya em { background: #dc2626; }
+    .mh-kartu { padding: 6px 14px 14px; border-radius: 20px; background: var(--panel); border: 1px solid var(--garis); box-shadow: var(--bayangan-sm); }
+    .mh-grup + .mh-grup { border-top: 1px dashed var(--garis); }
+    .mh-grup h3 { margin: 12px 2px 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--redup); }
+    .mh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 4px; }
+    .mh-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; padding: 11px 12px;
+      border-radius: 14px; border: 1px solid var(--garis); background: var(--panel2); color: var(--teks); text-align: left; cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease; }
+    .mh-tile:hover, .mh-tile:active { border-color: var(--aksen); background: var(--aksen-soft); }
+    .mh-tile:active { transform: scale(.98); }
+    .mh-ikon { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 9px; background: var(--aksen-soft); border: 1px solid var(--aksen-border); }
+    .mh-ikon svg { width: 17px; height: 17px; stroke: var(--aksen); }
+    .mh-tile b { max-width: 100%; font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--teks); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mh-tile small { max-width: 100%; font-size: 11.5px; color: var(--redup); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mh-hitung { position: absolute; top: 9px; right: 9px; min-width: 22px; padding: 2px 7px; border-radius: 999px; background: #d97706; color: #fff;
+      font-style: normal; font-size: 11px; font-weight: 800; text-align: center; }
+    .menu-lencana { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: #f59e0b; color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; }
+    .menu-lencana.bahaya { background: #dc2626; }
+    .menu-lencana[hidden] { display: none !important; }
+    #tombolBukaDrawerMenu { position: relative; }
+    @media (max-width: 768px) {
+      /* Admin di HP: tema & lonceng pindah ke halaman Menu, tidak lagi mengambang */
+      body[data-peran] #themeToggle,
+      body[data-peran] #labsomaNoticeButton,
+      body[data-peran="ADMIN"] #sidebarToggle { display: none !important; }
+      body[data-peran] #sidebarToggle { display: none !important; }
+      body[data-peran="ADMIN"] .main > .topbar:not(:has(#tombolKembaliMobile.tampil)),
+      body[data-peran="KOREKTOR"] .main > .topbar:not(:has(#tombolKembaliMobile.tampil)),
+      body[data-peran="SONIK"] .main > .topbar { display: none; }
+      body[data-peran] .main > .topbar { border-bottom: 0; }
+      .sonik-nav button { position: relative; }
+    }
+    body[data-peran="SONIK"] .sonik-salam { display: none !important; }
+    /* Progres & Grafik hanya untuk Admin & Korektor (Sonik tidak melihatnya di sidebar maupun Menu) */
+    body[data-peran="SONIK"] #sidebarNavProgres { display: none !important; }
 </style>
 <style id="mobile-input-standalone-page">
   @media (max-width: 768px) {
@@ -4932,7 +5001,7 @@
       <!-- PAGE HUB: DOKUMEN (Korektor, HP) -->
       <section class="page" id="page-hubDokumen">
         <h1 class="page-heading">Dokumen</h1>
-        <p class="subheading">Rujukan tipe soal dan batas pelajaran.</p>
+        <p class="subheading">Rujukan tipe soal, batas pelajaran, dan data materi.</p>
         <div class="hub-grid">
           <button class="hub-button" data-goto="tipeSoal">
             <span class="hub-icon-box">
@@ -4945,6 +5014,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             </span>
             <span><strong>Batas Pelajaran</strong><small>Batas materi pelajaran per-IMDA</small></span>
+          </button>
+          <button class="hub-button" data-goto="dataMateri">
+            <span class="hub-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span><strong>Data Materi</strong><small>Bahan ajar dan materi pelajaran</small></span>
           </button>
         </div>
       </section>
@@ -5144,6 +5217,22 @@
       </div>
 
       <!-- PAGE: PENGUMUMAN -->
+      <!-- PAGE: MENU (HP) — pengganti sidebar di layar HP -->
+      <section class="page" id="page-menuHp">
+        <div class="mh-wrap">
+          <header class="mh-kepala">
+            <div class="mh-kepala-atas">
+              <span class="mh-merek">LABSOMA PPS</span>
+              <span class="mh-merek-ikon"><svg class="logo-labsoma" viewBox="0 0 122 70" fill="none" stroke="var(--lg-tepi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Logo Labsoma"><rect x="13" y="4" width="22" height="6.5" rx="3.2" fill="none"/><path d="M9.6 47 Q16 43 23 47 T38.6 47 L42 55.5 A6.2 6.2 0 0 1 36.4 64 H11.6 A6.2 6.2 0 0 1 6 55.5 Z" fill="var(--lg-cair)" stroke="none"/><path d="M18.5 10.5 V24 L6 55.5 A6.2 6.2 0 0 0 11.6 64 H36.4 A6.2 6.2 0 0 0 42 55.5 L29.5 24 V10.5" fill="none"/><circle cx="22" cy="17" r="1.8" fill="var(--lg-tepi)" stroke="none"/><circle cx="26.5" cy="27" r="2.4" fill="var(--lg-tepi)" stroke="none"/><circle cx="21" cy="35" r="1.8" fill="var(--lg-tepi)" stroke="none"/><circle cx="14" cy="56" r="2" fill="var(--lg-kertas)" stroke="none"/><circle cx="20" cy="59.5" r="1.4" fill="var(--lg-kertas)" stroke="none"/><line x1="45" y1="55" x2="51.5" y2="62" stroke="var(--lg-pena)" stroke-width="5.2"/><circle cx="38" cy="48" r="9.2" fill="var(--lg-lensa)" stroke="var(--lg-pena)" stroke-width="3.4"/><path d="M39 42.5 a5.5 5.5 0 0 1 4.5 4.5" stroke="var(--lg-tepi)" stroke-width="1.6"/><g stroke="var(--lg-tepi)" stroke-width="2"><polygon points="57.0,52.0 91.0,66.0 117.0,46.0 83.0,32.0" fill="var(--lg-2)"/><polygon points="57.0,48.0 91.0,62.0 117.0,42.0 83.0,28.0" fill="var(--lg-kertas)"/><polygon points="57.0,44.0 91.0,58.0 117.0,38.0 83.0,24.0" fill="var(--lg-1)"/><polygon points="57.0,40.0 91.0,54.0 117.0,34.0 83.0,20.0" fill="var(--lg-kertas)"/></g><line x1="93.6" y1="29.9" x2="102.8" y2="33.7" stroke="var(--lg-emas)" stroke-width="3"/><line x1="83.8" y1="31.4" x2="100.2" y2="38.1" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="80.4" y1="34.9" x2="94.6" y2="40.8" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="77.6" y1="38.6" x2="87.8" y2="42.8" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="68.9" y1="39.7" x2="77.7" y2="43.3" stroke="var(--lg-garis)" stroke-width="2.6"/><path d="M74.1 31.7l2.2 2 4-3.6" stroke="var(--lg-emas)" stroke-width="2"/><polygon points="66.5,35.9 69.9,37.3 73.0,34.9 69.6,33.5" fill="var(--lg-garis)"/><path d="M88.3 47.3l1.4 3 3.2.3-2.4 2.1.8 3.1-3-1.7-3 1.7.8-3.1-2.4-2.1 3.2-.3z" fill="var(--lg-emas)" stroke="none"/><g transform="translate(112 4) rotate(38)"><rect x="-3.6" y="0" width="7.2" height="21" rx="3.4" fill="var(--lg-pena)" stroke="var(--lg-tepi)" stroke-width="1.6"/><rect x="-3.6" y="15" width="7.2" height="2.4" fill="var(--lg-emas)" stroke="none"/><line x1="3.8" y1="2" x2="3.8" y2="11" stroke="var(--lg-tepi)" stroke-width="1.6"/><path d="M-3.4 21 L0 30 L3.4 21 Z" fill="var(--lg-emas)" stroke="var(--lg-tepi)" stroke-width="1.4" stroke-linejoin="round"/><line x1="0" y1="23.5" x2="0" y2="28" stroke="var(--lg-tepi)" stroke-width="1"/></g></svg></span>
+            </div>
+            <h2 class="mh-salam" id="mhSalam"></h2>
+            <p class="mh-peran" id="mhPeran">Laboratorium Soal-soal Madrasah</p>
+            <div class="mh-aksi" id="mhAksiCepat"></div>
+          </header>
+          <div class="mh-kartu" id="mhDaftar"></div>
+        </div>
+      </section>
+
       <section class="page" id="page-pengumuman">
         <div class="announcement-layout">
           <section class="card announcement-content">
@@ -5496,6 +5585,7 @@
       <!-- MODAL LOGIN -->
       <div class="modal-overlay" id="loginOverlay" style="background:var(--latar); z-index:2000;" hidden>
         <form class="modal" id="loginForm">
+          <div class="logo-masuk"><svg class="logo-labsoma" viewBox="0 0 122 70" fill="none" stroke="var(--lg-tepi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Logo Labsoma"><rect x="13" y="4" width="22" height="6.5" rx="3.2" fill="none"/><path d="M9.6 47 Q16 43 23 47 T38.6 47 L42 55.5 A6.2 6.2 0 0 1 36.4 64 H11.6 A6.2 6.2 0 0 1 6 55.5 Z" fill="var(--lg-cair)" stroke="none"/><path d="M18.5 10.5 V24 L6 55.5 A6.2 6.2 0 0 0 11.6 64 H36.4 A6.2 6.2 0 0 0 42 55.5 L29.5 24 V10.5" fill="none"/><circle cx="22" cy="17" r="1.8" fill="var(--lg-tepi)" stroke="none"/><circle cx="26.5" cy="27" r="2.4" fill="var(--lg-tepi)" stroke="none"/><circle cx="21" cy="35" r="1.8" fill="var(--lg-tepi)" stroke="none"/><circle cx="14" cy="56" r="2" fill="var(--lg-kertas)" stroke="none"/><circle cx="20" cy="59.5" r="1.4" fill="var(--lg-kertas)" stroke="none"/><line x1="45" y1="55" x2="51.5" y2="62" stroke="var(--lg-pena)" stroke-width="5.2"/><circle cx="38" cy="48" r="9.2" fill="var(--lg-lensa)" stroke="var(--lg-pena)" stroke-width="3.4"/><path d="M39 42.5 a5.5 5.5 0 0 1 4.5 4.5" stroke="var(--lg-tepi)" stroke-width="1.6"/><g stroke="var(--lg-tepi)" stroke-width="2"><polygon points="57.0,52.0 91.0,66.0 117.0,46.0 83.0,32.0" fill="var(--lg-2)"/><polygon points="57.0,48.0 91.0,62.0 117.0,42.0 83.0,28.0" fill="var(--lg-kertas)"/><polygon points="57.0,44.0 91.0,58.0 117.0,38.0 83.0,24.0" fill="var(--lg-1)"/><polygon points="57.0,40.0 91.0,54.0 117.0,34.0 83.0,20.0" fill="var(--lg-kertas)"/></g><line x1="93.6" y1="29.9" x2="102.8" y2="33.7" stroke="var(--lg-emas)" stroke-width="3"/><line x1="83.8" y1="31.4" x2="100.2" y2="38.1" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="80.4" y1="34.9" x2="94.6" y2="40.8" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="77.6" y1="38.6" x2="87.8" y2="42.8" stroke="var(--lg-garis)" stroke-width="2.6"/><line x1="68.9" y1="39.7" x2="77.7" y2="43.3" stroke="var(--lg-garis)" stroke-width="2.6"/><path d="M74.1 31.7l2.2 2 4-3.6" stroke="var(--lg-emas)" stroke-width="2"/><polygon points="66.5,35.9 69.9,37.3 73.0,34.9 69.6,33.5" fill="var(--lg-garis)"/><path d="M88.3 47.3l1.4 3 3.2.3-2.4 2.1.8 3.1-3-1.7-3 1.7.8-3.1-2.4-2.1 3.2-.3z" fill="var(--lg-emas)" stroke="none"/><g transform="translate(112 4) rotate(38)"><rect x="-3.6" y="0" width="7.2" height="21" rx="3.4" fill="var(--lg-pena)" stroke="var(--lg-tepi)" stroke-width="1.6"/><rect x="-3.6" y="15" width="7.2" height="2.4" fill="var(--lg-emas)" stroke="none"/><line x1="3.8" y1="2" x2="3.8" y2="11" stroke="var(--lg-tepi)" stroke-width="1.6"/><path d="M-3.4 21 L0 30 L3.4 21 Z" fill="var(--lg-emas)" stroke="var(--lg-tepi)" stroke-width="1.4" stroke-linejoin="round"/><line x1="0" y1="23.5" x2="0" y2="28" stroke="var(--lg-tepi)" stroke-width="1"/></g></svg></div>
           <h2 style="text-align: center;">LABSOMA PPS</h2>
           <p style="text-align: center;">Selamat Berkhidmah</p>
           <div class="field">
@@ -6130,12 +6220,13 @@
       <span class="nav-label">Kegiatan</span>
     </button>
 
-    <!-- 5. Menu (Buka Drawer Sidebar) -->
-    <button type="button" id="tombolBukaDrawerMenu">
+    <!-- 5. Menu (halaman Menu berbentuk kartu) -->
+    <button type="button" id="tombolBukaDrawerMenu" data-tab="menu">
       <span class="nav-icon-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </span>
       <span class="nav-label">Menu</span>
+      <span class="menu-lencana" id="lencanaMenuHp" hidden></span>
     </button>
   </nav>
 
@@ -6156,14 +6247,15 @@
 
   <!-- MENU BAWAH KOREKTOR (HP), Dashboard di tengah -->
   <nav class="bottom-nav" id="korektorNav" aria-label="Menu korektor">
-    <button type="button" data-tab="tipe">
-      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-      <span class="nav-label">Tipe</span>
+    <button type="button" data-tab="menu">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+      <span class="nav-label">Menu</span>
+      <span class="menu-lencana" hidden></span>
     </button>
 
-    <button type="button" data-tab="batas">
-      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-      <span class="nav-label">Batas Pelajaran</span>
+    <button type="button" data-tab="dokumen">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <span class="nav-label">Dokumen</span>
     </button>
     <button type="button" data-tab="dashboard">
       <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
@@ -6179,7 +6271,7 @@
     </button>
   </nav>
 
-  <!-- NAVIGASI SONIK / ANGGOTA: urutan visual dari KIRI ke KANAN = Tipe, Batas Pelajaran, Dashboard, Input Nilai, Tugas Terkait -->
+  <!-- NAVIGASI SONIK / ANGGOTA: urutan visual dari KIRI ke KANAN = Menu, Dokumen, Dashboard, Input Nilai, Tugas Terkait -->
   <nav class="sonik-nav" id="sonikNav" aria-label="Menu anggota">
     <button type="button" data-page="tugasTerkait">
       <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
@@ -6193,13 +6285,14 @@
       <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
       <span class="nav-label">Dashboard</span>
     </button>
-    <button type="button" data-page="batasPelajaran">
-      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-      <span class="nav-label">Batas Pelajaran</span>
+    <button type="button" data-page="hubDokumen">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <span class="nav-label">Dokumen</span>
     </button>
-    <button type="button" data-page="tipeSoal">
-      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-      <span class="nav-label">Tipe</span>
+    <button type="button" data-page="menuHp">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+      <span class="nav-label">Menu</span>
+      <span class="menu-lencana" hidden></span>
     </button>
   </nav>
 
@@ -6447,6 +6540,175 @@
     tandaiPengumumanDibuka();
     bukaHalaman('pengumuman');
   });
+
+  // ===== MENU HP: semua menu sidebar dalam satu kartu (mengikuti hak akses peran) =====
+  const IKON_MH = {
+    grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    papan: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    orang: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    jam: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+    kalender: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    agenda: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+    rapat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    catatan: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    buku: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    daftar: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    berkas: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+    tambah: '<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',
+    tanggal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    unggah: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 20h14"/>',
+    cetak: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    atur: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    rekap: '<path d="M18 20V10M12 20V4M6 20v-6"/>',
+    satu: '<circle cx="12" cy="12" r="10"/><path d="M10 8l2-1v10"/>',
+    dua: '<circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2L9.5 17h5"/>',
+    tiga: '<circle cx="12" cy="12" r="10"/><path d="M9.5 8h5l-3 4a2.5 2.5 0 1 1-2 4"/>',
+    bersama: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
+    selesai: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>',
+    pensil: '<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+    data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+    pena: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+    hadir: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    pai: '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
+    tautan: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    guru: '<circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>',
+    keluhan: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+    siswa: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    matahari: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+    bulan: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    lonceng: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/>',
+    awas: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    keluar: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>'
+  };
+  function ikonMh(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IKON_MH[k] || IKON_MH.daftar) + '</svg>'; }
+
+  // [halaman, judul, keterangan, ikon, (tab Input Nilai), (id penghitung di sidebar)]
+  const DAFTAR_MENU_HP = [
+    ['Menu Utama', [
+      ['progresGrafik', 'Progres & Grafik', 'Capaian tugas', 'grafik'],
+      ['manajemenTugas', 'Manajemen Tugas', 'Atur tugas anggota', 'papan'],
+      ['pengguna', 'Pengguna', 'Akun & peran', 'orang'],
+      ['riwayat', 'Riwayat', 'Log aktivitas', 'jam']
+    ]],
+    ['Kegiatan', [
+      ['agenda', 'Agenda', 'Acara terjadwal', 'agenda'],
+      ['kalender', 'Kalender', 'Tanggal penting', 'kalender'],
+      ['rapat', 'Rapat', 'Jadwal & notulen', 'rapat'],
+      ['catatan', 'Catatan', 'Catatan pribadi', 'catatan']
+    ]],
+    ['Dokumen', [
+      ['batasPelajaran', 'Batas Pelajaran', 'Cakupan materi', 'buku'],
+      ['tipeSoal', 'Tipe Soal', 'Bentuk soal', 'daftar'],
+      ['dataMateri', 'Data Materi', 'Bahan ajar', 'berkas'],
+      ['tugasTerkait', 'Tugas Terkait', 'Tugas saya', 'papan']
+    ]],
+    ['Pembuatan Soal', [
+      ['tugas', 'Tugas', 'Penugasan soal', 'tambah'],
+      ['tanggalTugas', 'Tanggal Tugas', 'Jadwal tahap', 'tanggal'],
+      ['setorSoal', 'Setor Soal', 'Unggah & unduh', 'unggah'],
+      ['cetakTemplate', 'Cetak Template', 'Lembar & kisi-kisi', 'cetak'],
+      ['mekanismeSoal', 'Mekanisme Soal', 'Komposisi & bobot', 'atur'],
+      ['rekap', 'Rekap', 'Status pembuatan', 'rekap']
+    ]],
+    ['Koreksi Soal', [
+      ['korektor1', 'Korektor 1', 'Pemeriksaan tahap 1', 'satu', null, 'jumlahKorektor1Sidebar'],
+      ['korektor2', 'Korektor 2', 'Pemeriksaan tahap 2', 'dua', null, 'jumlahKorektor2Sidebar'],
+      ['korektor3', 'Korektor 3', 'Pemeriksaan IMNI', 'tiga', null, 'jumlahKorektor3Sidebar'],
+      ['koreksiBersama', 'Koreksi Bersama', 'Pemeriksaan pleno', 'bersama', null, 'jumlahKoreksiBersamaSidebar'],
+      ['finishing', 'Finishing', 'Tahap akhir', 'selesai', null, 'jumlahFinishingSidebar']
+    ]],
+    ['Koreksi Hasil Ujian', [
+      ['tugasUjian', 'Tugas Koreksi', 'Koreksi hasil ujian', 'papan'],
+      ['rekapUjian', 'Rekap Ujian', 'Status koreksi', 'rekap']
+    ]],
+    ['Input Nilai', [
+      ['inputNilai', 'Input Nilai', 'Isi nilai siswa', 'pensil', 'input'],
+      ['inputNilai', 'Guru & Jadwal', 'Pengampu', 'guru', 'admin_guru'],
+      ['inputNilai', 'Tugas Penilaian', 'Pembagian tugas', 'papan', 'admin_tugas'],
+      ['inputNilai', 'Data Fan', 'Mata pelajaran', 'daftar', 'data_fan'],
+      ['inputNilai', 'Cek Alpa', 'Nilai belum masuk', 'awas', 'alpa'],
+      ['inputNilai', 'Data Induk Siswa', 'Daftar siswa', 'siswa', 'siswa'],
+      ['inputNilai', 'Komplain', 'Laporan nilai', 'keluhan', 'komplen'],
+      ['inputNilai', 'Analisa Nilai', 'Sebaran nilai', 'grafik', 'analisa'],
+      ['inputNilai', 'Analisa Soal', 'Kualitas butir', 'pai', 'analisasoal']
+    ]],
+    ['Aplikasi Lain', [
+      ['dataBankSoal', 'Data Bank Soal', 'Arsip soal', 'data'],
+      ['tulisPegon', 'Tulis Pegon', 'Huruf pegon', 'pena'],
+      ['laporanAbsensi', 'Laporan Absensi', 'Kehadiran', 'hadir'],
+      ['analisa', 'Analisa', 'Analisa nilai umum', 'pai']
+    ]]
+  ];
+
+  // Menu tampil hanya bila tombol yang sama di sidebar boleh dilihat peran ini
+  function tombolSidebarTerlihat(halaman, tabInput) {
+    const pilih = tabInput ? '.sidebar [data-page="inputNilai"][data-input-tab="' + tabInput + '"]' : '.sidebar .nav-button[data-page="' + halaman + '"]';
+    return Array.prototype.some.call(document.querySelectorAll(pilih), function(el) {
+      for (let n = el; n && !n.classList.contains('sidebar'); n = n.parentElement) {
+        if (n.classList.contains('nav-submenu') || n.classList.contains('nav-subgroup-menu')) continue;
+        if (getComputedStyle(n).display === 'none') return false;
+      }
+      return true;
+    });
+  }
+
+  function gambarAksiCepatMenuHp() {
+    const wadah = document.getElementById('mhAksiCepat');
+    if (!wadah) return;
+    const terang = document.body.dataset.theme === 'light';
+    const nPeringatan = typeof jumlahPeringatanBaru === 'function' ? jumlahPeringatanBaru() : 0;
+    const nPengumuman = typeof jumlahPengumumanBaru === 'number' ? jumlahPengumumanBaru : 0;
+    wadah.innerHTML =
+      '<button type="button" class="mh-aksi-btn" data-mh-aksi="tema">' + ikonMh(terang ? 'bulan' : 'matahari') + '<span>' + (terang ? 'Mode Gelap' : 'Mode Terang') + '</span></button>' +
+      '<button type="button" class="mh-aksi-btn" data-mh-aksi="pengumuman">' + ikonMh('lonceng') + '<span>Pengumuman</span>' +
+        (nPengumuman ? '<em>' + (nPengumuman > 9 ? '9+' : nPengumuman) + '</em>' : '') + '</button>' +
+      (nPeringatan ? '<button type="button" class="mh-aksi-btn bahaya" data-mh-aksi="peringatan">' + ikonMh('awas') + '<span>Peringatan</span><em>' + nPeringatan + '</em></button>' : '') +
+      '<button type="button" class="mh-aksi-btn" data-mh-aksi="keluar">' + ikonMh('keluar') + '<span>Keluar</span></button>';
+  }
+
+  function gambarMenuHp() {
+    const daftar = document.getElementById('mhDaftar');
+    if (!daftar) return;
+    const nama = (sesiAktif && (sesiAktif.nama || sesiAktif.username)) || '';
+    const STATUS_PERAN = { ADMIN: 'Admin', KOREKTOR: 'Korektor', SONIK: 'Sonik' };
+    document.getElementById('mhSalam').textContent = nama || 'Pengguna';
+    document.getElementById('mhPeran').textContent = STATUS_PERAN[document.body.dataset.peran] || '';
+    gambarAksiCepatMenuHp();
+    let html = '';
+    DAFTAR_MENU_HP.forEach(function(grup) {
+      const isi = grup[1].filter(function(m) { return tombolSidebarTerlihat(m[0], m[4]); });
+      if (!isi.length) return;
+      html += '<div class="mh-grup"><h3>' + aman(grup[0]) + '</h3><div class="mh-grid">' + isi.map(function(m) {
+        const hitung = m[5] && document.getElementById(m[5]);
+        const n = hitung ? Number(hitung.textContent) || 0 : 0;
+        return '<button type="button" class="mh-tile" data-mh-buka="' + m[0] + '"' + (m[4] ? ' data-mh-tab="' + m[4] + '"' : '') + '>' +
+          '<span class="mh-ikon">' + ikonMh(m[3]) + '</span>' +
+          (n ? '<em class="mh-hitung">' + n + '</em>' : '') +
+          '<b>' + aman(m[1]) + '</b><small>' + aman(m[2]) + '</small></button>';
+      }).join('') + '</div></div>';
+    });
+    daftar.innerHTML = html || '<div class="empty">Tidak ada menu untuk akun ini.</div>';
+  }
+
+  document.addEventListener('click', function(event) {
+    const tile = event.target.closest('[data-mh-buka]');
+    if (tile) {
+      if (tile.dataset.mhTab) {
+        const tombol = document.querySelector('.sidebar [data-page="inputNilai"][data-input-tab="' + tile.dataset.mhTab + '"]');
+        if (tombol) { tombol.click(); return; }
+      }
+      bukaHalaman(tile.dataset.mhBuka);
+      return;
+    }
+    const aksi = event.target.closest('[data-mh-aksi]');
+    if (!aksi) return;
+    const jenis = aksi.dataset.mhAksi;
+    if (jenis === 'tema') { document.getElementById('themeToggle').click(); gambarAksiCepatMenuHp(); }
+    else if (jenis === 'pengumuman') { tandaiPengumumanDibuka(); bukaHalaman('pengumuman'); }
+    else if (jenis === 'peringatan') bukaHalaman('riwayat');
+    else if (jenis === 'keluar') { const k = document.getElementById('logoutBtn'); if (k) k.click(); }
+  });
+
   // ===== Lonceng admin: peringatan keamanan + pengumuman =====
   let jumlahPengumumanBaru = 0;
   function peringatanBaru() {
@@ -7247,8 +7509,13 @@
     manajemenTugas: { tab: 'dashboard', induk: 'dashboard' },
     tanggalTugas:   { tab: 'tugas', induk: 'hubSoal' },
     tugasTerkait:   { tab: 'tugasTerkait' },
-    hubDokumen:     { tab: 'dokumen' }
+    hubDokumen:     { tab: 'dokumen' },
+    menuHp:         { tab: 'menu' }
   };
+  // Halaman yang dibuka dari Menu HP: tombol "Kembali" mengarah ke Menu
+  ['analisa', 'laporanAbsensi', 'dataBankSoal', 'tulisPegon', 'dataMateri', 'tugasTerkait', 'pengguna', 'riwayat', 'progresGrafik', 'manajemenTugas'].forEach(function(h) {
+    PETA_HALAMAN[h] = { tab: 'menu', induk: 'menuHp' };
+  });
 
   const HALAMAN_TAB = {
     tugas: 'hubTugas',
@@ -7260,7 +7527,8 @@
     koreksi: 'hubKoreksi',
     tipe: 'tipeSoal',
     batas: 'batasPelajaran',
-    pengumuman: 'pengumuman'
+    pengumuman: 'pengumuman',
+    menu: 'menuHp'
   };
 
   let riwayatOk = true;
@@ -7314,6 +7582,7 @@
         f.src = f.dataset.src || 'https://labsomapps.github.io/inputnilaipk-umum/';
       }
     }
+    if (nama === 'menuHp' && typeof gambarMenuHp === 'function') gambarMenuHp();
     if (nama === 'progresGrafik') {
       if (typeof renderTampilanProgresHalamanLengkap === 'function') {
         renderTampilanProgresHalamanLengkap();
@@ -7324,7 +7593,7 @@
       b.classList.toggle('active', b.dataset.tab === info.tab);
     });
     document.querySelectorAll('#sonikNav button[data-page]').forEach(function(b) {
-      b.classList.toggle('active', b.dataset.page === nama);
+      b.classList.toggle('active', b.dataset.page === nama || (b.dataset.page === 'hubDokumen' && info.tab === 'dokumen'));
     });
     const kembali = document.getElementById('tombolKembaliMobile');
     kembali.classList.toggle('tampil', !!info.induk);
@@ -7381,10 +7650,7 @@
     });
   });
 
-  // Tombol Menu ke-5 di Nav Bawah HP: Membuka Drawer Sidebar
-  document.getElementById('tombolBukaDrawerMenu').addEventListener('click', function() {
-    document.body.classList.toggle('sidebar-mobile-open');
-  });
+  // Tombol Menu ke-5 di Nav Bawah HP membuka halaman Menu (lihat HALAMAN_TAB.menu)
 
   document.getElementById('tombolDrawerKorektor').addEventListener('click', function() {
     document.body.classList.toggle('sidebar-mobile-open');
@@ -7514,6 +7780,10 @@
     badge.style.background = jumlahPeringatanBaru() ? '#dc2626' : '';
     const button = document.getElementById('labsomaNoticeButton');
     if (button) button.setAttribute('aria-label', (jumlahPeringatanBaru() ? jumlahPeringatanBaru() + ' peringatan keamanan. ' : '') + (state.unread.length ? 'Pengumuman baru, ' + state.unread.length + ' belum dibuka' : 'Buka halaman Pengumuman'));
+    document.querySelectorAll('.menu-lencana').forEach(function(lencanaMenu) {
+      lencanaMenu.hidden = total === 0; lencanaMenu.textContent = total > 9 ? '9+' : String(total); lencanaMenu.classList.toggle('bahaya', !!jumlahPeringatanBaru());
+    });
+    if (typeof gambarAksiCepatMenuHp === 'function') gambarAksiCepatMenuHp();
   }
   function tandaiPengumumanDibuka() {
     const key = kunciNotifikasiPengumuman();
@@ -11257,7 +11527,8 @@
 
   document.getElementById('sidebarToggle').addEventListener('click', function() {
     if (window.matchMedia('(max-width: 768px)').matches) {
-      document.body.classList.toggle('sidebar-mobile-open');
+      // HP: buka halaman Menu (kartu); tekan lagi saat di Menu untuk kembali ke Dashboard
+      bukaHalaman(document.body.dataset.halaman === 'menuHp' ? 'dashboard' : 'menuHp');
     } else {
       document.body.classList.toggle('sidebar-hidden');
     }
@@ -11985,11 +12256,19 @@
     kirimKonteksKeInputNilai();
     simpanSesiLokal(sesi);
     const tampilan = tampilanDariPeran(sesi.role);
+    if (tampilan === 'SONIK') {
+      Object.assign(PETA_HALAMAN, {
+        tipeSoal:       { tab: 'dokumen', induk: 'hubDokumen' },
+        batasPelajaran: { tab: 'dokumen', induk: 'hubDokumen' },
+        dataMateri:     { tab: 'dokumen', induk: 'hubDokumen' }
+      });
+    }
     if (tampilan === 'KOREKTOR') {
       // Pengumuman dibuka dari ikon lonceng; menu bawah Korektor memakai Tipe / Batas / Kegiatan / Koreksi
       Object.assign(PETA_HALAMAN, {
-        tipeSoal:       { tab: 'tipe' },
-        batasPelajaran: { tab: 'batas' },
+        tipeSoal:       { tab: 'dokumen', induk: 'hubDokumen' },
+        batasPelajaran: { tab: 'dokumen', induk: 'hubDokumen' },
+        dataMateri:     { tab: 'dokumen', induk: 'hubDokumen' },
         korektor1:      { tab: 'koreksi', induk: 'hubKoreksi' },
         korektor2:      { tab: 'koreksi', induk: 'hubKoreksi' },
         korektor3:      { tab: 'koreksi', induk: 'hubKoreksi' },
@@ -12002,7 +12281,7 @@
     susunSidebarStaf(tampilan);
     document.getElementById('namaPengguna').textContent = sesi.nama || '';
     document.getElementById('peranPengguna').textContent = sesi.label || sesi.role || '';
-    document.getElementById('sonikSalam').textContent = tampilan === 'SONIK' ? 'Assalamu\u2019alaikum, ' + (sesi.nama || '') : '';
+    document.getElementById('sonikSalam').textContent = '';   // salam tidak ditampilkan lagi (nama ada di halaman Menu)
     document.getElementById('mtMode').textContent = tampilan === 'KOREKTOR' ? 'MODE KOREKTOR' : 'MODE ADMINISTRATOR';
     if (tampilan === 'SONIK' && HALAMAN_SONIK.indexOf(halamanAktif()) < 0) bukaHalaman('dashboard');
     renderManajemenTugas();
@@ -12597,7 +12876,7 @@
 
 
   /* ===== MANAJEMEN TUGAS, TUGAS TERKAIT & TAMPILAN SONIK ===== */
-  const HALAMAN_SONIK = ['analisa', 'tugasTerkait', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
+  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'analisa', 'tugasTerkait', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
   let sesiAktif = null;
   let mtDaftar = [];
   let mtTampil = [];   // tugas yang sedang tampil (dipakai Unduh Data)
