@@ -1399,7 +1399,7 @@
     .dok-baris-2 .dok-kartu { padding: 20px 10px; font-size: 19px; }
     .dok-kartu:hover { border-color: var(--aksen-border); }
     .dok-kartu:active { transform: scale(0.97); }
-    #filterTahapTugasMenu .dok-baris { grid-template-columns: repeat(var(--kolom-tt, 4), minmax(0, 1fr)); }
+    #filterTahapTugasMenu .dok-baris, #filterTahapTugasUjian .dok-baris { grid-template-columns: repeat(var(--kolom-tt, 4), minmax(0, 1fr)); }
     .dok-kartu.aktif { background: var(--aksen); border-color: var(--aksen); color: var(--aksen-teks); box-shadow: var(--glow, none); }
     @media (max-width: 640px) {
       .dok-baris-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3452,6 +3452,47 @@
     body[data-peran="SONIK"] .sonik-salam { display: none !important; }
     /* Progres & Grafik hanya untuk Admin & Korektor (Sonik tidak melihatnya di sidebar maupun Menu) */
     body[data-peran="SONIK"] #sidebarNavProgres { display: none !important; }
+
+    /* ===== Modal tambah Koreksi Hasil Ujian (masal) ===== */
+    .km-modal { width: min(860px, 100%); }
+    .km-sub { margin: 4px 0 12px; color: var(--redup); font-size: 13.5px; }
+    .km-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .km-filter select, .km-filter input { width: 100%; min-width: 0; }
+    .km-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 6px; font-size: 13px; color: var(--redup); }
+    .km-bar b { color: var(--teks); }
+    .km-semua { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--teks); cursor: pointer; }
+    .km-semua input, .km-item input { width: 16px !important; height: 16px; accent-color: var(--aksen); flex: 0 0 auto; }
+    .km-daftar { max-height: min(42vh, 380px); overflow: auto; border: 1px solid var(--garis); border-radius: var(--radius-md); background: var(--panel2); }
+    .km-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--garis); cursor: pointer; }
+    .km-item:last-child { border-bottom: 0; }
+    .km-item:hover { background: var(--aksen-soft); }
+    .km-no { flex: 0 0 auto; min-width: 22px; font-family: var(--font-mono); font-size: 11.5px; color: var(--redup); text-align: right; }
+    .km-isi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .km-isi b { font-size: 13.5px; color: var(--teks); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .km-isi small { font-size: 11.5px; color: var(--redup); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .km-st { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--kuning-soft); color: var(--kuning); }
+    .km-st.ok { background: var(--hijau-soft, rgba(34,197,94,.12)); color: var(--hijau); }
+    .km-tanggal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 8px; }
+    @media (max-width: 768px) {
+      .km-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .km-st { display: none; }
+      .km-tanggal { grid-template-columns: 1fr; }
+    }
+
+    /* dashboard: pilihan jenis tugas */
+    .dtp-jenis { display: inline-flex; gap: 0; margin-right: 6px; border: 1px solid var(--garis); border-radius: 999px; padding: 2px; background: var(--panel); }
+    .dtp-jenis .dtp-btn { border: 0; height: 24px; background: transparent; }
+    .dtp-jenis .dtp-btn.aktif { background: var(--aksen); }
+    /* progres input nilai (Koreksi Hasil Ujian) */
+    .pn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; }
+    .pn i { position: relative; display: inline-block; width: 46px; height: 6px; border-radius: 999px; background: var(--garis); overflow: hidden; }
+    .pn i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--pn, 0%); background: var(--kuning); border-radius: inherit; }
+    .pn.pn-penuh i::after { background: var(--hijau); }
+    .pn b { font-weight: 800; color: var(--teks); }
+    .pn small { color: var(--redup); font-size: 11px; }
+    .pn-kosong { color: var(--redup); }
+    .pn-awas { color: var(--kuning); font-weight: 700; }
+    .pn-tengah { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 </style>
 <style id="mobile-input-standalone-page">
   @media (max-width: 768px) {
@@ -5708,7 +5749,7 @@
             <div class="field"><label for="editUjianTahap">Tahap Ujian</label><select id="editUjianTahap" name="tahapUjian"></select></div>
             <div class="field"><label for="editUjianTahapTugas">Tahap Tugas</label><select id="editUjianTahapTugas" name="tahapTugas"></select></div>
             <input id="editUjianMadrasah" name="madrasah" type="hidden">
-            <div class="tt-info" id="editUjianKeInfo"></div>
+            <div class="tt-info" id="editUjianKeInfo">Tanggal koreksi diisi <b>manual</b> — tidak mengikuti menu Tanggal Tugas.</div>
             <div class="field"><label for="editUjianMulai">Tanggal mulai</label><input id="editUjianMulai" name="mulai" type="date" required></div>
             <div class="field"><label for="editUjianSelesai">Tanggal selesai</label><input id="editUjianSelesai" name="selesai" type="date" required></div>
             <div class="field"><label for="editUjianKelas">Kelas</label><input id="editUjianKelas" name="kelas"></div>
@@ -5727,7 +5768,7 @@
         <div class="mt-head">
           <div>
             <h1 class="page-heading">Manajemen Tugas</h1>
-            <p class="subheading">Daftar tugas setiap anggota. Tugas yang ditambahkan di sini otomatis terdaftar di menu Pembuatan Soal dan Koreksi Hasil Ujian.</p>
+            <p class="subheading">Daftar tugas setiap anggota. <b>＋ Tambah Tugas</b> mendaftarkan tugas Pembuatan Soal; tugas Koreksi Hasil Ujian ditambahkan masal dari tugas Pembuatan Soal lewat tombol <b>＋ Koreksi Hasil Ujian</b>.</p>
           </div>
           <div class="mt-sisi">
             <div class="mt-mode" id="mtMode">MODE ADMINISTRATOR</div>
@@ -5740,6 +5781,7 @@
         <div class="search-filters mt-tools">
           <input type="search" id="mtCari" placeholder="Cari anggota atau tugas…" aria-label="Cari anggota atau tugas">
           <select id="mtFilterJenis" aria-label="Filter tugas"><option value="">Semua tugas</option><option value="soal">Pembuatan Soal</option><option value="ujian">Koreksi Hasil Ujian</option></select>
+          <select id="mtFilterTahapTugas" aria-label="Filter tahap tugas"><option value="">Semua tahap tugas</option></select>
           <select id="mtFilterTahap" aria-label="Filter tahap ujian"><option value="">Semua tahap ujian</option></select>
           <select id="mtFilterTingkat" aria-label="Filter tingkat"><option value="">Semua tingkat</option></select>
           <select id="mtFilterMadrasah" aria-label="Filter madrasah"><option value="">Semua madrasah</option></select>
@@ -5749,7 +5791,8 @@
           <div class="mt-aksi-tombol">
             <button type="button" class="button secondary small" id="mtUnduhData" title="Unduh daftar tugas sesuai pencarian & filter yang dipilih">⬇ Unduh Data</button>
             <button type="button" class="button secondary small" id="mtUnduhTemplate" title="Unduh template Excel untuk impor tugas">⬇ Template Impor</button>
-            <button type="button" class="button small" id="mtImpor" title="Impor banyak tugas sekaligus dari Excel">⬆ Impor Excel</button>
+            <button type="button" class="button small" id="mtImpor" title="Impor banyak tugas Pembuatan Soal sekaligus dari Excel">⬆ Impor Excel</button>
+            <button type="button" class="button small" id="mtKoreksiMasal" data-buka-koreksi-masal title="Tambah tugas Koreksi Hasil Ujian secara masal dari tugas Pembuatan Soal">＋ Koreksi Hasil Ujian</button>
             <button type="button" class="button secondary small" id="mtSinkronInput" title="Samakan tugas Koreksi Hasil Ujian dengan hak input nilai guru">⇄ Sinkron Input Nilai</button>
           </div>
         </div>
@@ -5834,6 +5877,42 @@
           </div>
         </div>
       </div>
+      <!-- MODAL TAMBAH KOREKSI HASIL UJIAN (MASAL, dari tugas Pembuatan Soal) -->
+      <div class="modal-overlay" id="kmOverlay" hidden>
+        <form class="modal km-modal" id="formKoreksiMasal">
+          <h2>Tambah Koreksi Hasil Ujian</h2>
+          <p class="km-sub">Pilih tugas <b>Pembuatan Soal</b> lewat filter, centang yang akan dikoreksi, lalu isi tanggal koreksinya.</p>
+          <div class="km-filter">
+            <select id="kmTahapTugas" aria-label="Tahap tugas"></select>
+            <select id="kmTahapUjian" aria-label="Tahap ujian"></select>
+            <select id="kmTingkat" aria-label="Tingkat"></select>
+            <select id="kmKelas" aria-label="Kelas"></select>
+            <select id="kmMadrasah" aria-label="Madrasah"></select>
+            <select id="kmNama" aria-label="Anggota"></select>
+            <select id="kmStatus" aria-label="Status pembuatan soal">
+              <option value="">Semua status soal</option>
+              <option value="Selesai">Soal sudah selesai</option>
+              <option value="Belum">Soal belum selesai</option>
+            </select>
+            <input type="search" id="kmCari" placeholder="Cari tugas/fan…" aria-label="Cari tugas">
+          </div>
+          <div class="km-bar">
+            <label class="km-semua"><input type="checkbox" id="kmPilihSemua"> Pilih semua</label>
+            <span id="kmRingkas"></span>
+          </div>
+          <div class="km-daftar" id="kmDaftar"></div>
+          <div class="km-tanggal">
+            <div class="field"><label for="kmMulai">Tanggal mulai koreksi</label><input id="kmMulai" type="date" required></div>
+            <div class="field"><label for="kmSelesai">Tanggal selesai koreksi</label><input id="kmSelesai" type="date" required></div>
+          </div>
+          <div class="tt-info">Tanggal koreksi diisi <b>manual</b> dan berlaku untuk semua tugas yang dicentang. Tugas yang sudah punya koreksi hasil ujian tidak ditampilkan.</div>
+          <div class="modal-error" id="kmError"></div>
+          <div class="modal-actions" style="margin-top:14px;">
+            <button class="button secondary" type="button" data-tutup-modal="kmOverlay">Batal</button>
+            <button class="button" type="submit" id="kmSimpan">Tambahkan</button>
+          </div>
+        </form>
+      </div>
       <!-- MODAL TAMBAH TUGAS (MANAJEMEN) -->
       <div class="modal-overlay" id="mtOverlay" hidden>
         <form class="modal" id="formMtTambah" style="width: min(550px, 100%);">
@@ -5876,13 +5955,9 @@
               <label for="mtSelesai">Tanggal selesai</label>
               <input id="mtSelesai" type="date" required>
             </div>
-            <div class="field full">
-              <label>Daftarkan ke</label>
-              <div class="mt-tujuan">
-                <label><input type="checkbox" id="mtKeSoal" checked> Pembuatan Soal</label>
-                <label><input type="checkbox" id="mtKeUjian" checked> Koreksi Hasil Ujian</label>
-              </div>
-            </div>
+            <div class="tt-info">Tugas ini didaftarkan ke <b>Pembuatan Soal</b>. Koreksi Hasil Ujian ditambahkan masal lewat tombol <b>＋ Koreksi Hasil Ujian</b> (tanggal koreksi diisi manual).</div>
+            <input type="checkbox" id="mtKeSoal" checked hidden>
+            <input type="checkbox" id="mtKeUjian" hidden>
           </div>
           <div class="modal-error" id="mtError"></div>
           <div class="modal-actions" style="margin-top:16px;">
@@ -6042,39 +6117,79 @@
         <div id="isiFinishing"></div>
       </section>
 
-      <!-- PAGE: TUGAS UJIAN -->
+      <!-- PAGE: TUGAS UJIAN (sama dengan Tugas Pembuatan Soal; tanggal diisi manual) -->
       <section class="page" id="page-tugasUjian">
         <h1 class="page-heading">Tugas Koreksi Hasil Ujian</h1>
-        <p class="subheading">Daftar dan status penugasan koreksi lembar jawaban ujian semester.</p>
+        <p class="subheading">Daftar dan status penugasan koreksi lembar jawaban ujian.</p>
         <div class="card info-tambah staf-only">
-          <p>Menambah tugas kini dilakukan di menu <b>Manajemen Tugas</b>. Tugas yang ditambahkan di sana otomatis muncul di sini dan di menu satunya (Pembuatan Soal &amp; Koreksi Hasil Ujian).</p>
-          <button class="button" type="button" data-goto="manajemenTugas">Buka Manajemen Tugas</button>
+          <p>Tugas koreksi ditambahkan di menu <b>Manajemen Tugas</b> › <b>＋ Koreksi Hasil Ujian</b>: pilih tugas Pembuatan Soal lewat filter, lalu tentukan tanggal koreksinya. Tanggal koreksi diisi manual (tidak mengikuti menu Tanggal Tugas).</p>
+          <button class="button" type="button" data-buka-koreksi-masal>＋ Tambah Koreksi Hasil Ujian</button>
         </div>
-        <h2 class="section-title">Daftar Tugas</h2>
+        <h2 class="section-title" style="margin-top: 28px;">Daftar Semua Tugas</h2>
+        <div class="dok-filter" id="filterTahapTugasUjian" style="margin-bottom:16px;"></div>
         <div id="baganTugasUjian"></div>
+
         <div class="search-filters">
-          <input type="search" data-filter-group="ujian" data-filter-key="nama" placeholder="Cari nama anggota…">
-          <input type="search" data-filter-group="ujian" data-filter-key="tugas" placeholder="Cari tugas…">
-          <input type="search" data-filter-group="ujian" data-filter-key="kelas" placeholder="Cari kelas…">
-          <input type="search" data-filter-group="ujian" data-filter-key="tingkat" placeholder="Cari tingkat…">
-          <select data-filter-group="ujian" data-filter-key="status" aria-label="Filter status tugas ujian">
+          <input type="search" data-filter-group="ujian" data-filter-key="q" placeholder="🔍 Cari kata kunci tugas…">
+          <select data-filter-group="ujian" data-filter-key="nama" aria-label="Filter Anggota">
+            <option value="">Semua anggota</option>
+          </select>
+          <select data-filter-group="ujian" data-filter-key="tingkat" aria-label="Filter Tingkat">
+            <option value="">Semua tingkat</option>
+          </select>
+          <select data-filter-group="ujian" data-filter-key="kelas" aria-label="Filter Kelas">
+            <option value="">Semua kelas</option>
+          </select>
+          <select data-filter-group="ujian" data-filter-key="tahapUjian" aria-label="Filter Tahap Ujian">
+            <option value="">Semua tahap</option>
+          </select>
+          <select data-filter-group="ujian" data-filter-key="madrasah" aria-label="Filter Madrasah">
+            <option value="">Semua madrasah</option>
+          </select>
+          <select data-filter-group="ujian" data-filter-key="status" aria-label="Filter status tugas">
             <option value="">Semua status</option>
             <option value="Selesai">Selesai</option>
             <option value="Belum">Belum</option>
           </select>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="button secondary small" type="button" data-reset-filter="ujian" title="Reset filter" style="width:100%; padding:8px 14px;">Reset Filter</button>
+          </div>
         </div>
         <div id="daftarTugasUjian"></div>
       </section>
 
-      <!-- PAGE: REKAP UJIAN -->
+      <!-- PAGE: REKAP UJIAN (sama dengan Rekap Pembuatan Soal) -->
       <section class="page" id="page-rekapUjian">
         <h1 class="page-heading">Rekap Koreksi Hasil Ujian</h1>
-        <p class="subheading">Rekap ini khusus untuk koreksi hasil ujian dan terpisah dari Pembuatan Soal.</p>
+        <p class="subheading">
+          Rekap progres seluruh tugas koreksi hasil ujian yang tanggal mulainya sudah tiba. Ubah status tugas melalui menu Tugas Koreksi.
+        </p>
         <div class="search-filters">
-          <input type="search" data-filter-group="rekapUjian" data-filter-key="nama" placeholder="Cari nama anggota…">
-          <input type="search" data-filter-group="rekapUjian" data-filter-key="tugas" placeholder="Cari tugas…">
-          <input type="search" data-filter-group="rekapUjian" data-filter-key="kelas" placeholder="Cari kelas…">
-          <input type="search" data-filter-group="rekapUjian" data-filter-key="tingkat" placeholder="Cari tingkat…">
+          <input type="search" data-filter-group="rekapUjian" data-filter-key="q" placeholder="🔍 Cari kata kunci rekap…" aria-label="Cari kata kunci di Rekap Koreksi Ujian">
+          <select data-filter-group="rekapUjian" data-filter-key="nama" aria-label="Filter Anggota">
+            <option value="">Semua anggota</option>
+          </select>
+          <select data-filter-group="rekapUjian" data-filter-key="tingkat" aria-label="Filter Tingkat">
+            <option value="">Semua tingkat</option>
+          </select>
+          <select data-filter-group="rekapUjian" data-filter-key="kelas" aria-label="Filter Kelas">
+            <option value="">Semua kelas</option>
+          </select>
+          <select data-filter-group="rekapUjian" data-filter-key="tahapUjian" aria-label="Filter Tahap Ujian">
+            <option value="">Semua tahap</option>
+          </select>
+          <select data-filter-group="rekapUjian" data-filter-key="madrasah" aria-label="Filter Madrasah">
+            <option value="">Semua madrasah</option>
+          </select>
+          <select data-filter-group="rekapUjian" data-filter-key="status" aria-label="Filter status Rekap">
+            <option value="">Semua status</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Proses">Proses</option>
+            <option value="Telat/Belum">Telat/Belum</option>
+          </select>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="button secondary small" type="button" data-reset-filter="rekapUjian" title="Reset filter" style="width:100%; padding:8px 14px;">Reset Filter</button>
+          </div>
         </div>
         <div id="daftarRekapUjian"></div>
       </section>
@@ -7025,7 +7140,7 @@
 
         const kunci = input.dataset.filterKey;
         if (kunci === 'q') {
-          const statusText = (grup === 'rekap') ? statusTampilanRekap(item) : (item.status || '');
+          const statusText = (grup === 'rekap' || grup === 'rekapUjian') ? statusTampilanRekap(item) : (item.status || '');
           const gabungan = [
             item.nama,
             item.tugas,
@@ -7038,7 +7153,7 @@
           return gabungan.includes(kata);
         }
 
-        let nilai = (kunci === 'status' && grup === 'rekap')
+        let nilai = (kunci === 'status' && (grup === 'rekap' || grup === 'rekapUjian'))
           ? statusTampilanRekap(item)
           : item[kunci];
 
@@ -7583,6 +7698,7 @@
       }
     }
     if (nama === 'menuHp' && typeof gambarMenuHp === 'function') gambarMenuHp();
+    if ((nama === 'tugasUjian' || nama === 'rekapUjian') && typeof muatProgresNilaiKoreksi === 'function') muatProgresNilaiKoreksi();
     if (nama === 'progresGrafik') {
       if (typeof renderTampilanProgresHalamanLengkap === 'function') {
         renderTampilanProgresHalamanLengkap();
@@ -9413,19 +9529,27 @@
     const jalan = tahapTugasBerjalan();
     return jalan ? [jalan] : [];
   }
+  // Jenis tugas di dashboard: 'soal' (Pembuatan Soal) atau 'ujian' (Koreksi Hasil Ujian)
+  const KUNCI_JENIS_DASHBOARD = 'labsomaJenisDashboard';
+  function jenisDashboard() { try { return localStorage.getItem(KUNCI_JENIS_DASHBOARD) === 'ujian' ? 'ujian' : 'soal'; } catch (e) { return 'soal'; } }
+  function sumberDashboard() { const d = dataAplikasiTersimpan || {}; return (jenisDashboard() === 'ujian' ? d.tugasKoreksiUjian : d.semuaTugas) || []; }
   function tahapTugasTersedia() {
     const ada = {};
-    ((dataAplikasiTersimpan || {}).semuaTugas || []).forEach(function(x) { const t = Number(x.tahapTugas); if (t) ada[t] = true; });
+    sumberDashboard().forEach(function(x) { const t = Number(x.tahapTugas); if (t) ada[t] = true; });
     return Object.keys(ada).map(Number).sort(function(a, b) { return a - b; });
   }
   function gambarPilihTahapDashboard() {
     const wadah = document.getElementById('pilihTahapDashboard');
     if (!wadah) return;
     const ada = tahapTugasTersedia();
-    if (!ada.length) { wadah.innerHTML = ''; return; }
+    if (!ada.length && jenisDashboard() === 'soal' && !((dataAplikasiTersimpan || {}).tugasKoreksiUjian || []).length) { wadah.innerHTML = ''; return; }
     const pilih = bacaTahapDashboard().filter(function(t) { return ada.indexOf(t) >= 0; });
     const jalan = tahapTugasBerjalan();
-    wadah.innerHTML = '<span class="dtp-label">Tahap:</span>' +
+    const jenis = jenisDashboard();
+    wadah.innerHTML = '<span class="dtp-jenis" role="group" aria-label="Jenis tugas">' +
+        '<button type="button" class="dtp-btn' + (jenis === 'soal' ? ' aktif' : '') + '" data-jenis-dashboard="soal" aria-pressed="' + (jenis === 'soal') + '">Pembuatan Soal</button>' +
+        '<button type="button" class="dtp-btn' + (jenis === 'ujian' ? ' aktif' : '') + '" data-jenis-dashboard="ujian" aria-pressed="' + (jenis === 'ujian') + '">Koreksi Ujian</button>' +
+      '</span><span class="dtp-label">Tahap:</span>' +
       '<button type="button" class="dtp-btn' + (pilih.length ? '' : ' aktif') + '" data-tahap-dashboard="auto" aria-pressed="' + !pilih.length + '" title="Ikuti tahap tugas yang sedang berjalan (menu Tanggal Tugas)">Berjalan' + (jalan ? ' (' + jalan + ')' : '') + '</button>' +
       ada.map(function(t) {
         const aktif = pilih.indexOf(t) >= 0;
@@ -9434,6 +9558,13 @@
       }).join('');
   }
   document.addEventListener('click', function(event) {
+    const j = event.target.closest('[data-jenis-dashboard]');
+    if (j) {
+      try { localStorage.setItem(KUNCI_JENIS_DASHBOARD, j.dataset.jenisDashboard); } catch (e) {}
+      halamanAnggota = 0;
+      if (dataDashboardTersimpan) { tampilkanHalamanAnggotaDashboard(dataDashboardTersimpan); mulaiRotasiAnggotaDashboard(dataDashboardTersimpan); }
+      return;
+    }
     const b = event.target.closest('[data-tahap-dashboard]');
     if (!b) return;
     let pilih = bacaTahapDashboard();
@@ -9448,9 +9579,36 @@
   });
 
   // Kartu anggota: nomor tugas per tahap tugas yang dipilih, berwarna menurut banyaknya tugas selesai.
+  // Koreksi Ujian: setiap tugas koreksi menjadi satu angka (urut tanggal), warnanya menurut status & tanggal manualnya
+  function progresKoreksiDashboard(nama, t) {
+    const hari = tanggalHariIniLokal();
+    const milik = ((dataAplikasiTersimpan || {}).tugasKoreksiUjian || []).filter(function(x) { return norm(x.nama) === norm(nama) && Number(x.tahapTugas) === t; })
+      .sort(function(a, b) { return String(a.mulai || '').localeCompare(String(b.mulai || '')) || String(a.tugas).localeCompare(String(b.tugas), 'id'); });
+    const nomor = milik.map(function(x, i) {
+      let status;
+      if (selesaiItem(x)) status = 'Selesai';
+      else if (!x.mulai || hari < x.mulai) status = 'Akan datang';
+      else if (x.selesai && hari > x.selesai) status = 'Terlambat';
+      else status = 'Berjalan';
+      return { ke: i + 1, mulai: x.mulai, selesai: x.selesai, status: status, judul: [x.tugas, x.kelas ? 'Kelas ' + x.kelas : '', x.tingkat].filter(Boolean).join(' · ') };
+    });
+    return { tahap: t, punyaTugas: milik.length > 0, total: milik.length, nomor: nomor, koreksi: true,
+      selesai: nomor.filter(function(x) { return x.status === 'Selesai'; }).length };
+  }
   function anggotaDashboardBernomor() {
     const d = dataAplikasiTersimpan || {};
     const daftarTahap = tahapDashboardDipakai();
+    if (jenisDashboard() === 'ujian') {
+      if (!daftarTahap.length) return [];
+      const namaU = {};
+      (d.tugasKoreksiUjian || []).forEach(function(x) { if (daftarTahap.indexOf(Number(x.tahapTugas)) >= 0) namaU[norm(x.nama)] = x.nama; });
+      return Object.keys(namaU).map(function(k) {
+        const baris = daftarTahap.map(function(t) { return progresKoreksiDashboard(namaU[k], t); }).filter(function(p) { return p.punyaTugas; });
+        const semua = [].concat.apply([], baris.map(function(p) { return p.nomor; }));
+        const n = function(st) { return semua.filter(function(t) { return t.status === st; }).length; };
+        return { nama: namaU[k], baris: baris, selesai: n('Selesai'), proses: n('Berjalan'), telat: n('Terlambat'), bernomor: true, koreksi: true };
+      }).sort(function(a, b) { return String(a.nama).localeCompare(String(b.nama), 'id'); });
+    }
     if (!daftarTahap.length) return null;
     const nama = {};
     (d.semuaTugas || []).forEach(function(x) { if (daftarTahap.indexOf(Number(x.tahapTugas)) >= 0) nama[norm(x.nama)] = x.nama; });
@@ -9489,19 +9647,19 @@
     const wadah = document.getElementById('anggotaDashboard');
     if (!wadah) return;
     if (!terlihat.length) {
-      wadah.innerHTML = '<div class="empty">Tidak ada tugas anggota yang aktif hari ini.</div>';
+      wadah.innerHTML = '<div class="empty">' + (jenisDashboard() === 'ujian' ? 'Belum ada tugas Koreksi Hasil Ujian pada tahap tugas yang dipilih.' : 'Tidak ada tugas anggota yang aktif hari ini.') + '</div>';
     } else {
       wadah.innerHTML = terlihat.map(function(orang, indeks) {
         if (orang.bernomor) {
           const baris = orang.baris || [{ tahap: orang.tahapAngka, total: orang.total, nomor: orang.daftarTugas }];
           const isiTahap = baris.map(function(p) {
-            return '<div class="task-label">Tahap Tugas ' + p.tahap + ' · ' + p.total + ' tugas</div>' +
-              angkaNomorHtml(p.nomor, { nama: orang.nama, tahap: p.tahap });
+            return '<div class="task-label">' + (p.koreksi ? 'Koreksi · ' : '') + 'Tahap Tugas ' + p.tahap + ' · ' + (p.koreksi ? p.selesai + '/' : '') + p.total + ' tugas</div>' +
+              angkaNomorHtml(p.nomor, p.koreksi ? null : { nama: orang.nama, tahap: p.tahap });
           }).join('');
           let jalan = null, tahapJalan = 0;
           baris.some(function(p) { jalan = p.nomor.filter(function(t) { return t.status === 'Berjalan'; })[0]; tahapJalan = p.tahap; return !!jalan; });
           const info = jalan
-            ? '<div class="slot-jalan">Berjalan: <b>' + (baris.length > 1 ? 'Tahap ' + tahapJalan + ' · ' : '') + 'Tugas ' + jalan.ke + '</b> · ' + rentangTanggalRingkas(jalan.mulai, jalan.selesai) + '</div>'
+            ? '<div class="slot-jalan">Berjalan: <b>' + (baris.length > 1 ? 'Tahap ' + tahapJalan + ' · ' : '') + (jalan.judul ? aman(jalan.judul) : 'Tugas ' + jalan.ke) + '</b> · ' + rentangTanggalRingkas(jalan.mulai, jalan.selesai) + '</div>'
             : '<div class="slot-jalan kosong">Tidak ada tugas yang sedang berjalan</div>';
           return `
           <article class="member-card slot-card ${orang.telat > 0 ? 'ada-tugas-telat' : ''}">
@@ -9803,7 +9961,10 @@
   });
 
   function tampilkanModulTambahan(data) {
-    const catatan = data.catatan || [], kalender = data.kalender || [], ujian = data.tugasKoreksiUjian || [], rekapUjian = data.rekapKoreksiUjian || [];
+    const catatan = data.catatan || [], kalender = data.kalender || [], ujian = data.tugasKoreksiUjian || [];
+    const hariIniRekap = tanggalHariIniLokal();
+    const rekapUjian = ujian.filter(function(x) { return x.mulai && x.mulai <= hariIniRekap; })
+      .sort(function(a, b) { return String(b.mulai || '').localeCompare(String(a.mulai || '')); });
     if (catatanSedangEdit === null) gambarCatatan(catatan);   // jangan timpa baris yang sedang diedit
     gambarKalender(data);
     isiPilihanTugas(data.dataAnggota || [], data.materiPelajaran || []);
@@ -11744,14 +11905,34 @@
   let dataUjianTersimpan = [];
   let dataRekapUjianTersimpan = [];
 
+  // Rekap Koreksi Hasil Ujian: sama dengan Rekap Pembuatan Soal (tugas yang tanggal mulainya sudah tiba)
   function tampilkanRekapUjian(daftar) {
-    const data = saringDaftarTugas(daftar, 'rekapUjian');
-    const rows = data.map(function(x) {
-      return '<tr><td>' + aman(x.nama) + '</td><td>' + aman(x.tugas) + '</td><td>' + aman(x.kelas) +
-        '</td><td>' + aman(x.tahapUjian || '–') + '</td><td>' + aman(x.tingkat) + '</td><td>' + aman(x.madrasah || '–') + '</td><td>' + formatTanggal(x.mulai) + ' – ' + formatTanggal(x.selesai) +
-        '</td><td>' + formatTanggal(x.tanggalSelesaiPengerjaan) + '</td></tr>';
+    perbaruiDropdownFilterTugas('rekapUjian', dataRekapUjianTersimpan || daftar);
+    daftar = saringDaftarTugas(daftar, 'rekapUjian');
+    const jumlahSelesai = daftar.filter(function(item) { return statusTampilanRekap(item) === 'Selesai'; }).length;
+    const jumlahProses = daftar.filter(function(item) { return statusTampilanRekap(item) === 'Proses'; }).length;
+    const jumlahTelat = daftar.filter(function(item) { return statusTampilanRekap(item) === 'Telat/Belum'; }).length;
+    const ringkasan = `
+      <div class="summary-grid">
+        <div class="summary-card"><strong>${daftar.length}</strong><span>Total tugas dimulai</span></div>
+        <div class="summary-card"><strong>${jumlahSelesai}</strong><span>Tugas selesai</span></div>
+        <div class="summary-card"><strong>${jumlahProses}</strong><span>Proses</span></div>
+        <div class="summary-card"><strong>${jumlahTelat}</strong><span>Telat/Belum</span></div>
+      </div>
+    `;
+    const kartu = daftar.map(function(item, i) {
+      const statusTampil = statusTampilanRekap(item);
+      const kelas = statusTampil === 'Selesai' ? 'ok' : statusTampil === 'Proses' ? 'proses' : 'telat';
+      return kartuTugasKB(item, {
+        no: i + 1,
+        selesai: statusTampil === 'Selesai', telat: kelas === 'telat',
+        status: { teks: aman(statusTampil), kelas: kelas },
+        metaLabel: 'Selesai dikerjakan', metaTanggal: item.tanggalSelesaiPengerjaan,
+        tengah: '<div class="pn-tengah">' + (item.tahapTugas ? '<span class="kb-chip">Tahap Tugas ' + aman(item.tahapTugas) + '</span>' : '') + htmlProgresNilai(item) + '</div>'
+      });
     });
-    document.getElementById('daftarRekapUjian').innerHTML = renderTabel(['Anggota', 'Tugas Koreksi Ujian', 'Kelas', 'Tahap Ujian', 'Tingkat', 'Madrasah', 'Tanggal tugas', 'Selesai dikerjakan'], rows);
+    document.getElementById('daftarRekapUjian').innerHTML = ringkasan +
+      daftarKartuSederhana(kartu, 'Tidak ada tugas yang sesuai filter.', 'tugas');
   }
 
   function tampilkanDaftarAgendaMenu(daftar) {
@@ -11765,21 +11946,224 @@
     document.getElementById('daftarAgendaMenu').innerHTML = renderTabel(['Tanggal', 'Jam', 'Agenda', 'Tempat', 'Penanggung jawab', 'Keterangan', 'Aksi'], rows);
   }
 
+  // Filter kartu Tahap Tugas untuk Tugas Koreksi Hasil Ujian (sama seperti Tugas Pembuatan Soal)
+  let filterTahapTugasUjian = null;
+  function gambarFilterTahapTugasUjian(daftar) {
+    const wadah = document.getElementById('filterTahapTugasUjian');
+    if (!wadah) return;
+    const ada = (daftar || []).map(function(x) { return Number(x.tahapTugas) || 0; });
+    const maks = Math.max.apply(null, [3].concat(ada));
+    if (filterTahapTugasUjian === null) {
+      const jalan = (typeof tahapTugasBerjalan === 'function') ? Number(tahapTugasBerjalan()) || 0 : 0;
+      filterTahapTugasUjian = jalan && ada.indexOf(jalan) >= 0 ? jalan : 0;
+    }
+    const pilihan = [0].concat(Array.from({ length: maks }, function(_, i) { return i + 1; }));
+    wadah.innerHTML = '<div class="dok-baris" style="--kolom-tt:' + pilihan.length + '">' + pilihan.map(function(t) {
+      const aktif = filterTahapTugasUjian === t;
+      const jumlah = t ? ada.filter(function(v) { return v === t; }).length : ada.length;
+      return '<button type="button" class="dok-kartu' + (aktif ? ' aktif' : '') + '" data-tahap-tugas-ujian="' + t + '" aria-pressed="' + aktif + '">' +
+        (t ? 'TAHAP TUGAS ' + t : 'SEMUA TAHAP TUGAS') + '<small style="display:block; margin-top:3px; font-size:11px; font-weight:600; opacity:.8; letter-spacing:0;">' + jumlah + ' tugas</small></button>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('click', function(event) {
+    const kartu = event.target.closest('[data-tahap-tugas-ujian]');
+    if (kartu) {
+      filterTahapTugasUjian = Number(kartu.dataset.tahapTugasUjian) || 0;
+      tampilkanDaftarTugasUjian(dataUjianTersimpan);
+      return;
+    }
+    if (event.target.closest('[data-reset-filter="ujian"]')) {
+      filterTahapTugasUjian = 0;
+      setTimeout(function() { tampilkanDaftarTugasUjian(dataUjianTersimpan); }, 0);
+    }
+  });
+
   function tampilkanDaftarTugasUjian(daftar) {
-    const data = saringDaftarTugas(daftar, 'ujian');
+    perbaruiDropdownFilterTugas('ujian', daftar);
+    gambarFilterTahapTugasUjian(daftar);
+    const data = saringDaftarTugas(daftar, 'ujian').filter(function(item) {
+      return !filterTahapTugasUjian || Number(item.tahapTugas) === filterTahapTugasUjian;
+    });
     gambarBaganPersentase('baganTugasUjian', data);
     const rows = data.map(function(x, i) {
       const selesai = String(x.status || '').toLowerCase() === 'selesai';
-      return '<tr><td>' + (i + 1) + '</td><td>' + aman(x.nama) + '</td><td>' + aman(x.tugas) + '</td><td>' + aman(x.kelas) +
-        '</td><td>' + aman(x.tahapUjian || '–') + '</td><td>' + aman(x.tingkat) + '</td><td>' + aman(x.madrasah || '–') + '</td><td>' + formatTanggal(x.mulai) + ' – ' + formatTanggal(x.selesai) +
-        '</td><td>' + aman(x.status) + '</td><td>' +
-        '<button class="button secondary small" data-action="editUjian" data-row="' + x.nomorBaris + '" data-kunci="' + aman(x.kunci || '') + '">✎ Edit</button> ' +
-        '<button class="button small" style="background:#e05252;color:#fff;" data-action="hapusUjian" data-key="' + aman(x.kunci || '') + '" data-nama="' + aman(x.tugas) + '">🗑 Hapus</button> ' +
-        (selesai ? '<button class="button secondary small" data-action="belumUjian" data-row="' + x.nomorBaris + '" data-kunci="' + aman(x.kunci || '') + '">Belum</button>' : '<button class="button small" data-action="selesaiUjian" data-row="' + x.nomorBaris + '" data-kunci="' + aman(x.kunci || '') + '">Tandai Selesai</button>') +
-        '</td></tr>';
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${aman(x.nama)}</td>
+          <td>${aman(x.tugas || '–')}</td>
+          <td>${aman(x.kelas || '–')}</td>
+          <td>${aman(x.tahapUjian || '–')}</td>
+          <td>${x.tahapTugas ? aman(x.tahapTugas) : '–'}</td>
+          <td>${aman(x.tingkat || '–')}</td>
+          <td>${aman(x.madrasah || '–')}</td>
+          <td style="white-space:nowrap">${x.mulai ? aman(rentangTanggalRingkas(x.mulai, x.selesai)) : '–'}</td>
+          <td>${htmlProgresNilai(x)}</td>
+          <td>${aman(x.status || 'Belum')}</td>
+          <td>
+            <button class="button secondary small" data-action="editUjian" data-row="${x.nomorBaris}" data-kunci="${aman(x.kunci || '')}">✎ Edit</button>
+            <button class="button small" style="background:#e05252; color:#fff;" data-action="hapusUjian" data-key="${aman(x.kunci || '')}" data-nama="${aman(x.tugas)}">🗑 Hapus</button>
+            ${selesai
+              ? `<span class="badge" style="background:var(--hijau-soft);color:var(--hijau);border-color:var(--hijau);">✓ Selesai</span>
+                 <button class="button secondary small" data-action="belumUjian" data-row="${x.nomorBaris}" data-kunci="${aman(x.kunci || '')}" title="Kembalikan ke Belum">↺</button>`
+              : `<button class="button small" data-action="selesaiUjian" data-row="${x.nomorBaris}" data-kunci="${aman(x.kunci || '')}">Tandai Selesai</button>`}
+          </td>
+        </tr>
+      `;
     });
-    document.getElementById('daftarTugasUjian').innerHTML = renderTabel(['No', 'Anggota', 'Tugas', 'Kelas', 'Tahap Ujian', 'Tingkat', 'Madrasah', 'Tanggal', 'Status', 'Aksi'], rows);
+    document.getElementById('daftarTugasUjian').innerHTML = renderTabel(['No', 'Anggota', 'Tugas/Koreksi', 'Kelas', 'Tahap Ujian', 'Tahap Tugas', 'Tingkat', 'Madrasah', 'Tanggal Koreksi', 'Nilai', 'Status', 'Aksi'], rows);
   }
+
+
+  // ===== Progres input nilai untuk tugas Koreksi Hasil Ujian =====
+  // Tugas selesai otomatis saat nilai fan/kelas itu terisi 100% (dicek server setiap nilai disimpan
+  // dan setiap menu Tugas Koreksi / Rekap Koreksi dibuka). Admin tetap bisa menandai selesai manual.
+  let progresNilaiKoreksiPeta = {}, progresNilaiWaktu = 0, progresNilaiJalan = false;
+  function htmlProgresNilai(x) {
+    const p = progresNilaiKoreksiPeta[x.kunci];
+    if (!p) return '<span class="pn pn-kosong" title="Tingkat ini tidak memakai Input Nilai, atau progres belum dimuat">—</span>';
+    if (!p.kolomAda) return '<span class="pn pn-awas" title="Kolom fan ini belum ada di sheet nilai">Kolom belum ada</span>';
+    const pct = p.total ? Math.round(p.terisi / p.total * 100) : 0;
+    return '<span class="pn' + (pct === 100 ? ' pn-penuh' : '') + '" title="Nilai terisi ' + p.terisi + ' dari ' + p.total + ' siswa">' +
+      '<i style="--pn:' + pct + '%"></i><b>' + pct + '%</b><small>' + p.terisi + '/' + p.total + '</small></span>';
+  }
+  function muatProgresNilaiKoreksi(paksa) {
+    if (progresNilaiJalan || !sesiAktif) return;
+    if (!paksa && Date.now() - progresNilaiWaktu < 60000) return;
+    progresNilaiJalan = true;
+    google.script.run
+      .withSuccessHandler(function(h) {
+        progresNilaiJalan = false; progresNilaiWaktu = Date.now();
+        progresNilaiKoreksiPeta = (h && h.progres) || {};
+        tampilkanDaftarTugasUjian(dataUjianTersimpan);
+        tampilkanRekapUjian(dataRekapUjianTersimpan);
+        if (h && h.ditandai) {
+          tampilkanNotifikasi(h.ditandai + ' tugas koreksi otomatis ditandai selesai (nilai sudah terisi 100%).', 'success');
+          muatAplikasi();
+        }
+      })
+      .withFailureHandler(function() { progresNilaiJalan = false; })
+      .progresNilaiKoreksi();
+  }
+
+  // ===== Tambah Koreksi Hasil Ujian MASAL dari tugas Pembuatan Soal =====
+  const KM_FILTER = ['kmTahapTugas', 'kmTahapUjian', 'kmTingkat', 'kmKelas', 'kmMadrasah', 'kmNama', 'kmStatus', 'kmCari'];
+  let kmCalon = [], kmDipilih = {};
+  function kmSumber() {
+    const d = dataAplikasiTersimpan || {};
+    const sudah = {};
+    (d.tugasKoreksiUjian || []).forEach(function(x) { if (x.kunci) sudah[x.kunci] = true; });
+    return (d.semuaTugas || []).filter(function(x) { return x.kunci && x.tugas && x.tugas !== '—' && !sudah[x.kunci]; });
+  }
+  function kmIsiSelect(id, label, nilaiNilai, format) {
+    const sel = document.getElementById(id), lama = sel.value;
+    sel.innerHTML = '<option value="">' + label + '</option>' + nilaiNilai.map(function(v) {
+      return '<option value="' + aman(v) + '">' + aman(format ? format(v) : v) + '</option>';
+    }).join('');
+    if (nilaiNilai.map(String).indexOf(lama) >= 0) sel.value = lama;
+  }
+  function kmUnik(daftar, ambil, urut) {
+    return Array.from(new Set(daftar.map(ambil).map(function(v) { return String(v || '').trim(); }).filter(Boolean))).sort(urut || function(a, b) { return a.localeCompare(b, 'id'); });
+  }
+  function kmGambarFilter() {
+    const sumber = kmSumber();
+    kmIsiSelect('kmTahapTugas', 'Semua tahap tugas', kmUnik(sumber, function(x) { return x.tahapTugas; }, function(a, b) { return a - b; }), function(v) { return 'Tahap Tugas ' + v; });
+    kmIsiSelect('kmTahapUjian', 'Semua tahap ujian', kmUnik(sumber, function(x) { return String(x.tahapUjian || '').toUpperCase(); }));
+    kmIsiSelect('kmTingkat', 'Semua tingkat', kmUnik(sumber, function(x) { return String(x.tingkat || '').toUpperCase(); }, urutTingkat));
+    kmIsiSelect('kmKelas', 'Semua kelas', kmUnik(sumber, function(x) { return kelasRingkasSetorSoal(x.kelas); }, urutKelas));
+    kmIsiSelect('kmMadrasah', 'Semua madrasah', kmUnik(sumber, function(x) { return String(x.madrasah || '').toUpperCase(); }));
+    kmIsiSelect('kmNama', 'Semua anggota', kmUnik(sumber, function(x) { return x.nama; }));
+  }
+  function kmGambarDaftar() {
+    const v = function(id) { return document.getElementById(id).value.trim(); };
+    const cari = v('kmCari').toLocaleLowerCase('id');
+    kmCalon = kmSumber().filter(function(x) {
+      if (v('kmTahapTugas') && String(x.tahapTugas || '') !== v('kmTahapTugas')) return false;
+      if (v('kmTahapUjian') && String(x.tahapUjian || '').toUpperCase() !== v('kmTahapUjian')) return false;
+      if (v('kmTingkat') && String(x.tingkat || '').toUpperCase() !== v('kmTingkat')) return false;
+      if (v('kmKelas') && kelasRingkasSetorSoal(x.kelas) !== v('kmKelas')) return false;
+      if (v('kmMadrasah') && String(x.madrasah || '').toUpperCase() !== v('kmMadrasah')) return false;
+      if (v('kmNama') && String(x.nama || '').trim() !== v('kmNama')) return false;
+      const sel = String(x.status || '').toLowerCase() === 'selesai';
+      if (v('kmStatus') === 'Selesai' && !sel) return false;
+      if (v('kmStatus') === 'Belum' && sel) return false;
+      if (cari && [x.tugas, x.nama, x.kelas].join(' ').toLocaleLowerCase('id').indexOf(cari) < 0) return false;
+      return true;
+    }).sort(function(a, b) { return String(a.nama).localeCompare(String(b.nama), 'id') || String(a.tugas).localeCompare(String(b.tugas), 'id'); });
+    const wadah = document.getElementById('kmDaftar');
+    wadah.innerHTML = kmCalon.length ? kmCalon.map(function(x, i) {
+      const sel = String(x.status || '').toLowerCase() === 'selesai';
+      return '<label class="km-item"><input type="checkbox" data-km-pilih="' + aman(x.kunci) + '"' + (kmDipilih[x.kunci] ? ' checked' : '') + '>' +
+        '<span class="km-no">' + (i + 1) + '</span>' +
+        '<span class="km-isi"><b>' + aman(x.tugas) + '</b><small>' + aman([x.nama, x.kelas ? 'Kelas ' + x.kelas : '', x.tingkat, x.tahapUjian, x.madrasah].filter(Boolean).join(' · ')) + '</small></span>' +
+        (x.tahapTugas ? '<span class="mt-tt" title="Tahap Tugas ' + aman(x.tahapTugas) + '">' + aman(x.tahapTugas) + '</span>' : '') +
+        '<span class="km-st' + (sel ? ' ok' : '') + '">' + (sel ? 'Soal selesai' : 'Soal belum') + '</span></label>';
+    }).join('') : '<div class="empty" style="padding:18px">Tidak ada tugas Pembuatan Soal yang sesuai filter (atau semuanya sudah punya koreksi).</div>';
+    kmPerbaruiRingkas();
+  }
+  function kmPerbaruiRingkas() {
+    const nPilih = kmCalon.filter(function(x) { return kmDipilih[x.kunci]; }).length;
+    document.getElementById('kmRingkas').innerHTML = '<b>' + nPilih + '</b> dipilih dari ' + kmCalon.length + ' tugas';
+    const semua = document.getElementById('kmPilihSemua');
+    semua.checked = kmCalon.length > 0 && nPilih === kmCalon.length;
+    semua.indeterminate = nPilih > 0 && nPilih < kmCalon.length;
+    document.getElementById('kmSimpan').textContent = nPilih ? 'Tambahkan ' + nPilih + ' Tugas' : 'Tambahkan';
+  }
+  function bukaKoreksiMasal() {
+    if (!dataAplikasiTersimpan) return;
+    kmDipilih = {};
+    kmGambarFilter();
+    const jalan = typeof tahapTugasBerjalan === 'function' ? tahapTugasBerjalan() : 0;
+    const selTt = document.getElementById('kmTahapTugas');
+    if (jalan && Array.from(selTt.options).some(function(o) { return o.value === String(jalan); })) selTt.value = String(jalan);
+    document.getElementById('kmError').textContent = '';
+    kmGambarDaftar();
+    document.getElementById('kmOverlay').hidden = false;
+  }
+  document.addEventListener('click', function(event) {
+    if (event.target.closest('[data-buka-koreksi-masal]')) {
+      if (!adminAktif()) { bukaHalaman('manajemenTugas'); return; }
+      bukaKoreksiMasal();
+    }
+  });
+  KM_FILTER.forEach(function(id) {
+    const el = document.getElementById(id);
+    el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', kmGambarDaftar);
+  });
+  document.getElementById('kmDaftar').addEventListener('change', function(event) {
+    const cb = event.target.closest('[data-km-pilih]');
+    if (!cb) return;
+    if (cb.checked) kmDipilih[cb.dataset.kmPilih] = true; else delete kmDipilih[cb.dataset.kmPilih];
+    kmPerbaruiRingkas();
+  });
+  document.getElementById('kmPilihSemua').addEventListener('change', function() {
+    const on = this.checked;
+    kmCalon.forEach(function(x) { if (on) kmDipilih[x.kunci] = true; else delete kmDipilih[x.kunci]; });
+    document.querySelectorAll('#kmDaftar [data-km-pilih]').forEach(function(cb) { cb.checked = on; });
+    kmPerbaruiRingkas();
+  });
+  document.getElementById('formKoreksiMasal').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const pesan = document.getElementById('kmError'), tombol = document.getElementById('kmSimpan');
+    const kunci = kmCalon.filter(function(x) { return kmDipilih[x.kunci]; }).map(function(x) { return x.kunci; });
+    const mulai = document.getElementById('kmMulai').value, selesai = document.getElementById('kmSelesai').value;
+    if (!kunci.length) { pesan.textContent = 'Centang minimal satu tugas.'; return; }
+    if (!mulai || !selesai) { pesan.textContent = 'Isi tanggal mulai dan selesai koreksi.'; return; }
+    if (selesai < mulai) { pesan.textContent = 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.'; return; }
+    pesan.textContent = ''; tombol.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(hasil) {
+        tombol.disabled = false;
+        document.getElementById('kmOverlay').hidden = true;
+        tampilkanNotifikasi(hasil || 'Tugas koreksi ditambahkan.', 'success');
+        muatAplikasi();
+      })
+      .withFailureHandler(function(er) {
+        tombol.disabled = false;
+        pesan.textContent = er && er.message ? er.message : String(er);
+      })
+      .tambahKoreksiUjianMasal({ kunci: kunci, mulai: mulai, selesai: selesai });
+  });
 
   function isiNilai(id, nilai) { document.getElementById(id).value = nilai == null ? '' : nilai; }
   function cariBaris(daftar, baris) { return (daftar || []).find(function(x) { return Number(x.nomorBaris) === Number(baris); }); }
@@ -11824,14 +12208,14 @@
     } else if (aksi === 'hapusUjian') {
       const kunciTugas = tombol.dataset.key;
       if (!kunciTugas) return;
-      konfirmasi({ jenis: 'bahaya', judul: 'Hapus tugas koreksi ujian?', ya: 'Ya, hapus', pesan: '"' + (tombol.dataset.nama || 'Tugas ini') + '" akan dihapus.\nTugas yang sama juga akan dihapus dari Pembuatan Soal.' }).then(function(ok) {
+      konfirmasi({ jenis: 'bahaya', judul: 'Hapus tugas koreksi ujian?', ya: 'Ya, hapus', pesan: 'Koreksi "' + (tombol.dataset.nama || 'tugas ini') + '" akan dihapus.\nTugas Pembuatan Soal-nya tetap ada.' }).then(function(ok) {
       if (!ok) return;
       mintaPin().then(function(pin) {
         if (!pin) return;
         google.script.run
           .withSuccessHandler(function(pesan) { tampilkanNotifikasi(pesan || 'Tugas berhasil dihapus.', 'success'); muatAplikasi(); })
           .withFailureHandler(function(error) { tampilkanNotifikasi(error && error.message ? error.message : String(error), 'error'); })
-          .hapusPenugasan(kunciTugas, pin);
+          .hapusTugasKoreksiUjian(kunciTugas, pin);
       });
       });
     }
@@ -12995,6 +13379,15 @@
       madrasahAda.map(function(t) { return '<option value="' + aman(t) + '">' + aman(t) + '</option>'; }).join('');
     selM.value = madrasahAda.indexOf(sebelumM) >= 0 ? sebelumM : '';
 
+    // pilihan Tahap Tugas: dari data yang ada
+    const selTt = document.getElementById('mtFilterTahapTugas');
+    const sebelumTt = selTt.value;
+    const ttAda = Array.from(new Set(mtDaftar.map(function(g) { return Number(g.tahapTugas) || 0; }).filter(Boolean))).sort(function(a, b) { return a - b; }).map(String);
+    selTt.innerHTML = '<option value="">Semua tahap tugas</option>' +
+      ttAda.map(function(t) { return '<option value="' + t + '">Tahap Tugas ' + t + '</option>'; }).join('');
+    selTt.value = ttAda.indexOf(sebelumTt) >= 0 ? sebelumTt : '';
+    const tahapTugasPilih = selTt.value;
+
     const tingkatPilih = selT.value;
     const tahapPilih = selTh.value;
     const madrasahPilih = selM.value;
@@ -13009,6 +13402,7 @@
       let milik = mtDaftar.filter(function(g) { return norm(g.nama) === norm(nama); });
       if (tingkatPilih) milik = milik.filter(function(g) { return norm(g.tingkat) === tingkatPilih; });
       if (tahapPilih) milik = milik.filter(function(g) { return norm(g.tahapUjian) === tahapPilih; });
+      if (tahapTugasPilih) milik = milik.filter(function(g) { return String(Number(g.tahapTugas) || '') === tahapTugasPilih; });
       if (madrasahPilih) milik = milik.filter(function(g) { return norm(g.madrasah) === madrasahPilih; });
       if (jenisPilih === 'soal') milik = milik.filter(function(g) { return !!g.soal; }).map(function(g) {
         const soal = g.soal;
@@ -13018,7 +13412,7 @@
         const ujian = g.ujian;
         return Object.assign({}, g, { soal: null, total: 1, selesaiN: selesaiItem(ujian) ? 1 : 0, persen: selesaiItem(ujian) ? 100 : 0, sumber: g });
       });
-      if ((tingkatPilih || tahapPilih || madrasahPilih || jenisPilih) && !milik.length) return;
+      if ((tingkatPilih || tahapPilih || tahapTugasPilih || madrasahPilih || jenisPilih) && !milik.length) return;
       if (kata) {
         const cocokNama = nama.toLocaleLowerCase('id').indexOf(kata) >= 0;
         const cocokTugas = milik.some(function(g) {
@@ -13056,6 +13450,7 @@
     const filterAktif = [];
     if (kata) filterAktif.push('“' + document.getElementById('mtCari').value.trim() + '”');
     if (jenisPilih) filterAktif.push(jenisPilih === 'soal' ? 'Pembuatan Soal' : 'Koreksi Hasil Ujian');
+    if (tahapTugasPilih) filterAktif.push('Tahap Tugas ' + tahapTugasPilih);
     if (tahapPilih) filterAktif.push(tahapPilih);
     if (tingkatPilih) filterAktif.push(tingkatPilih);
     if (madrasahPilih) filterAktif.push(madrasahPilih);
@@ -13064,6 +13459,7 @@
     const admin = adminAktif();
     document.getElementById('mtUnduhTemplate').hidden = !admin;
     document.getElementById('mtImpor').hidden = !admin;
+    document.getElementById('mtKoreksiMasal').hidden = !admin;
     document.getElementById('mtSinkronInput').hidden = !admin;
   }
 
@@ -13143,7 +13539,10 @@
   }
   const tanggalMt = pasangTanggalTahap({ tahap: 'mtTahapTugas', mulai: 'mtMulai', selesai: 'mtSelesai', info: 'mtTugasKeInfo' });
   const tanggalEditTugas = pasangTanggalTahap({ tahap: 'editTugasTahapTugas', mulai: 'editTugasMulai', selesai: 'editTugasSelesai', info: 'editTugasKeInfo' });
-  const tanggalEditUjian = pasangTanggalTahap({ tahap: 'editUjianTahapTugas', mulai: 'editUjianMulai', selesai: 'editUjianSelesai', info: 'editUjianKeInfo' });
+  // Koreksi Hasil Ujian: tanggal selalu manual (tidak mengikuti Tanggal Tugas)
+  const tanggalEditUjian = { perbarui: function() {
+    ['editUjianMulai', 'editUjianSelesai'].forEach(function(id) { const f = document.getElementById(id).closest('.field'); if (f) f.hidden = false; });
+  } };
 
   // Nomor tugas milik semua tugas. Banyaknya nomor = banyaknya tugas (Pembuatan Soal) anggota itu di tahap tugas;
   // N tugas selesai -> Tugas 1..N hijau; nomor berikutnya menurut tanggal nomor itu di menu Tanggal Tugas.
@@ -13187,7 +13586,7 @@
     return '<div class="slot-angka">' + daftar.map(function(t) {
       const label = t.status === 'Terlambat' ? 'Belum/Telat' : t.status;
       const data = bisaKlik ? ' role="button" tabindex="0" data-nomor-anggota="' + aman(pemilik.nama) + '" data-nomor-tahap="' + pemilik.tahap + '" data-nomor-ke="' + t.ke + '"' : '';
-      return '<span class="' + KELAS_NOMOR[t.status] + '"' + data + ' title="Tugas ' + t.ke + ' · ' + aman(label) +
+      return '<span class="' + KELAS_NOMOR[t.status] + '"' + data + ' title="' + (t.judul ? aman(t.judul) : 'Tugas ' + t.ke) + ' · ' + aman(label) +
         (t.keterangan ? ' · ' + aman(t.keterangan) : '') + (bisaKlik ? ' — klik untuk mengatur' : '') + '">' + t.ke + '</span>';
     }).join('') + '</div>';
   }
@@ -13579,6 +13978,7 @@
   document.getElementById('mtFilterTingkat').addEventListener('change', renderManajemenTugas);
   document.getElementById('mtFilterJenis').addEventListener('change', renderManajemenTugas);
   document.getElementById('mtFilterTahap').addEventListener('change', renderManajemenTugas);
+  document.getElementById('mtFilterTahapTugas').addEventListener('change', renderManajemenTugas);
   document.getElementById('mtFilterMadrasah').addEventListener('change', renderManajemenTugas);
   document.getElementById('mtBatal').addEventListener('click', function() { document.getElementById('mtOverlay').hidden = true; });
   document.getElementById('formMtTambah').addEventListener('submit', function(e) {
@@ -13827,12 +14227,11 @@
       }
       const keSoal = yaTidakImpor(ambil(row, k.soal)), keUjian = yaTidakImpor(ambil(row, k.ujian));
       if (keSoal === null) salah.push('PEMBUATAN SOAL harus YA/TIDAK');
-      if (keUjian === null) salah.push('KOREKSI UJIAN harus YA/TIDAK');
-      if (keSoal === false && keUjian === false) salah.push('Pembuatan Soal & Koreksi Ujian keduanya TIDAK');
+      if (keSoal === false) salah.push('PEMBUATAN SOAL = TIDAK dilewati (Koreksi Hasil Ujian kini ditambahkan lewat tombol ＋ Koreksi Hasil Ujian)');
       if (!tahapUjian) awas.push('Tahap ujian kosong');
       hasil.push({
         baris: r + 1, nama: nama, tingkat: tingkat, kelas: kelas, tugas: fan, tahapUjian: tahapUjian, tahapTugas: tahapTugas, tugasKe: tugasKe || '', madrasah: norm(ambil(row, k.madrasah)),
-        mulai: mulai, selesai: selesai, keSoal: keSoal !== false, keUjian: keUjian !== false, salah: salah, awas: awas
+        mulai: mulai, selesai: selesai, keSoal: true, keUjian: false, salah: salah, awas: awas
       });
     }
     return hasil;
