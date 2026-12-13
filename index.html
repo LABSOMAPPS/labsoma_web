@@ -3493,6 +3493,8 @@
     .pn-kosong { color: var(--redup); }
     .pn-awas { color: var(--kuning); font-weight: 700; }
     .pn-tengah { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .dk-awas { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--kuning-soft); color: var(--kuning); font-size: 12.5px; font-weight: 700; text-align: left; }
+    .mt-bukan-sonik { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; text-transform:none; vertical-align:middle; background:var(--kuning-soft); color:var(--kuning); }
 </style>
 <style id="mobile-input-standalone-page">
   @media (max-width: 768px) {
@@ -4275,7 +4277,6 @@
             <button class="nav-button input-admin-only" data-page="inputNilai" data-input-tab="siswa" data-input-title="Data Induk Siswa">Data Induk Siswa</button>
             <button class="nav-button" data-page="inputNilai" data-input-tab="komplen" data-input-title="Komplain">Komplain</button>
             <button class="nav-button" data-page="inputNilai" data-input-tab="analisa" data-input-title="Analisa Nilai">Analisa Nilai</button>
-            <button class="nav-button" data-page="inputNilai" data-input-tab="analisasoal" data-input-title="Analisa Soal">Analisa Soal</button>
           </div>
         </div>
 
@@ -5245,8 +5246,8 @@
             <div class="field"><label for="penggunaPeran">Peran</label><select id="penggunaPeran" required></select></div>
             <div class="field full"><label for="penggunaSandi" id="labelSandi">Password</label><input id="penggunaSandi" type="password" autocomplete="new-password"></div>
             <div class="field full"><label for="penggunaInputNilai">Akses Input Nilai</label>
-              <select id="penggunaInputNilai"><option value="">Tidak ada</option><option value="GURU">Guru (input nilai sesuai tugas penilaian)</option><option value="ADMIN">Admin Input Nilai</option></select>
-              <small style="color:var(--redup)">Masuk Input Nilai memakai akun ini, tanpa password tambahan. Jadwal & tugas penilaian diatur di Input Nilai › Guru &amp; Jadwal.</small></div>
+              <select id="penggunaInputNilai"><option value="">Tidak terdaftar</option><option value="YA">Terdaftar</option></select>
+              <small style="color:var(--redup)">Hak di Input Nilai mengikuti <b>Peran</b>: Admin = semua; Korektor = melihat &amp; mengisi semua data (tanpa menu admin); Sonik = hanya fan/kelas yang ditugaskan, sesuai jadwal. Admin &amp; Korektor bisa masuk tanpa didaftarkan; Sonik wajib terdaftar. Jadwal &amp; tugas penilaian diatur di Input Nilai › Guru &amp; Jadwal.</small></div>
             <label class="field full"><span><input id="penggunaAktif" type="checkbox" checked style="width:auto"> Akun aktif (boleh masuk)</span></label>
           </div>
           <div class="modal-error" id="penggunaError"></div>
@@ -6352,6 +6353,7 @@
       <h2 id="dkJudul">Keluar dari akun?</h2>
       <p>Untuk membuka aplikasi lagi, Anda perlu masuk kembali dengan username dan kata sandi.</p>
       <div class="dk-akun" id="dkAkun" hidden><i id="dkInisial"></i><span id="dkNama"></span></div>
+      <p class="dk-awas" id="dkNilaiTertunda" hidden></p>
       <div class="dk-aksi">
         <button class="button secondary" type="button" id="dkBatal">Batal</button>
         <button class="button bahaya" type="button" id="dkKeluar">Ya, Keluar</button>
@@ -6620,9 +6622,15 @@
   }
   const inputNilaiFrame = document.getElementById('inputNilaiFrame');
   if (inputNilaiFrame) inputNilaiFrame.addEventListener('load', kirimKonteksKeInputNilai);
+  window.nilaiInputBelumTerkirim = 0;
+  window.addEventListener('beforeunload', function(e) {
+    if (!window.nilaiInputBelumTerkirim) return;
+    e.preventDefault(); e.returnValue = '';
+  });
   window.addEventListener('message', function(event) {
     if (!inputNilaiFrame || event.source !== inputNilaiFrame.contentWindow || !event.data) return;
         if (event.data.type === 'labsoma-exit-input') { bukaHalaman('dashboard'); return; }
+    if (event.data.type === 'labsoma-input-pending') { window.nilaiInputBelumTerkirim = Number(event.data.jumlah) || 0; return; }
     if (event.data.type === 'labsoma-input-unlocked') {
       labsomaInputUnlocked = true;
       document.body.dataset.inputRole = String(event.data.role || '').toUpperCase();
@@ -6744,14 +6752,14 @@
       ['inputNilai', 'Cek Alpa', 'Nilai belum masuk', 'awas', 'alpa'],
       ['inputNilai', 'Data Induk Siswa', 'Daftar siswa', 'siswa', 'siswa'],
       ['inputNilai', 'Komplain', 'Laporan nilai', 'keluhan', 'komplen'],
-      ['inputNilai', 'Analisa Nilai', 'Sebaran nilai', 'grafik', 'analisa'],
-      ['inputNilai', 'Analisa Soal', 'Kualitas butir', 'pai', 'analisasoal']
+      ['inputNilai', 'Analisa Nilai', 'Sebaran nilai', 'grafik', 'analisa']
+
     ]],
     ['Aplikasi Lain', [
       ['dataBankSoal', 'Data Bank Soal', 'Arsip soal', 'data'],
       ['tulisPegon', 'Tulis Pegon', 'Huruf pegon', 'pena'],
       ['laporanAbsensi', 'Laporan Absensi', 'Kehadiran', 'hadir'],
-      ['analisa', 'Analisa', 'Analisa nilai umum', 'pai']
+      ['analisa', 'Analisa Soal', 'Aplikasi analisa soal', 'pai']
     ]]
   ];
 
@@ -6905,6 +6913,9 @@
     document.getElementById('dkAkun').hidden = !nama;
     document.getElementById('dkNama').textContent = nama + (sesiAktif && sesiAktif.label ? ' · ' + sesiAktif.label : '');
     document.getElementById('dkInisial').textContent = (nama.trim().charAt(0) || '?').toUpperCase();
+    const awasNilai = document.getElementById('dkNilaiTertunda');
+    awasNilai.hidden = !window.nilaiInputBelumTerkirim;
+    awasNilai.textContent = '⚠ ' + window.nilaiInputBelumTerkirim + ' nilai Input Nilai belum terkirim. Nilai itu tetap tersimpan di perangkat ini dan dikirim saat Anda masuk lagi, tetapi sebaiknya tunggu sampai terkirim.';
     const tombol = document.getElementById('dkKeluar');
     tombol.disabled = false; tombol.textContent = 'Ya, Keluar';
     document.getElementById('keluarOverlay').hidden = false;
@@ -13097,7 +13108,7 @@
           '<td>' + aman(u.username) + '</td>' +
           '<td>' + aman(labelPeran(u.role)) + '</td>' +
           '<td>' + (u.aktif ? '<span class="badge">Aktif</span>' : '<span class="badge waiting">Nonaktif</span>') + '</td>' +
-          '<td>' + (u.inputNilai ? '<span class="badge">' + (u.inputNilai === 'ADMIN' ? 'Admin' : 'Guru') + '</span>' : '<span style="color:var(--redup)">—</span>') + '</td>' +
+          '<td>' + (u.inputNilai ? '<span class="badge">Terdaftar</span>' : '<span style="color:var(--redup)">—</span>') + '</td>' +
           '<td><button class="button secondary small" data-pengguna="edit" data-username="' + aman(u.username) + '">✎ Edit</button>' +
           (saya ? '' : ' <button class="button secondary small" data-pengguna="keluarkan" data-username="' + aman(u.username) + '" title="Paksa keluar dari semua perangkat (HP hilang/dipinjam)">⎋ Keluarkan</button>') +
           (saya ? '' : ' <button class="button small" style="background:#e05252;color:#fff;" data-pengguna="hapus" data-username="' + aman(u.username) + '">🗑 Hapus</button>') +
@@ -13127,8 +13138,8 @@
     document.getElementById('penggunaSandi').required = baru;
     document.getElementById('labelSandi').textContent = baru ? 'Password (minimal 6 karakter)' : 'Password baru (kosongkan jika tidak diganti)';
     document.getElementById('penggunaAktif').checked = baru ? true : !!u.aktif;
-    document.getElementById('penggunaInputNilai').value = baru ? '' : (u.inputNilai || '');
-    document.getElementById('penggunaInputNilai').dataset.awal = baru ? '' : (u.inputNilai || '');
+    document.getElementById('penggunaInputNilai').value = baru ? '' : (u.inputNilai ? 'YA' : '');
+    document.getElementById('penggunaInputNilai').dataset.awal = baru ? '' : (u.inputNilai ? 'YA' : '');
     document.getElementById('penggunaError').textContent = '';
     document.getElementById('penggunaOverlay').hidden = false;
     setTimeout(function () { document.getElementById('penggunaNama').focus(); }, 50);
@@ -13317,6 +13328,8 @@
     return g.tugas + (g.kelas ? ' (' + g.kelas + ')' : '');
   }
 
+  // anggota = akun Sonik aktif (dataAnggota dari server); nama lain yang memegang tugas tetap ditampilkan
+  function sonikKah(nama) { return ((dataAplikasiTersimpan || {}).dataAnggota || []).some(function(n) { return norm(n) === norm(nama); }); }
   function daftarAnggotaManajemen(data, grup) {
     const ada = {}, hasil = [];
     function tambah(n) {
@@ -13432,7 +13445,7 @@
           '<div class="mt-kartu-kepala">' +
             '<span class="kb-no" title="Nomor urut">' + mtAnggota.length + '</span>' +
             '<div class="kb-avatar" style="background:' + warnaInisialKB(nama) + '">' + aman(inisialNamaKB(nama)) + '</div>' +
-            '<div class="mt-kartu-nama"><b>' + aman(nama) + '</b><small>' + (tot ? milik.length + ' tugas · ' + sel + '/' + tot + ' selesai' : 'Belum ada tugas') + '</small></div>' +
+            '<div class="mt-kartu-nama"><b>' + aman(nama) + (sonikKah(nama) ? '' : ' <span class="mt-bukan-sonik" title="Nama ini memegang tugas tetapi bukan akun Sonik yang aktif (cek menu Pengguna)">bukan Sonik</span>') + '</b><small>' + (tot ? milik.length + ' tugas · ' + sel + '/' + tot + ' selesai' : 'Belum ada tugas') + '</small></div>' +
             '<div class="mt-kartu-progres" title="' + sel + ' dari ' + tot + ' selesai"><div class="mt-kartu-bar"><i style="width:' + pct + '%"></i></div><b>' + (tot ? pct + '%' : '—') + '</b></div>' +
             '<button type="button" class="button small" data-mt-tambah="' + (mtAnggota.length - 1) + '">＋ Tambah Tugas</button>' +
           '</div>' +
