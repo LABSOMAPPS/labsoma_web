@@ -1,0 +1,64 @@
+name: Bangun APK LABSOMA PPS
+
+# Berjalan otomatis setiap ada perubahan di cabang main, atau manual dari tab "Actions".
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # untuk membuat halaman "Releases" berisi APK
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Siapkan kunci tanda tangan
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > app/labsoma-release.jks
+            echo "KEYSTORE_FILE=app/labsoma-release.jks" >> "$GITHUB_ENV"
+            echo "Kunci rilis dipakai."
+          else
+            echo "::warning::Secrets kunci belum diisi — APK ditandatangani kunci debug (pembaruan bisa ditolak HP)."
+          fi
+
+      - name: Bangun APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          mkdir -p hasil
+          cp app/build/outputs/apk/release/*.apk "hasil/LabsomaPPS-${VERSION_NAME}.apk"
+
+      - name: Simpan APK (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LabsomaPPS-${{ env.VERSION_NAME }}
+          path: hasil/*.apk
+
+      - name: Terbitkan di halaman Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION_NAME }}
+          name: LABSOMA PPS ${{ env.VERSION_NAME }}
+          body: |
+            Unduh berkas **LabsomaPPS-${{ env.VERSION_NAME }}.apk** di bawah, lalu pasang di HP Android.
+            Jika HP menolak, izinkan "Pasang aplikasi tak dikenal" untuk browser/File Manager Anda.
+          files: hasil/*.apk
+          make_latest: true
