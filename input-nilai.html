@@ -4655,6 +4655,60 @@ async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
     }
 
   </script>
+
+  <script id="aplikasiAndroid">
+  // ===== APLIKASI ANDROID "LABSOMA PPS": cetak, unduh & tombol kembali di dalam Input Nilai =====
+  (function () {
+    const A = window.LabsomaAndroid;
+    if (!A) return;
+    // cetak: halaman ini membuka jendela baru lalu print(); di aplikasi diganti dialog cetak Android
+    window.open = function (url) {
+      if (url && url !== 'about:blank') { try { A.bukaTautan(new URL(url, location.href).href); } catch (e) {} return null; }
+      let html = '';
+      const dok = {
+        write: function () { html += Array.prototype.join.call(arguments, ''); },
+        writeln: function () { html += Array.prototype.join.call(arguments, '') + '\n'; },
+        open: function () { html = ''; }, close: function () {}
+      };
+      return {
+        document: dok, focus: function () {}, close: function () {}, addEventListener: function () {},
+        print: function () { const m = html.match(/<title>([^<]*)<\/title>/i); A.cetakHtml(html, m ? m[1] : 'Labsoma Input Nilai'); }
+      };
+    };
+    // unduhan Excel (<a download href="blob:...">) -> disimpan aplikasi ke folder Download
+    document.addEventListener('click', function (e) {
+      const a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!/^(blob:|data:)/.test(href)) return;
+      e.preventDefault(); e.stopPropagation();
+      fetch(href).then(function (r) { return r.blob(); }).then(function (b) {
+        const fr = new FileReader();
+        fr.onload = function () { const d = String(fr.result || ''); A.simpanBerkas(d.slice(d.indexOf(',') + 1), a.getAttribute('download') || 'berkas.xlsx', b.type || 'application/octet-stream'); };
+        fr.readAsDataURL(b);
+      });
+    }, true);
+    // tombol Kembali: tutup dialog / jendela / menu samping dulu
+    window.labsomaKembali = function () {
+      const dlg = Array.prototype.slice.call(document.querySelectorAll('dialog[open]'));
+      if (dlg.length) { dlg[dlg.length - 1].close(); return true; }
+      const modal = Array.prototype.filter.call(document.querySelectorAll('[id$="Modal"]'), function (el) {
+        return !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none';
+      });
+      if (modal.length) {
+        const m = modal[modal.length - 1];
+        const b = Array.prototype.find.call(m.querySelectorAll('button'), function (x) {
+          return /^(batal|tutup|tidak|kembali|nanti|×|✕)/i.test(String(x.textContent || '').trim()) || /close|tutup|batal/i.test(x.getAttribute('onclick') || '');
+        });
+        if (b) b.click(); else m.classList.add('hidden');
+        return true;
+      }
+      const bd = document.getElementById('sidebarBackdrop');
+      if (bd && !bd.classList.contains('hidden')) { if (typeof toggleSidebar === 'function') toggleSidebar(); else bd.classList.add('hidden'); return true; }
+      return false;
+    };
+  })();
+  </script>
 </body>
 </html>
 

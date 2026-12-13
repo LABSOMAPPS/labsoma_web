@@ -4280,37 +4280,6 @@
           </div>
         </div>
 
-        <!-- 8b. Data Bank Soal (aplikasi eksternal: databanksoal) -->
-        <button class="nav-button sonik-sidebar-item" data-page="dataBankSoal" id="sidebarNavBankSoal">
-          <span class="nav-icon-inline">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-          </span>
-          <span>Data Bank Soal</span>
-        </button>
-
-        <!-- 8c. Tulis Pegon (aplikasi eksternal: pegon) -->
-        <button class="nav-button sonik-sidebar-item" data-page="tulisPegon" id="sidebarNavPegon">
-          <span class="nav-icon-inline">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </span>
-          <span>Tulis Pegon</span>
-        </button>
-
-        <!-- 9. Laporan Absensi (aplikasi absensi, masuk otomatis dengan akun Labsoma) -->
-        <button class="nav-button sonik-sidebar-item" data-page="laporanAbsensi" id="sidebarNavAbsensi">
-          <span class="nav-icon-inline">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-          </span>
-          <span>Laporan Absensi</span>
-        </button>
-
-        <!-- 10. Analisa (Menu Terakhir di Paling Bawah) -->
-        <button class="nav-button sonik-sidebar-item" data-page="analisa" id="sidebarNavAnalisa">
-          <span class="nav-icon-inline">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-          </span>
-          <span>Analisa</span>
-        </button>
       </nav>
 
       <div class="sidebar-user">
@@ -4652,117 +4621,9 @@
         </div>
       </section>
 
-      <!-- PAGE: LAPORAN ABSENSI (Aplikasi Absensi Eksternal) -->
-      <section class="page" id="page-laporanAbsensi">
-        <div class="analisa-header-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h1 class="page-heading" style="margin:0; font-size:22px; display:inline-flex; align-items:center; gap:8px;">
-              <span style="display:inline-flex; color:var(--aksen);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-              </span>
-              Laporan Absensi
-            </h1>
-            <p class="subheading" id="absensiStatus" style="margin:2px 0 0; font-size:13px; color:var(--redup);">Aplikasi absensi Labsoma PPS — masuk otomatis dengan akun Labsoma Anda.</p>
-          </div>
-          <div style="display:inline-flex; align-items:center; gap:8px;">
-            <button type="button" class="button secondary small" onclick="segarkanIframeAbsensi()" title="Muat ulang aplikasi absensi" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              Segarkan
-            </button>
-            <a href="https://labsomapps.github.io/absensi/" target="_blank" rel="noopener noreferrer" class="button secondary small" title="Buka di tab baru" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Buka Tab Baru
-            </a>
-          </div>
-        </div>
-        <div class="card" style="padding:0; overflow:hidden; border-radius:var(--radius-lg); height:calc(100vh - 170px); min-height:560px; background:var(--panel);">
-          <iframe id="absensiFrame" src="about:blank" data-src="https://labsomapps.github.io/absensi/" title="Laporan Absensi" style="display:block; width:100%; height:100%; border:0; background:transparent;" allow="fullscreen; clipboard-write"></iframe>
-        </div>
-      </section>
 
-      <!-- PAGE: DATA BANK SOAL (Aplikasi Eksternal: databanksoal) -->
-      <section class="page" id="page-dataBankSoal">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h1 class="page-heading" style="margin:0; font-size:22px; display:inline-flex; align-items:center; gap:8px;">
-              <span style="display:inline-flex; color:var(--aksen);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-              </span>
-              Data Bank Soal
-            </h1>
-            <p class="subheading" style="margin:2px 0 0; font-size:13px; color:var(--redup);">Aplikasi Data Bank Soal Labsoma PPS tanpa membuka tab baru.</p>
-          </div>
-          <div style="display:inline-flex; align-items:center; gap:8px;">
-            <button type="button" class="button secondary small" onclick="segarkanIframeBankSoal()" title="Muat ulang Data Bank Soal" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              Segarkan
-            </button>
-            <a href="https://labsomapps.github.io/databanksoal/" target="_blank" rel="noopener noreferrer" class="button secondary small" title="Buka di tab baru" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Buka Tab Baru
-            </a>
-          </div>
-        </div>
-        <div class="card" style="padding:0; overflow:hidden; border-radius:var(--radius-lg); height:calc(100vh - 170px); min-height:560px; background:var(--panel);">
-          <iframe id="bankSoalFrame" src="about:blank" data-src="https://labsomapps.github.io/databanksoal/" title="Data Bank Soal" style="display:block; width:100%; height:100%; border:0; background:transparent;" allow="fullscreen; clipboard-read; clipboard-write;"></iframe>
-        </div>
-      </section>
 
-      <!-- PAGE: TULIS PEGON (Aplikasi Eksternal: pegon) -->
-      <section class="page" id="page-tulisPegon">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h1 class="page-heading" style="margin:0; font-size:22px; display:inline-flex; align-items:center; gap:8px;">
-              <span style="display:inline-flex; color:var(--aksen);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              </span>
-              Tulis Pegon
-            </h1>
-            <p class="subheading" style="margin:2px 0 0; font-size:13px; color:var(--redup);">Aplikasi Tulis Pegon Labsoma PPS tanpa membuka tab baru.</p>
-          </div>
-          <div style="display:inline-flex; align-items:center; gap:8px;">
-            <button type="button" class="button secondary small" onclick="segarkanIframePegon()" title="Muat ulang Tulis Pegon" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              Segarkan
-            </button>
-            <a href="https://labsomapps.github.io/pegon/" target="_blank" rel="noopener noreferrer" class="button secondary small" title="Buka di tab baru" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Buka Tab Baru
-            </a>
-          </div>
-        </div>
-        <div class="card" style="padding:0; overflow:hidden; border-radius:var(--radius-lg); height:calc(100vh - 170px); min-height:560px; background:var(--panel);">
-          <iframe id="pegonFrame" src="about:blank" data-src="https://labsomapps.github.io/pegon/" title="Tulis Pegon" style="display:block; width:100%; height:100%; border:0; background:transparent;" allow="fullscreen; clipboard-read; clipboard-write;"></iframe>
-        </div>
-      </section>
 
-      <!-- PAGE: ANALISA (Aplikasi Analisa Eksternal: analisasoal) -->
-      <section class="page" id="page-analisa">
-        <div class="analisa-header-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h1 class="page-heading" style="margin:0; font-size:22px; display:inline-flex; align-items:center; gap:8px;">
-              <span style="display:inline-flex; color:var(--aksen);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-              </span>
-              Aplikasi Analisa
-            </h1>
-            <p class="subheading" style="margin:2px 0 0; font-size:13px; color:var(--redup);">Integrasi aplikasi analisa nilai &amp; soal Labsoma PPS tanpa membuka tab baru.</p>
-          </div>
-          <div style="display:inline-flex; align-items:center; gap:8px;">
-            <button type="button" class="button secondary small" onclick="segarkanIframeAnalisa()" title="Muat ulang aplikasi analisa" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              Segarkan
-            </button>
-            <a href="https://labsomapps.github.io/analisasoal/" target="_blank" rel="noopener noreferrer" class="button secondary small" title="Buka di tab baru" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Buka Tab Baru
-            </a>
-          </div>
-        </div>
-        <div class="card" style="padding:0; overflow:hidden; border-radius:var(--radius-lg); height:calc(100vh - 170px); min-height:560px; background:var(--panel);">
-          <iframe id="analisaFrame" src="about:blank" data-src="https://labsomapps.github.io/analisasoal/" title="Aplikasi Analisa" style="display:block; width:100%; height:100%; border:0; background:transparent;" allow="fullscreen; clipboard-read; clipboard-write;"></iframe>
-        </div>
-      </section>
 
       <!-- PAGE HUB 1: PEMBUATAN SOAL (HP) -->
       <section class="page" id="page-inputNilai">
@@ -6539,6 +6400,8 @@
       if (t) localStorage.setItem(KUNCI_TOKEN, t);
       else { localStorage.removeItem(KUNCI_TOKEN); localStorage.removeItem(KUNCI_SESI); localStorage.removeItem('labsomaDataCache'); }
     } catch (e) {}
+    // aplikasi Android: token dipakai untuk mengambil notifikasi di latar belakang
+    try { if (window.LabsomaAndroid) { if (t) LabsomaAndroid.setSesi(t, API_URL); else LabsomaAndroid.hapusSesi(); } } catch (e) {}
   }
   // Salinan data sesi (nama & peran) agar aplikasi langsung tampil sesuai peran saat dibuka, tanpa menunggu jaringan.
   // Hanya untuk tampilan; hak akses tetap diperiksa server pada setiap permintaan.
@@ -6755,12 +6618,7 @@
       ['inputNilai', 'Analisa Nilai', 'Sebaran nilai', 'grafik', 'analisa']
 
     ]],
-    ['Aplikasi Lain', [
-      ['dataBankSoal', 'Data Bank Soal', 'Arsip soal', 'data'],
-      ['tulisPegon', 'Tulis Pegon', 'Huruf pegon', 'pena'],
-      ['laporanAbsensi', 'Laporan Absensi', 'Kehadiran', 'hadir'],
-      ['analisa', 'Analisa Soal', 'Aplikasi analisa soal', 'pai']
-    ]]
+
   ];
 
   // Menu tampil hanya bila tombol yang sama di sidebar boleh dilihat peran ini
@@ -6891,7 +6749,6 @@
     google.script.run
       .withSuccessHandler(function (h) {
         simpanToken(h.token);
-        simpanMasukAbsensi(user, pass);   // untuk masuk otomatis ke Laporan Absensi (sementara, per tab)
         // minta browser menjaga penyimpanan ini agar tidak dihapus otomatis saat memori penuh
         try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
         document.getElementById('loginPass').value = '';
@@ -7265,6 +7122,7 @@
   }
   function serahkanBerkas(blob, nama, sudahDicatatServer) {
     if (!sudahDicatatServer) window.catatUnduhKlien(nama);
+    if (window.LabsomaAndroid) { kirimBlobKeAplikasi(blob, nama); return; }
     const url = URL.createObjectURL(blob);
     if (!layarSentuh()) {
       const a = document.createElement('a');
@@ -7592,10 +7450,6 @@
 
   /* ===== PETA NAVIGASI & HIERARKI HALAMAN ===== */
   const PETA_HALAMAN = {
-    analisa:        { tab: 'analisa' },
-    laporanAbsensi: { tab: 'laporanAbsensi' },
-    dataBankSoal:   { tab: 'dataBankSoal' },
-    tulisPegon:     { tab: 'tulisPegon' },
     inputNilai:     { tab: 'inputNilai' },
 
     hubTugas:       { tab: 'tugas' },
@@ -7639,7 +7493,7 @@
     menuHp:         { tab: 'menu' }
   };
   // Halaman yang dibuka dari Menu HP: tombol "Kembali" mengarah ke Menu
-  ['analisa', 'laporanAbsensi', 'dataBankSoal', 'tulisPegon', 'dataMateri', 'tugasTerkait', 'pengguna', 'riwayat', 'progresGrafik', 'manajemenTugas'].forEach(function(h) {
+  ['dataMateri', 'tugasTerkait', 'pengguna', 'riwayat', 'progresGrafik', 'manajemenTugas'].forEach(function(h) {
     PETA_HALAMAN[h] = { tab: 'menu', induk: 'menuHp' };
   });
 
@@ -7692,21 +7546,6 @@
     } else {
       if (timerAgendaCarousel) { clearInterval(timerAgendaCarousel); timerAgendaCarousel = null; }
       if (timerAnggota) { clearInterval(timerAnggota); timerAnggota = null; }
-    }
-    if (nama === 'laporanAbsensi') bukaAplikasiAbsensi();
-    if (nama === 'tulisPegon') {
-      const fp = document.getElementById('pegonFrame');
-      if (fp && (!fp.src || fp.src === 'about:blank')) fp.src = fp.dataset.src;
-    }
-    if (nama === 'dataBankSoal') {
-      const fb = document.getElementById('bankSoalFrame');
-      if (fb && (!fb.src || fb.src === 'about:blank')) fb.src = fb.dataset.src;
-    }
-    if (nama === 'analisa') {
-      const f = document.getElementById('analisaFrame');
-      if (f && (f.src === 'about:blank' || !f.src || f.src.indexOf('inputnilaipk-umum') === -1)) {
-        f.src = f.dataset.src || 'https://labsomapps.github.io/inputnilaipk-umum/';
-      }
     }
     if (nama === 'menuHp' && typeof gambarMenuHp === 'function') gambarMenuHp();
     if ((nama === 'tugasUjian' || nama === 'rekapUjian') && typeof muatProgresNilaiKoreksi === 'function') muatProgresNilaiKoreksi();
@@ -7922,135 +7761,13 @@
     perbaruiNotifikasiPengumuman(semuaPengumumanTersimpan);
   }
 
-  /* ===== LAPORAN ABSENSI: aplikasi absensi di dalam Labsoma, masuk otomatis =====
-     Aplikasi absensi berada di alamat yang sama (labsomapps.github.io), sehingga Labsoma bisa mengisi
-     formulir masuknya. Username & password Labsoma disimpan SEMENTARA di sessionStorage (hilang saat tab
-     ditutup / keluar), hanya sejak Anda masuk ke Labsoma. Bila tidak ada (Labsoma membuka sesi lama) atau
-     akun absensi berbeda, Anda masuk manual satu kali — aplikasi absensi akan mengingat sesinya sendiri. */
-  const KUNCI_MASUK_ABSENSI = 'labsomaMasukAbsensi';     // sessionStorage: {u, p}
-  const KUNCI_GAGAL_ABSENSI = 'labsomaAbsensiGagal';     // sessionStorage: username yang sudah gagal
-  const KUNCI_TOKEN_ABSENSI = 'labsoma_token';           // localStorage milik aplikasi absensi
-  let pantauAbsensi = null;
-
-  function simpanMasukAbsensi(u, p) {
-    try {
-      sessionStorage.setItem(KUNCI_MASUK_ABSENSI, JSON.stringify({ u: String(u || '').trim(), p: String(p || '') }));
-      sessionStorage.removeItem(KUNCI_GAGAL_ABSENSI);
-      localStorage.removeItem(KUNCI_TOKEN_ABSENSI);       // masuk Labsoma baru -> absensi ikut akun yang baru
-    } catch (e) {}
-  }
+  // Laporan Absensi sudah dihapus: bersihkan sisa username/password yang dulu disimpan untuk masuk otomatis
   function hapusMasukAbsensi() {
-    try { sessionStorage.removeItem(KUNCI_MASUK_ABSENSI); sessionStorage.removeItem(KUNCI_GAGAL_ABSENSI); localStorage.removeItem(KUNCI_TOKEN_ABSENSI); } catch (e) {}
+    try { sessionStorage.removeItem('labsomaMasukAbsensi'); sessionStorage.removeItem('labsomaAbsensiGagal'); } catch (e) {}
   }
-  function statusAbsensi(teks, jenis) {
-    const el = document.getElementById('absensiStatus');
-    if (!el) return;
-    el.textContent = teks;
-    el.style.color = jenis === 'galat' ? 'var(--merah, #f87171)' : (jenis === 'ok' ? 'var(--aksen)' : 'var(--redup)');
-  }
-  function bukaAplikasiAbsensi() {
-    const f = document.getElementById('absensiFrame');
-    if (!f) return;
-    if (!f.src || f.src === 'about:blank') {
-      f.addEventListener('load', function () { if (f.src !== 'about:blank') mulaiMasukAbsensiOtomatis(f); });
-      f.src = f.dataset.src;
-      statusAbsensi('Membuka aplikasi absensi…');
-    }
-  }
-  function segarkanIframeAbsensi() {
-    const f = document.getElementById('absensiFrame');
-    if (!f) return;
-    f.src = 'about:blank';
-    setTimeout(function () { f.src = f.dataset.src; statusAbsensi('Memuat ulang…'); }, 60);
-  }
-  function mulaiMasukAbsensiOtomatis(frame) {
-    if (pantauAbsensi) clearInterval(pantauAbsensi);
-    let doc;
-    try { doc = frame.contentDocument; doc.getElementById('loginScreen'); }
-    catch (e) { statusAbsensi('Silakan masuk di aplikasi absensi.'); return; }   // beda alamat: tidak bisa diisi otomatis
-    let data = null;
-    try { data = JSON.parse(sessionStorage.getItem(KUNCI_MASUK_ABSENSI) || 'null'); } catch (e) {}
-    const sudahGagal = (function () { try { return sessionStorage.getItem(KUNCI_GAGAL_ABSENSI); } catch (e) { return null; } })();
-    const terlihat = function (el) { return !!el && !el.classList.contains('hidden'); };
-    let mulaiForm = 0, dicoba = false, putaran = 0;
-    pantauAbsensi = setInterval(function () {
-      if (++putaran > 150) { clearInterval(pantauAbsensi); return; }   // berhenti setelah ±60 detik
-      let layar, form, setup, galat, tombol;
-      try {
-        doc = frame.contentDocument;
-        layar = doc.getElementById('loginScreen'); form = doc.getElementById('loginForm');
-        setup = doc.getElementById('setupNamaWrap'); galat = doc.getElementById('loginError'); tombol = doc.getElementById('btnLogin');
-      } catch (e) { clearInterval(pantauAbsensi); return; }
-      if (!layar) return;
-      if (!terlihat(layar)) {                                  // sudah masuk (sesi lama atau otomatis)
-        statusAbsensi('Sudah masuk ke aplikasi absensi.', 'ok');
-        clearInterval(pantauAbsensi);
-        return;
-      }
-      if (!terlihat(form)) { mulaiForm = 0; return; }          // masih "Memeriksa sesi…"
-      if (terlihat(setup)) {                                   // aplikasi absensi belum punya akun admin
-        statusAbsensi('Aplikasi absensi belum disiapkan — buat akun admin pertamanya secara manual.', 'galat');
-        clearInterval(pantauAbsensi);
-        return;
-      }
-      if (dicoba) {
-        if (terlihat(galat) && tombol && !tombol.disabled) {
-          try { sessionStorage.setItem(KUNCI_GAGAL_ABSENSI, data.u); } catch (e) {}
-          statusAbsensi('Akun absensi Anda berbeda dengan akun Labsoma — silakan masuk manual (cukup sekali, sesinya akan diingat).', 'galat');
-          clearInterval(pantauAbsensi);
-        }
-        return;
-      }
-      if (!data || !data.u || !data.p || sudahGagal === data.u) {
-        statusAbsensi(data && sudahGagal === data.u
-          ? 'Akun absensi berbeda dengan akun Labsoma — silakan masuk manual.'
-          : 'Silakan masuk di aplikasi absensi (cukup sekali; masuk otomatis berlaku setelah Anda masuk ulang ke Labsoma).');
-        clearInterval(pantauAbsensi);
-        return;
-      }
-      if (!mulaiForm) { mulaiForm = Date.now(); return; }
-      if (Date.now() - mulaiForm < 1200 || (tombol && tombol.disabled)) return;   // beri waktu aplikasi menyiapkan formulir
-      if (terlihat(setup)) return;
-      const isi = function (id, v) {
-        const el = doc.getElementById(id); if (!el) return;
-        el.value = v;
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-      };
-      isi('loginUsername', data.u);
-      isi('loginPassword', data.p);
-      dicoba = true;
-      statusAbsensi('Masuk otomatis dengan akun ' + data.u + '…');
-      if (typeof form.requestSubmit === 'function') form.requestSubmit(); else if (tombol) tombol.click();
-    }, 400);
-  }
+  hapusMasukAbsensi();
 
   /* (Slide switcher aktif dipindahkan dan disempurnakan dengan 7 slide di bawah) */
-  function segarkanIframePegon() {
-    const f = document.getElementById('pegonFrame');
-    if (f) {
-      f.src = 'about:blank';
-      setTimeout(function() { f.src = f.dataset.src; }, 60);
-    }
-  }
-
-  function segarkanIframeBankSoal() {
-    const f = document.getElementById('bankSoalFrame');
-    if (f) {
-      f.src = 'about:blank';
-      setTimeout(function() { f.src = f.dataset.src; }, 60);
-    }
-  }
-
-  function segarkanIframeAnalisa() {
-    const f = document.getElementById('analisaFrame');
-    if (f) {
-      f.src = 'about:blank';
-      setTimeout(function() {
-        f.src = f.dataset.src || 'https://labsomapps.github.io/inputnilaipk-umum/';
-      }, 60);
-    }
-  }
-
   function rincianKelasTingkat(item, namaAnggota) {
     const bagian = [];
     if (item.kelas) bagian.push(aman(item.kelas));
@@ -9405,6 +9122,7 @@
   function cetakProgresHalaman() {
     const dok = buatDokumenCetakProgres();
     if (!dok) { alert('Tidak ada tugas untuk dicetak. Ubah atau reset filter terlebih dahulu.'); return; }
+    if (window.LabsomaAndroid) { LabsomaAndroid.cetakHtml(dok, 'Laporan Progres Labsoma'); return; }
     // dicetak lewat bingkai tersembunyi (tidak membuka tab baru / tidak terblokir popup)
     const lama = document.getElementById('bingkaiCetakProgres');
     if (lama) lama.remove();
@@ -12637,17 +12355,14 @@
       grup('kegiatan'),
       grup('dokumen'),
       grup('tugas'),
-      grup('inputNilai'),
-      ambil('#sidebarNavBankSoal'),
-      ambil('#sidebarNavPegon'),
-      ambil('#sidebarNavAbsensi') || ambil(':scope > button[data-page="laporanAbsensi"]'),
-      ambil('#sidebarNavAnalisa') || ambil(':scope > button[data-page="analisa"]')
+      grup('inputNilai')
     ].filter(Boolean);
     urutan.forEach(function(item) { daftar.appendChild(item); });
   }
 
   function terapkanPeran(sesi) {
     sesiAktif = sesi;
+    try { if (window.LabsomaAndroid && sesi) LabsomaAndroid.setPengguna(String(sesi.nama || ''), String(sesi.role || '')); } catch (e) {}
     kirimKonteksKeInputNilai();
     simpanSesiLokal(sesi);
     const tampilan = tampilanDariPeran(sesi.role);
@@ -13271,7 +12986,7 @@
 
 
   /* ===== MANAJEMEN TUGAS, TUGAS TERKAIT & TAMPILAN SONIK ===== */
-  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'analisa', 'tugasTerkait', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
+  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'tugasTerkait', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
   let sesiAktif = null;
   let mtDaftar = [];
   let mtTampil = [];   // tugas yang sedang tampil (dipakai Unduh Data)
@@ -15165,10 +14880,6 @@ function simpanFile(f) {
       mekanismeSoal: { tab: 'tugas', induk: 'hubSoal' }
     });
     if (HALAMAN_SONIK.indexOf('cetakTemplate') < 0) HALAMAN_SONIK.push('cetakTemplate');
-  if (HALAMAN_SONIK.indexOf('analisa') < 0) HALAMAN_SONIK.push('analisa');
-  if (HALAMAN_SONIK.indexOf('laporanAbsensi') < 0) HALAMAN_SONIK.push('laporanAbsensi');
-  if (HALAMAN_SONIK.indexOf('dataBankSoal') < 0) HALAMAN_SONIK.push('dataBankSoal');
-  if (HALAMAN_SONIK.indexOf('tulisPegon') < 0) HALAMAN_SONIK.push('tulisPegon');
   } catch (e) { console.error('Template Soal: gagal mendaftarkan halaman', e); }
 
   const bukaSebelumnya = bukaHalaman;
@@ -15301,6 +15012,108 @@ window.muatFrameInputNilai = (function () {
   };
 })();
 if (document.body.dataset.halaman === 'inputNilai') window.muatFrameInputNilai();
+</script>
+
+<script id="aplikasiAndroid">
+// ===================== APLIKASI ANDROID "LABSOMA PPS" =====================
+// Hanya aktif bila halaman dibuka dari aplikasi Android (ada jembatan window.LabsomaAndroid).
+// Di browser biasa bagian ini tidak melakukan apa-apa.
+function kirimBlobKeAplikasi(blob, nama) {
+  const r = new FileReader();
+  r.onload = function () {
+    const data = String(r.result || '');
+    try { LabsomaAndroid.simpanBerkas(data.slice(data.indexOf(',') + 1), String(nama || 'berkas'), blob.type || 'application/octet-stream'); }
+    catch (e) { alert('Gagal menyimpan berkas: ' + (e.message || e)); }
+  };
+  r.readAsDataURL(blob);
+}
+(function () {
+  const A = window.LabsomaAndroid;
+  if (!A) return;
+  document.documentElement.classList.add('di-aplikasi');
+  try { const t = ambilToken(); if (t) A.setSesi(t, API_URL); } catch (e) {}
+
+  // tema -> warna bilah status aplikasi
+  const kirimTema = function () { try { A.setTema(document.body.dataset.theme === 'light' ? 'light' : 'dark'); } catch (e) {} };
+  kirimTema();
+  new MutationObserver(kirimTema).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // unduhan lain (mis. Excel dari SheetJS) yang memakai <a download href="blob:...">
+  document.addEventListener('click', function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!/^(blob:|data:)/.test(href)) return;
+    e.preventDefault(); e.stopPropagation();
+    fetch(href).then(function (r) { return r.blob(); }).then(function (b) { kirimBlobKeAplikasi(b, a.getAttribute('download') || 'berkas'); });
+  }, true);
+
+  // ---- urutan halaman untuk tombol KEMBALI Android ----
+  const riwayat = [];
+  let sedangKembali = false;
+  const bukaAsli = bukaHalaman;
+  bukaHalaman = function (nama, dariRiwayat) {
+    const dari = document.body.dataset.halaman;
+    const hasil = bukaAsli.apply(this, arguments);
+    const ke = document.body.dataset.halaman;
+    if (!sedangKembali && dari && ke && dari !== ke && riwayat[riwayat.length - 1] !== dari) {
+      riwayat.push(dari);
+      if (riwayat.length > 40) riwayat.shift();
+    }
+    return hasil;
+  };
+  function terlihat(el) { return !!el && !el.hidden && getComputedStyle(el).display !== 'none'; }
+  function tutupOverlay(o) {
+    o.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    if (!terlihat(o)) return;
+    let tombol = o.querySelector('[data-tutup-modal], [data-tutup-pg-anggota], .pg-am-tutup, .fp-x, [data-batal-form]');
+    if (!tombol) tombol = Array.prototype.find.call(o.querySelectorAll('button, a.button'), function (b) {
+      return /^(batal|tutup|tidak|kembali|nanti)/i.test(String(b.textContent || '').trim()) || /^(×|✕)$/.test(String(b.textContent || '').trim());
+    });
+    if (tombol) tombol.click();
+    if (terlihat(o)) { if (o.id === 'dialogBerkasSiap') o.remove(); else o.hidden = true; }
+  }
+  // dipanggil aplikasi saat tombol Kembali ditekan; true = sudah ditangani, false = boleh keluar aplikasi
+  window.labsomaKembali = function () {
+    try {
+      const overlay = Array.prototype.filter.call(document.querySelectorAll('.modal-overlay'), terlihat);
+      if (overlay.length) { tutupOverlay(overlay[overlay.length - 1]); return true; }
+      const fp = document.querySelector('.fp-layer:not([hidden]) .fp-x');
+      if (fp) { fp.click(); return true; }
+      if (document.body.classList.contains('sidebar-mobile-open')) { document.body.classList.remove('sidebar-mobile-open'); return true; }
+      if (!sesiAktif) return false;   // layar masuk
+      if (document.body.dataset.halaman === 'inputNilai') {
+        try {
+          const f = document.getElementById('inputNilaiFrame');
+          if (f && f.contentWindow && f.contentWindow.labsomaKembali && f.contentWindow.labsomaKembali()) return true;
+        } catch (e) {}
+      }
+      const kini = document.body.dataset.halaman;
+      while (riwayat.length) {
+        const sebelum = riwayat.pop();
+        if (sebelum && sebelum !== kini && PETA_HALAMAN[sebelum]) {
+          sedangKembali = true;
+          try { bukaHalaman(sebelum, true); } finally { sedangKembali = false; }
+          return true;
+        }
+      }
+      if (kini && kini !== 'dashboard') {
+        sedangKembali = true;
+        try { bukaHalaman('dashboard', true); } finally { sedangKembali = false; }
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  };
+  // dipanggil aplikasi saat notifikasi diketuk: buka halaman terkait setelah aplikasi siap
+  window.labsomaBuka = function (hal) {
+    let n = 0;
+    (function coba() {
+      if (sesiAktif && dataAplikasiTersimpan && PETA_HALAMAN[hal]) { riwayat.length = 0; bukaHalaman(hal); return; }
+      if (++n < 60) setTimeout(coba, 500);
+    })();
+  };
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="labsoma_teal_gelap">#0B4F53</color>
+    <color name="labsoma_teal">#127A7C</color>
+    <color name="labsoma_teal_terang">#1FA59C</color>
+    <color name="labsoma_emas">#FDE68A</color>
+    <color name="latar_gelap">#090E17</color>
+    <color name="latar_terang">#F1F5F9</color>
+    <color name="ic_launcher_background">#127A7C</color>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LABSOMA PPS</string>
+    <string name="tagline">Laboratorium Soal-soal Madrasah</string>
+    <string name="offline_judul">Tidak ada koneksi</string>
+    <string name="offline_isi">Labsoma membutuhkan internet. Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="muat_ulang">Muat ulang</string>
+    <string name="tekan_lagi_keluar">Tekan sekali lagi untuk keluar</string>
+    <string name="kanal_tugas">Tugas</string>
+    <string name="kanal_tugas_ket">Tugas baru, tugas selesai, dan pengingat tenggat</string>
+    <string name="kanal_pengumuman">Pengumuman</string>
+    <string name="kanal_pengumuman_ket">Pengumuman baru dari admin</string>
+    <string name="kanal_agenda">Agenda &amp; Rapat</string>
+    <string name="kanal_agenda_ket">Agenda dan rapat yang akan datang</string>
+    <string name="kanal_unduhan">Unduhan</string>
+    <string name="kanal_unduhan_ket">Berkas yang disimpan dari Labsoma</string>
+</resources>
