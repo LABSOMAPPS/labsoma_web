@@ -3496,6 +3496,74 @@
     .pn-tengah { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
     .dk-awas { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--kuning-soft); color: var(--kuning); font-size: 12.5px; font-weight: 700; text-align: left; }
     .mt-bukan-sonik { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; text-transform:none; vertical-align:middle; background:var(--kuning-soft); color:var(--kuning); }
+
+    /* ===== PANDUAN PENGGUNA ===== */
+    .pd-kepala { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+    .pd-kepala .subheading { margin-bottom:0; }
+    .pd-alat { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pd-lihat { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--redup); white-space:nowrap; }
+    .pd-lihat select { width:auto; min-width:140px; }
+    .pd-tata { display:grid; grid-template-columns:minmax(240px, 300px) minmax(0, 1fr); gap:18px; align-items:start; }
+    .pd-daftar, .pd-isi { background:var(--panel); border:1px solid var(--garis); border-radius:var(--radius-lg, 20px); box-shadow:var(--bayangan-sm); }
+    .pd-daftar { position:sticky; top:16px; padding:14px; max-height:calc(100vh - 32px); overflow:auto; }
+    .pd-daftar input, .pd-lihat select { width:100%; padding:9px 12px; border-radius:12px; border:1px solid var(--garis); background:var(--panel2); color:var(--teks); font:inherit; font-size:13.5px; outline:none; }
+    .pd-daftar input { margin-bottom:10px; }
+    .pd-daftar input:focus, .pd-lihat select:focus { border-color:var(--aksen); }
+    .pd-label { margin:4px 6px 8px; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--redup); }
+    .pd-bab { display:flex; align-items:center; gap:12px; width:100%; padding:9px 10px; margin-bottom:2px; border:0; border-radius:12px; background:transparent;
+      color:var(--teks); font-size:14px; font-weight:600; text-align:left; cursor:pointer; transition:background .15s ease; }
+    .pd-bab:hover { background:var(--aksen-soft); }
+    .pd-no { flex:0 0 auto; display:grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--panel2); border:1px solid var(--garis);
+      font-family:var(--font-mono); font-size:11.5px; font-weight:800; color:var(--redup); }
+    .pd-bab.aktif { background:var(--aksen); color:var(--aksen-teks, #fff); box-shadow:0 6px 16px color-mix(in srgb, var(--aksen) 30%, transparent); }
+    .pd-bab.aktif .pd-no { background:color-mix(in srgb, var(--aksen-teks, #fff) 18%, transparent); border-color:transparent; color:var(--aksen-teks, #fff); }
+    .pd-isi { padding:26px 28px 22px; min-width:0; outline:none; }
+    .pd-eyebrow { font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--aksen); }
+    .pd-judul { margin:4px 0 8px; font-size:24px; line-height:1.25; color:var(--teks); }
+    .pd-untuk { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:10px; font-size:12px; color:var(--redup); font-weight:700; }
+    .pd-ringkas { margin:0 0 16px; color:var(--redup); font-size:14.5px; }
+    .pd-peran { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:800; line-height:1.5; vertical-align:baseline; }
+    .pd-peran.A { background:rgba(20,184,166,.14); color:#0f9488; }
+    .pd-peran.K { background:rgba(132,204,22,.16); color:#4d7c0f; }
+    .pd-peran.S { background:rgba(245,158,11,.16); color:#b45309; }
+    body:not([data-theme="light"]) .pd-peran.A { color:#5eead4; }
+    body:not([data-theme="light"]) .pd-peran.K { color:#bef264; }
+    body:not([data-theme="light"]) .pd-peran.S { color:#fcd34d; }
+    .pd-langkah, .pd-aturan { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .pd-l, .pd-aturan li { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:14px; background:var(--panel2); border:1px solid var(--garis); }
+    .pd-l-no { flex:0 0 auto; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--aksen); color:var(--aksen-teks, #fff); font-weight:800; font-size:14px; }
+    .pd-aturan .pd-l-no { background:#f59e0b; color:#1f1300; }
+    .pd-l-judul { display:block; font-size:15.5px; color:var(--teks); }
+    .pd-l p, .pd-aturan p { margin:3px 0 0; color:var(--redup); font-size:14px; line-height:1.6; }
+    .pd-aturan p { margin:4px 0 0; color:var(--teks); }
+    .pd-l p b, .pd-aturan p b, .pd-catatan b, .pd-ringkas b { color:var(--teks); }
+    .pd-khusus { margin-left:8px; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:800; background:var(--kuning-soft); color:var(--kuning); vertical-align:middle; }
+    .pd-catatan { margin-top:16px; padding:13px 16px; border-left:4px solid var(--hijau, #10b981); border-radius:0 12px 12px 0; background:rgba(16,185,129,.10); color:var(--teks); font-size:14px; line-height:1.6; }
+    .pd-tabel-wrap { overflow-x:auto; margin:0 0 14px; border:1px solid var(--garis); border-radius:14px; }
+    .pd-tabel { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .pd-tabel th, .pd-tabel td { padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--garis); color:var(--teks); }
+    .pd-tabel th { background:var(--panel2); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--redup); }
+    .pd-tabel tr:last-child td { border-bottom:0; }
+    .pd-buka { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .pd-nav { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; padding-top:16px; border-top:1px dashed var(--garis); }
+    .pd-nav-btn { display:flex; flex-direction:column; gap:2px; padding:10px 14px; border:1px solid var(--garis); border-radius:12px; background:var(--panel); color:var(--teks); text-align:left; cursor:pointer; min-width:0; }
+    .pd-nav-btn.kanan { text-align:right; align-items:flex-end; }
+    .pd-nav-btn small { color:var(--redup); font-size:11.5px; font-weight:700; }
+    .pd-nav-btn b { font-size:13.5px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pd-nav-btn:hover { border-color:var(--aksen); }
+    .pd-kosong { padding:16px; color:var(--redup); font-size:13.5px; text-align:center; }
+    @media (max-width: 900px) {
+      .pd-tata { grid-template-columns:1fr; gap:12px; }
+      .pd-daftar { position:static; max-height:none; padding:12px; }
+      .pd-label { display:none; }
+      #pdDaftar { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin; scrollbar-color:var(--garis) transparent; scroll-behavior:smooth; }
+      .pd-bab { flex:0 0 auto; width:auto; white-space:nowrap; padding:7px 12px 7px 8px; font-size:13px; background:var(--panel2); }
+      .pd-isi { padding:20px 16px 16px; scroll-margin-top:12px; }
+      .pd-judul { font-size:20px; }
+      .pd-l, .pd-aturan li { padding:12px; gap:11px; }
+      .pd-alat { width:100%; }
+      .pd-alat .button { flex:1; }
+    }
 </style>
 <style id="mobile-input-standalone-page">
   @media (max-width: 768px) {
@@ -4103,6 +4171,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </span>
           <span>Dashboard</span>
+        </button>
+
+        <!-- 1b. Panduan Pengguna (semua peran) -->
+        <button class="nav-button sonik-sidebar-item" data-page="panduan" id="sidebarNavPanduan">
+          <span class="nav-icon-inline">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          <span>Panduan Pengguna</span>
         </button>
 
         <!-- 2. Progres & Grafik -->
@@ -5159,6 +5235,35 @@
             <div class="mh-aksi" id="mhAksiCepat"></div>
           </header>
           <div class="mh-kartu" id="mhDaftar"></div>
+        </div>
+      </section>
+
+      <!-- PAGE: PANDUAN PENGGUNA (isi menyesuaikan peran) -->
+      <section class="page" id="page-panduan">
+        <div class="pd-kepala">
+          <div>
+            <h1 class="page-heading">Panduan Pengguna</h1>
+            <p class="subheading">Pilih bab di daftar — isinya tampil di sebelah kanan. Bab dan langkah yang tampil menyesuaikan peran akun Anda.</p>
+          </div>
+          <div class="pd-alat">
+            <label class="pd-lihat hanya-admin">Lihat sebagai
+              <select id="pdPeran" aria-label="Lihat panduan sebagai peran">
+                <option value="A">Admin</option>
+                <option value="K">Korektor</option>
+                <option value="S">Sonik</option>
+                <option value="">Semua peran</option>
+              </select>
+            </label>
+            <button class="button" type="button" id="pdCetak" title="Cetak atau simpan sebagai PDF semua bab yang tampil">🖨 Cetak / Simpan PDF</button>
+          </div>
+        </div>
+        <div class="pd-tata">
+          <aside class="pd-daftar">
+            <input type="search" id="pdCari" placeholder="🔍 Cari di panduan…" aria-label="Cari di panduan">
+            <div class="pd-label">Daftar Bab</div>
+            <nav id="pdDaftar" aria-label="Daftar bab panduan"></nav>
+          </aside>
+          <article class="pd-isi" id="pdIsi" tabindex="-1"></article>
         </div>
       </section>
 
@@ -6554,6 +6659,442 @@
     bukaHalaman('pengumuman');
   });
 
+  // ===================== ISI PANDUAN PENGGUNA =====================
+  // peran: 'A' = Admin, 'K' = Korektor, 'S' = Sonik. Bab hanya tampil untuk peran yang tercantum.
+  // langkah[].peran (opsional) = langkah khusus peran tertentu. buka = tombol menuju menu terkait.
+  const BAB_PANDUAN = [
+    {
+      id: 'alur', kat: 'Peta jalan', judul: 'Alur besar aplikasi', ikon: '◆', peran: ['A', 'K', 'S'],
+      ringkas: 'Gambaran perjalanan sebuah soal di Labsoma, dari penugasan sampai nilai ujian.',
+      langkah: [
+        { judul: 'Tugas diberikan', isi: 'mendaftarkan tugas pembuatan soal untuk setiap anggota (Sonik) di Manajemen Tugas.', peranLabel: 'A' },
+        { judul: 'Soal dibuat & disetor', isi: 'membuat soal sesuai Tipe Soal & Batas Pelajaran, lalu mengunggahnya di <b>Setor Soal</b>. Tugas otomatis tercatat <b>Selesai</b>.', peranLabel: 'S' },
+        { judul: 'Koreksi bertahap', isi: 'memeriksa berurutan: Korektor 1 → Korektor 2 → Korektor 3 (khusus IMNI) → Koreksi Bersama. Soal yang perlu diperbaiki dikembalikan ke Sonik.', peranLabel: 'K' },
+        { judul: 'Finishing', isi: 'Soal yang lolos Koreksi Bersama otomatis masuk <b>Finishing</b>; berkas akhir diunggah di sana.' },
+        { judul: 'Ujian & koreksi hasil', isi: 'menambahkan tugas <b>Koreksi Hasil Ujian</b> secara masal dari tugas Pembuatan Soal, dengan tanggal koreksi yang ditentukan manual. Perjalanan lembar jawabannya dicatat di <b>Ekspedisi</b>.', peranLabel: 'A' },
+        { judul: 'Input nilai', isi: 'Nilai diisi di <b>Input Nilai</b>. Begitu nilai satu fan/kelas terisi 100%, tugas koreksinya otomatis <b>Selesai</b>.' }
+      ],
+      catatan: 'Semua angka progres di Dashboard, Rekap, dan Progres & Grafik dihitung otomatis dari langkah-langkah di atas. Tidak perlu mengisi laporan terpisah.'
+    },
+    {
+      id: 'masuk', kat: 'Dasar', judul: 'Masuk, peran & keamanan akun', ikon: '1', peran: ['A', 'K', 'S'],
+      ringkas: 'Setiap orang masuk dengan akunnya sendiri. Peran akun menentukan menu yang tampil.',
+      tabel: {
+        kepala: ['Peran', 'Siapa', 'Hak utama'],
+        baris: [
+          ['<span class="pd-peran A">Admin</span>', 'Pengurus / TU', 'Semua menu: mengatur tugas, pengguna, tanggal tugas, mekanisme soal, pengumuman, dan riwayat.'],
+          ['<span class="pd-peran K">Korektor</span>', 'Tim pemeriksa soal', 'Antrean Koreksi Soal, Koreksi Hasil Ujian, Kegiatan, Progres; melihat & mengisi semua data Input Nilai.'],
+          ['<span class="pd-peran S">Sonik</span>', 'Anggota pembuat soal', 'Tugas Terkait, Setor Soal, Cetak Template, Dokumen rujukan, dan Input Nilai sesuai penugasan.']
+        ]
+      },
+      langkah: [
+        { judul: 'Masuk', isi: 'Isi <b>username</b> dan <b>password</b> dari admin, lalu ketuk <b>Masuk</b>. Sesi tetap aktif hingga 90 hari di perangkat itu.' },
+        { judul: 'Keluar', isi: 'Di laptop: tombol keluar di bawah sidebar. Di HP: <b>Menu</b> › <b>Keluar</b>. Selalu keluar bila memakai HP/komputer pinjaman.' },
+        { judul: 'Lupa password', isi: 'Hubungi admin. Admin mengatur ulang password di menu <b>Pengguna</b>.' },
+        { judul: 'Pengaman otomatis', isi: '5 kali salah password membuat akun terkunci 10 menit. Masuk dari perangkat baru dicatat sebagai peringatan untuk admin.' },
+        { judul: 'Perangkat hilang', isi: 'Admin dapat memakai <b>Keluarkan dari semua perangkat</b> di menu Pengguna agar akun keluar dari semua HP/komputer.', peran: ['A'] }
+      ],
+      catatan: 'Jangan berbagi akun. Semua unggahan, unduhan, dan perubahan nilai tercatat atas nama akun yang dipakai.'
+    },
+    {
+      id: 'navigasi', kat: 'Dasar', judul: 'Tampilan, menu & navigasi', ikon: '2', peran: ['A', 'K', 'S'],
+      ringkas: 'Cara berpindah halaman di laptop dan di HP, mengganti tema, dan membaca pengumuman.',
+      langkah: [
+        { judul: 'Di laptop', isi: 'Menu ada di <b>sidebar kiri</b>. Kelompok menu (Kegiatan, Dokumen, Tugas, Input Nilai) dibuka dengan mengetuk judulnya. Menu Ekspedisi ada di <b>Tugas › Koreksi Hasil Ujian</b>.', peran: ['A', 'K'] },
+        { judul: 'Di laptop', isi: 'Menu ada di <b>sidebar kiri</b>, termasuk <b>Koreksi Hasil Ujian</b> yang berisi paket koreksi yang ditugaskan kepada Anda.', peran: ['S'] },
+        { judul: 'Di HP', isi: 'Gunakan <b>menu bawah</b>. Tombol <b>Menu</b> membuka semua menu dalam satu kartu, lengkap dengan tombol <b>Mode Gelap/Terang</b>, <b>Pengumuman</b>, dan <b>Keluar</b>.' },
+        { judul: 'Menu bawah tiap peran', isi: '<b>Admin</b>: Tugas · Koreksi Soal · Dashboard · Kegiatan · Menu. <b>Korektor</b>: Menu · Dokumen · Dashboard · Kegiatan · Koreksi. <b>Sonik</b>: Menu · Dokumen · Dashboard · Input Nilai · Tugas Terkait.' },
+        { judul: 'Kembali', isi: 'Halaman lanjutan punya tombol <b>‹ Kembali</b> di atas. Di aplikasi Android, tombol kembali HP mundur satu langkah.' },
+        { judul: 'Pengumuman baru', isi: 'Angka kecil di tombol <b>Menu</b> (HP) atau lonceng (laptop) menandakan pengumuman yang belum dibuka.' }
+      ]
+    },
+    {
+      id: 'dashboard', kat: 'Dasar', judul: 'Dashboard', ikon: '3', peran: ['A', 'K', 'S'],
+      ringkas: 'Halaman pertama setelah masuk: waktu, agenda hari ini, dan papan tugas seluruh anggota.',
+      langkah: [
+        { judul: 'Waktu & jadwal', isi: 'Tanggal Hijriyah dan Masehi, jam, serta jadwal salat Pasuruan.' },
+        { judul: 'Agenda hari ini', isi: 'Agenda dan kegiatan yang berlangsung hari ini.' },
+        { judul: 'Tugas Anggota Labsoma', isi: 'Kartu setiap anggota dengan angka-angka tugas. <b>Hijau</b> = selesai, <b>oranye</b> = sedang berjalan, <b>merah</b> = terlambat, <b>biru</b> = akan datang.' },
+        { judul: 'Memilih yang tampil', isi: 'Pilih <b>Pembuatan Soal</b> atau <b>Koreksi Ujian</b>, lalu centang tahap tugas yang ingin dilihat. <b>Berjalan</b> = tahap yang sedang berlangsung. Pilihan tersimpan di perangkat masing-masing.' }
+      ],
+      buka: [{ hal: 'dashboard', label: 'Buka Dashboard' }]
+    },
+    {
+      id: 'tugasTerkait', kat: 'Sonik', judul: 'Tugas Terkait — tugas saya', ikon: '4', peran: ['S', 'A'],
+      ringkas: 'Daftar semua tugas yang diberikan kepada Anda: Pembuatan Soal dan Koreksi Hasil Ujian.',
+      langkah: [
+        { judul: 'Buka Tugas Terkait', isi: 'Dari sidebar, atau menu bawah HP <b>Tugas Terkait</b>.' },
+        { judul: 'Baca setiap tugas', isi: 'Fan/kitab, kelas, tingkat, madrasah, tahap ujian, tahap tugas, tenggat, dan statusnya.' },
+        { judul: 'Status "Belum" lagi?', isi: 'Artinya soal Anda <b>dikembalikan</b> korektor untuk diperbaiki. Perbaiki, lalu setor ulang di Setor Soal.' }
+      ],
+      catatan: 'Halaman ini hanya untuk dilihat. Tugas selesai dengan cara menyetor soal, bukan dengan mengetuk tombol.',
+      buka: [{ hal: 'tugasTerkait', label: 'Buka Tugas Terkait' }]
+    },
+    {
+      id: 'setor', kat: 'Pembuatan Soal', judul: 'Setor Soal', ikon: '5', peran: ['S', 'A', 'K'],
+      ringkas: 'Mengunggah dokumen soal yang sudah jadi. Unggahan inilah yang menyelesaikan tugas.',
+      langkah: [
+        { judul: 'Ketuk ＋ Unggah Soal', isi: 'Di menu <b>Setor Soal</b>.' },
+        { judul: 'Pilih data tugas', isi: 'Pilih <b>Tingkat</b>, <b>Madrasah</b>, <b>Kelas</b>, lalu <b>Tugas/Soal</b> (pilihan fan/kitab diambil dari Data Materi).' },
+        { judul: 'Pilih dokumen', isi: 'DOC, DOCX, ODT, RTF, PDF, XLS, atau XLSX, maksimal <b>7 MB</b>. Berkas yang diunduh orang lain tetap sama persis dengan aslinya.' },
+        { judul: 'Unggah', isi: 'Ketuk <b>Unggah Dokumen</b>. Tugas yang cocok otomatis berstatus <b>Selesai</b>, mendapat nomor tugas berikutnya, dan masuk antrean Korektor 1.' },
+        { judul: 'Mengunggah atas nama anggota', isi: 'Admin & Korektor bisa memilih <b>Dicatat untuk anggota</b> bila mengunggah soal milik orang lain.', peran: ['A', 'K'] }
+      ],
+      catatan: 'Salah unggah? Hapus dokumennya di daftar Setor Soal; status tugas akan kembali seperti semula, lalu unggah yang benar.',
+      buka: [{ hal: 'setorSoal', label: 'Buka Setor Soal' }]
+    },
+    {
+      id: 'dokumen', kat: 'Rujukan', judul: 'Dokumen: Tipe Soal, Batas Pelajaran, Data Materi', ikon: '6', peran: ['A', 'K', 'S'],
+      ringkas: 'Rujukan wajib sebelum membuat soal.',
+      langkah: [
+        { judul: 'Tipe Soal', isi: 'Pilih lembaga (<b>IMDA & Semester</b> / <b>IMNI</b>) dan tingkat untuk melihat mekanisme pembuatan soal.' },
+        { judul: 'Batas Pelajaran', isi: 'Pilih lembaga dan tingkat untuk melihat batas materi setiap kelas. Soal tidak boleh melewati batas ini.' },
+        { judul: 'Data Materi', isi: 'Daftar tingkat, kelas, fan, dan nama kitab, lengkap dengan cover dan PDF kitab bila tersedia.' },
+        { judul: 'Mengubah isi', isi: 'Admin memakai <b>✎ Edit</b> atau <b>⬆ Impor Excel</b> di Tipe Soal & Batas Pelajaran, dan <b>＋ Tambah Materi</b> di Data Materi. Data Materi menjadi sumber pilihan di Setor Soal.', peran: ['A'] }
+      ],
+      buka: [{ hal: 'tipeSoal', label: 'Tipe Soal' }, { hal: 'batasPelajaran', label: 'Batas Pelajaran' }, { hal: 'dataMateri', label: 'Data Materi' }]
+    },
+    {
+      id: 'cetak', kat: 'Pembuatan Soal', judul: 'Cetak Template', ikon: '7', peran: ['A', 'K', 'S'],
+      ringkas: 'Menyusun lembar soal, kunci jawaban, dan kisi-kisi dari data tugas.',
+      langkah: [
+        { judul: 'Pilih tugas', isi: 'Pilih tugas yang akan dicetak. Pratinjau hanya ditampilkan untuk tugas yang Anda pilih.' },
+        { judul: 'Periksa pratinjau', isi: 'Pastikan lembar soal, kunci, dan kisi-kisi sudah benar.' },
+        { judul: 'Unduh', isi: 'Unduh sebagai <b>Word</b> untuk diisi, atau <b>PDF</b> untuk dicetak.' }
+      ],
+      buka: [{ hal: 'cetakTemplate', label: 'Buka Cetak Template' }]
+    },
+    {
+      id: 'koreksi', kat: 'Koreksi Soal', judul: 'Koreksi Soal: Korektor 1, 2, 3 & Koreksi Bersama', ikon: '8', peran: ['K', 'A'],
+      ringkas: 'Antrean pemeriksaan soal yang sudah disetor, berurutan dari satu tahap ke tahap berikutnya.',
+      langkah: [
+        { judul: 'Buka antrean', isi: 'Menu <b>Koreksi Soal</b> menampilkan jumlah antrean setiap tahap. Ketuk tahap yang menjadi tugas Anda.' },
+        { judul: 'Saring & unduh', isi: 'Gunakan filter anggota, tingkat, kelas, tahap, madrasah, atau tugas. Unduh berkas soal dari kartu tugas.' },
+        { judul: 'Lolos pemeriksaan', isi: 'Ketuk <b>✓ Tandai sudah dikoreksi</b>. Tugas pindah ke tahap berikutnya: Korektor 1 → Korektor 2 → Korektor 3 (<b>khusus IMNI</b>) → Koreksi Bersama.' },
+        { judul: 'Perlu diperbaiki', isi: 'Ketuk <b>↩ Kembalikan</b>. Tugas kembali ke anggota dengan status <b>Belum</b>, dan setelah disetor ulang mulai lagi dari Korektor 1.' },
+        { judul: 'Koreksi Bersama', isi: 'Unggah berkas hasil koreksi bersama di kartu tugas, lalu <b>✓ Tandai Selesai</b>. Admin dapat membatalkan bila keliru.' },
+        { judul: 'Finishing', isi: 'Tugas yang selesai Koreksi Bersama otomatis masuk <b>Finishing</b>. Unggah berkas finishing; tugas otomatis tercatat selesai.' }
+      ],
+      catatan: 'Setiap kartu menampilkan jalur koreksi (tanggal K1, K2, K3, KB), jadi posisi soal selalu terlihat.',
+      buka: [{ hal: 'hubKoreksi', label: 'Buka Koreksi Soal' }, { hal: 'finishing', label: 'Finishing' }]
+    },
+    {
+      id: 'tugasRekap', kat: 'Pembuatan Soal', judul: 'Daftar Tugas & Rekap', ikon: '9', peran: ['A', 'K'],
+      ringkas: 'Memantau semua tugas pembuatan soal dan rekap progresnya.',
+      langkah: [
+        { judul: 'Tugas', isi: 'Pilih kartu <b>Tahap Tugas</b> di atas, lalu saring dengan filter. Diagram persentase menunjukkan capaian.' },
+        { judul: 'Rekap', isi: 'Berisi tugas yang tanggal mulainya sudah tiba. Statusnya <b>Selesai</b>, <b>Proses</b>, atau <b>Telat/Belum</b>, lengkap dengan jalur koreksinya.' },
+        { judul: 'Ubah status manual', isi: 'Bila diperlukan, admin dapat menandai selesai, mengedit, atau menghapus tugas dari daftar Tugas.', peran: ['A'] }
+      ],
+      buka: [{ hal: 'tugas', label: 'Tugas' }, { hal: 'rekap', label: 'Rekap' }]
+    },
+    {
+      id: 'manajemen', kat: 'Admin', judul: 'Manajemen Tugas', ikon: '10', peran: ['A', 'K'],
+      ringkas: 'Pusat penugasan: setiap anggota tampil sebagai kartu berisi daftar tugasnya.',
+      langkah: [
+        { judul: 'Siapa anggota', isi: 'Anggota = semua akun <b>Sonik</b> yang aktif. Nama lain yang masih memegang tugas diberi label <b>bukan Sonik</b>.' },
+        { judul: 'Tambah tugas', isi: '<b>＋ Tambah Tugas</b> di kartu anggota mendaftarkan tugas <b>Pembuatan Soal</b>. Angka kecil di setiap tugas = tahap tugasnya.', peran: ['A'] },
+        { judul: 'Impor Excel', isi: '<b>⬆ Impor Excel</b> untuk menambah banyak tugas Pembuatan Soal sekaligus.', peran: ['A'] },
+        { judul: 'Koreksi Hasil Ujian (masal)', isi: '<b>＋ Koreksi Hasil Ujian</b>: saring tugas Pembuatan Soal, centang yang akan dikoreksi, isi tanggal mulai & selesai koreksi, lalu <b>Tambahkan</b>.', peran: ['A'] },
+        { judul: 'Saring & unduh', isi: 'Filter tahap tugas, tahap ujian, tingkat, madrasah, dan jenis tugas; <b>Unduh Data</b> mengikuti filter yang dipilih.' },
+        { judul: 'Sinkron Input Nilai', isi: 'Menyamakan hak input nilai Sonik dengan tugas Koreksi Hasil Ujian yang dimilikinya.', peran: ['A'] }
+      ],
+      buka: [{ hal: 'manajemenTugas', label: 'Buka Manajemen Tugas' }]
+    },
+    {
+      id: 'tanggal', kat: 'Admin', judul: 'Tanggal Tugas', ikon: '11', peran: ['A', 'K'],
+      ringkas: 'Mengatur jadwal nomor tugas di setiap tahap tugas.',
+      langkah: [
+        { judul: 'Nomor berlaku bersama', isi: 'Nomor tugas sama untuk semua anggota, dihitung per tahap tugas: Tahap Tugas 3 › Tugas 1, Tugas 2, …; tahap berikutnya mulai lagi dari 1.' },
+        { judul: 'Tugas tanpa nomor', isi: 'Admin memberi tugas tanpa nomor & tanggal. Setiap tugas yang diselesaikan anggota otomatis mengisi nomor berikutnya.' },
+        { judul: 'Tambah tanggal', isi: '<b>＋ Tambah Tanggal Tugas</b> untuk menentukan rentang setiap nomor tugas. Tanggal ini juga menentukan "tahap berjalan" di Dashboard.', peran: ['A'] }
+      ],
+      catatan: 'Tanggal Tugas hanya berlaku untuk Pembuatan Soal. Koreksi Hasil Ujian memakai tanggal manual sendiri.',
+      buka: [{ hal: 'tanggalTugas', label: 'Buka Tanggal Tugas' }]
+    },
+    {
+      id: 'mekanisme', kat: 'Admin', judul: 'Mekanisme Soal', ikon: '12', peran: ['A'],
+      ringkas: 'Komposisi soal, bobot skor, kisi-kisi, dan kategori fan.',
+      langkah: [
+        { judul: 'Isi data', isi: 'Isi langsung di sheet <b>Komposisi</b>, <b>Bobot</b>, <b>KisiKisi</b>, dan <b>KategoriFan</b>, atau impor dari Excel.' },
+        { judul: 'Dipakai Cetak Template', isi: 'Data ini menjadi dasar susunan lembar soal dan kisi-kisi di Cetak Template.' }
+      ],
+      buka: [{ hal: 'mekanismeSoal', label: 'Buka Mekanisme Soal' }]
+    },
+    {
+      id: 'ujian', kat: 'Koreksi Hasil Ujian', judul: 'Koreksi Hasil Ujian', ikon: '13', peran: ['A', 'K', 'S'],
+      ringkas: 'Penugasan koreksi lembar jawaban ujian, dengan tanggal manual dan selesai otomatis dari input nilai.',
+      langkah: [
+        { judul: 'Asal tugas', isi: 'Tugas koreksi dibuat masal dari tugas Pembuatan Soal di Manajemen Tugas. Tanggal koreksinya diisi manual, tidak mengikuti Tanggal Tugas.' },
+        { judul: 'Tugas Koreksi', isi: 'Kartu tahap tugas, diagram, filter, dan tabel dengan kolom <b>Tanggal Koreksi</b> dan <b>Nilai</b> (progres pengisian nilai).', peran: ['A', 'K'] },
+        { judul: 'Selesai otomatis', isi: 'Tugas otomatis <b>Selesai</b> saat nilai semua siswa untuk fan & kelas itu terisi 100%. Nilai <b>A</b> (alpa), <b>I</b> (izin), <b>S</b> (sakit) dihitung terisi; kosong dan <b>?</b> (sanksi) belum.' },
+        { judul: 'Selesai manual', isi: 'Admin tetap bisa <b>Tandai Selesai</b>, mengembalikan dengan <b>↺</b>, mengedit tanggal, atau menghapus tugas koreksi (tugas soalnya tetap ada).', peran: ['A'] },
+        { judul: 'Rekap', isi: 'Rekap Koreksi Hasil Ujian berisi tugas yang tanggal mulainya sudah tiba, dengan ringkasan Selesai/Proses/Telat.', peran: ['A', 'K'] },
+        { judul: 'Bagi Sonik', isi: 'Tugas koreksi Anda tampil di <b>Tugas Terkait</b>. Selesaikan dengan mengisi nilainya di Input Nilai.', peran: ['S'] }
+      ],
+      catatan: 'Pengiriman lembar jawabannya (masuk Labsoma, dibagikan, selesai, diserahkan) dicatat di <b>Ekspedisi</b> — lihat bab berikutnya.',
+      buka: [{ hal: 'tugasUjian', label: 'Tugas Koreksi' }, { hal: 'rekapUjian', label: 'Rekap Koreksi' }]
+    },
+    {
+      id: 'ekspedisi', kat: 'Koreksi Hasil Ujian', judul: 'Ekspedisi koreksi ujian', ikon: '13b', peran: ['A', 'K', 'S'],
+      ringkas: 'Mencatat perjalanan paket lembar jawaban: dari madrasah masuk Labsoma, dibagikan ke korektor, selesai dikoreksi, sampai diserahkan ke panitia.',
+      tabel: {
+        kepala: ['Menu', 'Isi'],
+        baris: [
+          ['Ekspedisi', 'Perjalanan tiap paket per hari ujian, lengkap dengan tombol pencatatan.'],
+          ['Rekap Ekspedisi', 'Tabel jadwal per hari × tingkat/madrasah, <b>Unduh Excel</b>, dan <b>Salin laporan WhatsApp</b>.'],
+          ['Data Fan', 'Daftar fan yang diujikan. Berlaku untuk semua tahap ujian.'],
+          ['Data Korektor', 'Korektor = anggota Labsoma (akun Sonik aktif), beserta beban dan nomor WhatsApp-nya.'],
+          ['Layar Ekspedisi', 'Papan informasi untuk TV/proyektor yang berganti sendiri.']
+        ],
+        peran: ['A', 'K']
+      },
+      langkah: [
+        { judul: 'Pilih tahap', isi: 'Di baris saringan atas pilih <b>Tahap ujian</b> (Imda 1, Imda 2, Imda 3, IMNI, Semester Ganjil, Semester Genap), <b>Tingkat</b>, <b>Madrasah</b>, <b>Kelas</b>, dan <b>Tahun</b> Hijriah. Semua tanggal ekspedisi memakai kalender Hijriah.', peran: ['A', 'K'] },
+        { judul: 'Siapkan tahap baru', isi: 'Bila tahap belum ada, tekan <b>Siapkan …</b>: isi hari pertama ujian (hari <b>Jumat dilewati</b>), centang tingkat, kelas, dan madrasah yang ikut, lalu batas koreksi bawaan (hari sejak dibagikan). Paket dibuat otomatis untuk setiap fan × madrasah × kelas.', peran: ['A', 'K'] },
+        { judul: 'Catat perjalanan paket', isi: 'Setiap kartu paket punya satu tombol sesuai posisinya: <b>Catat masuk</b> → <b>Bagikan</b> (isi nama korektor dari daftar anggota) → <b>Catat selesai</b> → <b>Serahkan</b>. Salah catat? Tekan <b>Urungkan</b> pada pesan yang muncul.', peran: ['A', 'K'] },
+        { judul: 'Catat sekaligus', isi: '<b>Catat sekaligus</b> untuk mencentang banyak paket lalu mencatat satu tahap bersamaan. <b>Tugaskan ke paket</b> untuk menetapkan korektor ke banyak paket.', peran: ['A', 'K'] },
+        { judul: 'Pantau & saring', isi: 'Lingkaran menunjukkan persen paket selesai; angka <b>Belum setor · Di Labsoma · Di korektor · Selesai · Serah terima</b> bisa diketuk sebagai saringan. Ada juga saringan tanggal ujian, fan, korektor, tombol <b>Telat</b>, dan urutan <b>Paling mendesak</b>.', peran: ['A', 'K'] },
+        { judul: 'Rincian paket', isi: 'Ketuk nama fan untuk mengubah tanggal, korektor, jumlah lembar, lembar terkoreksi, penerima, catatan, atau menandai <b>ujian lisan</b> (tidak ikut ekspedisi). Riwayat perubahan tercatat di bawahnya.', peran: ['A', 'K'] },
+        { judul: 'Ingatkan korektor', isi: 'Tombol <b>Ingatkan</b> menyusun pesan WhatsApp berisi paket yang masih dipegang dan targetnya. Isi dulu nomor WhatsApp korektor di Data Korektor.', peran: ['A', 'K'] },
+        { judul: 'Data fan & korektor', isi: 'Bila Data Materi aktif, nama dan kelas fan mengikuti <b>Data Materi</b> (ubah di sana); di Data Fan cukup atur hari ke-, batas koreksi, dan ujian lisan. Nama korektor mengikuti akun di menu <b>Pengguna</b>.', peran: ['A', 'K'] },
+        { judul: 'Atur & tutup tahap', isi: '<b>Atur tahap</b> untuk mengubah lembaga, batas koreksi bawaan, penyesuaian tanggal hari ini (±1 hari), dan tanggal <b>tutup</b>. Setelah ditutup, hitungan telat berhenti di tanggal itu.', peran: ['A', 'K'] },
+        { judul: 'Layar TV', isi: 'Buka <b>Layar Ekspedisi</b>, lalu tekan <b>Layar penuh</b>. Isinya berganti sendiri (progres, telat, sedang dikoreksi, belum setor, baru selesai) dan menampilkan jam WIS & WIB. <b>Jeda</b> untuk menahan satu tampilan.', peran: ['A', 'K'] },
+        { judul: 'Tugas koreksi saya', isi: 'Buka <b>Koreksi Hasil Ujian</b> di sidebar atau Menu. Di sana tampil paket yang <b>Sedang dipegang</b> beserta tanggal dibagikan dan targetnya, serta yang <b>Sudah selesai</b>. Kabarkan ke Labsoma bila sudah selesai agar dicatat.', peran: ['S'] }
+      ],
+      catatan: 'Batas koreksi dihitung <b>sejak paket dibagikan</b> ke korektor (bawaan 3 hari, bisa diatur per fan). Paket yang belum selesai setelah lewat batas ditandai <b>Telat</b>. Yang bisa mencatat dan mengubah hanya <b>Admin dan Korektor</b>; Sonik hanya melihat, dan nomor WhatsApp korektor lain tidak ditampilkan kepadanya. Data diperbarui otomatis sekitar tiap 45 detik.',
+      buka: [{ hal: 'ekspedisi:jalan', label: 'Ekspedisi' }, { hal: 'ekspedisi:rekap', label: 'Rekap Ekspedisi' }, { hal: 'ekspedisi:layar', label: 'Layar Ekspedisi' }, { hal: 'ekspedisi:saya', label: 'Koreksi Hasil Ujian saya' }]
+    },
+    {
+      id: 'nilai', kat: 'Input Nilai', judul: 'Input Nilai', ikon: '14', peran: ['A', 'K', 'S'],
+      ringkas: 'Mengisi dan memeriksa nilai siswa. Hak di sini mengikuti peran akun Labsoma.',
+      tabel: {
+        kepala: ['Peran', 'Data yang terlihat', 'Batas'],
+        baris: [
+          ['<span class="pd-peran A">Admin</span>', 'Semua tingkat, fan, kelas', 'Ditambah menu Guru & Jadwal, Tugas Penilaian, Data Fan, Data Induk Siswa'],
+          ['<span class="pd-peran K">Korektor</span>', 'Semua tingkat, fan, kelas', 'Tanpa menu admin dan tanpa batas jadwal'],
+          ['<span class="pd-peran S">Sonik</span>', 'Hanya fan & kelas yang ditugaskan', 'Wajib terdaftar; hanya saat jadwal input dibuka']
+        ]
+      },
+      langkah: [
+        { judul: 'Pilih tingkat, tahap & fan', isi: 'Pilih tingkat dan fan, lalu isi nilai siswa satu per satu. Tekan Enter untuk lanjut ke siswa berikutnya.' },
+        { judul: 'Simpan otomatis & aman', isi: 'Nilai langsung tercatat, lalu dikirim di belakang. Indikator di pojok kanan bawah menunjukkan <b>Mengirim…</b> hingga <b>✓ Semua nilai tersimpan</b>. Bila sinyal putus, nilai disimpan di perangkat dan dikirim ulang otomatis.' },
+        { judul: 'Kode nilai', isi: '<b>A</b> = alpa, <b>I</b> = izin, <b>S</b> = sakit, <b>?</b> = sanksi.' },
+        { judul: 'Cek Alpa', isi: 'Daftar siswa yang nilainya masih kosong, 0, A, I, S, atau ?, untuk dilengkapi.' },
+        { judul: 'Komplain', isi: 'Revisi nilai karena komplain. Tanda revisi dan laporan komplain tersimpan permanen.' },
+        { judul: 'Analisa Nilai', isi: 'Sebaran nilai per fan dan kelas.' },
+        { judul: 'Menu admin', isi: 'Guru & Jadwal (jadwal buka-tutup input & pendaftaran Sonik), Tugas Penilaian, Data Fan, Data Induk Siswa.', peran: ['A'] }
+      ],
+      catatan: 'Setiap perubahan nilai tercatat di sheet Riwayat_Nilai: siapa, kapan, nilai lama → baru. Jangan menutup halaman saat indikator masih "belum terkirim".',
+      buka: [{ hal: 'inputNilai', label: 'Buka Input Nilai' }]
+    },
+    {
+      id: 'kegiatan', kat: 'Kegiatan', judul: 'Agenda, Kalender, Rapat & Catatan', ikon: '15', peran: ['A', 'K'],
+      ringkas: 'Jadwal dan dokumentasi kegiatan Labsoma.',
+      langkah: [
+        { judul: 'Agenda', isi: '<b>＋ Tambah Agenda</b> untuk acara terjadwal. Agenda hari ini tampil di Dashboard.' },
+        { judul: 'Kalender', isi: 'Angka berlingkar di tanggal = jumlah peristiwa. Ketuk tanggal untuk melihat rinciannya; <b>＋ Tambah Kegiatan</b> untuk menambah.' },
+        { judul: 'Rapat', isi: 'Kelola rapat, peserta, dan kehadiran. Catatan rapat otomatis tersinkron ke menu Catatan.' },
+        { judul: 'Catatan', isi: 'Notula rapat: pokok masalah, PIC, dan keterangan.' }
+      ],
+      buka: [{ hal: 'agenda', label: 'Agenda' }, { hal: 'kalender', label: 'Kalender' }, { hal: 'rapat', label: 'Rapat' }]
+    },
+    {
+      id: 'pengumuman', kat: 'Informasi', judul: 'Pengumuman', ikon: '16', peran: ['A', 'K', 'S'],
+      ringkas: 'Informasi resmi dari admin untuk semua atau sebagian pengguna.',
+      langkah: [
+        { judul: 'Membaca', isi: 'Buka dari <b>Menu</b> › <b>Pengumuman</b> (HP) atau lonceng (laptop). Pengumuman baru ditandai angka.' },
+        { judul: 'Membuat', isi: '<b>＋ Tambah Pengumuman</b>: isi tanggal mulai tampil, tanggal akhir, sasaran (semua / korektor saja / sonik saja), judul, dan isi.', peran: ['A'] }
+      ],
+      buka: [{ hal: 'pengumuman', label: 'Buka Pengumuman' }]
+    },
+    {
+      id: 'progres', kat: 'Pemantauan', judul: 'Progres & Grafik', ikon: '17', peran: ['A', 'K'],
+      ringkas: 'Pemantauan menyeluruh: capaian tugas, sebaran lembaga, dan alur koreksi.',
+      langkah: [
+        { judul: 'Saring', isi: 'Pilih kartu tahap tugas, lalu filter Tahap Ujian, Tingkat, Madrasah, dan Status.' },
+        { judul: 'Papan progres anggota', isi: 'Ketuk baris seorang anggota untuk membuka daftar tugasnya dalam jendela pop-up.' },
+        { judul: 'Cetak', isi: 'Tombol <b>Cetak</b> membuat laporan sesuai filter yang dipilih.' }
+      ],
+      buka: [{ hal: 'progresGrafik', label: 'Buka Progres & Grafik' }]
+    },
+    {
+      id: 'admin', kat: 'Admin', judul: 'Pengguna & Riwayat', ikon: '18', peran: ['A'],
+      ringkas: 'Mengelola akun dan memantau keamanan.',
+      langkah: [
+        { judul: 'Tambah/edit pengguna', isi: 'Isi nama, username, password, dan <b>Peran</b> (Admin/TU, Korektor, Sonik). <b>Akses Input Nilai</b>: Terdaftar wajib untuk Sonik; Admin & Korektor bisa masuk tanpa didaftarkan.' },
+        { judul: 'Nonaktifkan / keluarkan', isi: 'Nonaktifkan akun yang tidak dipakai, atau <b>Keluarkan dari semua perangkat</b> bila perangkat hilang.' },
+        { judul: 'Riwayat', isi: 'Catatan masuk, keluar, gagal masuk, unggah, dan unduh seluruh pengguna, serta <b>Peringatan keamanan</b> (percobaan masuk berulang, perangkat baru, unduhan massal) dan status cadangan otomatis.' }
+      ],
+      buka: [{ hal: 'pengguna', label: 'Pengguna' }, { hal: 'riwayat', label: 'Riwayat' }]
+    },
+    {
+      id: 'android', kat: 'Aplikasi HP', judul: 'Aplikasi Android LABSOMA PPS', ikon: '19', peran: ['A', 'K', 'S'],
+      ringkas: 'Labsoma sebagai aplikasi HP, dengan notifikasi.',
+      langkah: [
+        { judul: 'Pasang', isi: 'Unduh berkas APK dari admin, izinkan "pasang aplikasi tak dikenal", lalu masuk seperti biasa.' },
+        { judul: 'Notifikasi', isi: 'Tugas baru, tugas dibuka kembali, tenggat, tugas selesai (Admin), soal siap dikoreksi (Korektor), pengumuman, agenda, dan rapat. Diperiksa ±15 menit sekali.' },
+        { judul: 'Agar tidak terlambat', isi: 'Izinkan notifikasi dan matikan penghemat baterai untuk LABSOMA PPS. Di Xiaomi/Oppo/Vivo aktifkan juga <b>Autostart</b>.' },
+        { judul: 'Unduhan & cetak', isi: 'Berkas tersimpan di folder <b>Download/Labsoma</b>. Cetak memakai dialog cetak/simpan PDF Android.' }
+      ]
+    },
+    {
+      id: 'aturan', kat: 'Aturan', judul: 'Aturan tetap', ikon: '★', peran: ['A', 'K', 'S'],
+      ringkas: 'Aturan yang selalu berlaku di seluruh aplikasi.',
+      aturan: [
+        'Tugas Pembuatan Soal <b>selesai karena soal disetor</b>, bukan karena tombol diketuk.',
+        'Nomor tugas diberikan <b>berurutan</b> kepada tugas yang selesai, per tahap tugas.',
+        'Koreksi berjalan <b>berurutan</b>: Korektor 1 → 2 → 3 (khusus IMNI) → Koreksi Bersama → Finishing.',
+        '<b>Kembalikan</b> berarti tugas menjadi Belum dan pemeriksaan dimulai lagi dari Korektor 1 setelah disetor ulang.',
+        'Tugas Koreksi Hasil Ujian <b>ditambahkan masal dari tugas Pembuatan Soal</b> dengan <b>tanggal manual</b>, dan selesai otomatis saat nilai terisi 100%.',
+        'Ekspedisi mencatat posisi paket lembar jawaban <b>berurutan</b>: Masuk Labsoma → Dibagikan → Selesai dikoreksi → Diserahkan. Batas koreksi dihitung sejak dibagikan.',
+        'Hak Input Nilai <b>mengikuti peran akun</b>. Sonik hanya pada fan/kelas yang ditugaskan dan saat jadwal dibuka.',
+        'Anggota Labsoma = <b>akun Sonik yang aktif</b>. Korektor dan Admin bukan anggota.',
+        'Setiap unggahan, unduhan, dan perubahan nilai <b>tercatat atas nama akun</b>. Jangan berbagi akun.'
+      ]
+    }
+  ];
+
+  const NAMA_PERAN_PD = { A: 'Admin', K: 'Korektor', S: 'Sonik' };
+  let pdBabAktif = 'alur', pdLihat = null, pdKataCari = '';
+  function peranPanduan() {
+    const p = document.body.dataset.peran;
+    return p === 'ADMIN' ? 'A' : p === 'KOREKTOR' ? 'K' : 'S';
+  }
+  function lihatPanduan() {
+    if (peranPanduan() !== 'A') return peranPanduan();   // hanya admin yang bisa melihat sebagai peran lain
+    return pdLihat === null ? 'A' : pdLihat;
+  }
+  function chipPeranPd(k) { return '<span class="pd-peran ' + k + '">' + NAMA_PERAN_PD[k] + '</span>'; }
+  function teksPolos(h) { return String(h || '').replace(/<[^>]+>/g, ' ').toLocaleLowerCase('id'); }
+  function langkahTerlihat(b, lihat) {
+    return (b.langkah || []).filter(function(l) { return !lihat || !l.peran || l.peran.indexOf(lihat) >= 0; });
+  }
+  function babTerlihat() {
+    const lihat = lihatPanduan();
+    return BAB_PANDUAN.filter(function(b) {
+      if (lihat && b.peran.indexOf(lihat) < 0) return false;
+      if (!pdKataCari) return true;
+      const teks = [b.judul, b.kat, b.ringkas, b.catatan].concat((b.langkah || []).map(function(l) { return l.judul + ' ' + l.isi; }))
+        .concat(b.aturan || []).concat(b.tabel ? b.tabel.baris.map(function(r) { return r.join(' '); }) : []);
+      return teksPolos(teks.join(' ')).indexOf(pdKataCari) >= 0;
+    });
+  }
+  function nomorBab(daftar, b) {
+    if (b.id === 'alur') return '◆';
+    if (b.id === 'aturan') return '★';
+    return String(daftar.filter(function(x) { return x.id !== 'alur' && x.id !== 'aturan'; }).indexOf(b) + 1);
+  }
+  // tombol "buka menu" hanya untuk menu yang memang bisa dibuka akun ini
+  function bisaBukaPd(hal) {
+    const peran = document.body.dataset.peran;
+    if (hal.indexOf('ekspedisi:') === 0) return (hal === 'ekspedisi:saya') === (peran === 'SONIK');
+    if (peran === 'SONIK') return HALAMAN_SONIK.indexOf(hal) >= 0;
+    if (['pengguna', 'riwayat', 'mekanismeSoal'].indexOf(hal) >= 0) return peran === 'ADMIN';
+    return !!PETA_HALAMAN[hal];
+  }
+  function htmlBabPd(b, daftar, untukCetak) {
+    const lihat = lihatPanduan();
+    let h = '<div class="pd-eyebrow">' + aman(b.kat) + '</div><h2 class="pd-judul">' + aman(b.judul) + '</h2>' +
+      '<div class="pd-untuk"><span>Untuk:</span>' + b.peran.map(chipPeranPd).join('') + '</div>' +
+      '<p class="pd-ringkas">' + b.ringkas + '</p>';
+    if (b.tabel && (!lihat || !b.tabel.peran || b.tabel.peran.indexOf(lihat) >= 0)) {
+      h += '<div class="pd-tabel-wrap"><table class="pd-tabel"><thead><tr>' + b.tabel.kepala.map(function(k) { return '<th>' + k + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + b.tabel.baris.map(function(r) { return '<tr>' + r.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    }
+    const langkah = langkahTerlihat(b, lihat);
+    if (langkah.length) {
+      h += '<ol class="pd-langkah">' + langkah.map(function(l, i) {
+        const khusus = l.peran && (!lihat ? l.peran.length < 3 : l.peran.length === 1 && b.peran.length > 1) ? '<span class="pd-khusus">Khusus ' + l.peran.map(function(k) { return NAMA_PERAN_PD[k]; }).join(' & ') + '</span>' : '';
+        return '<li class="pd-l"><span class="pd-l-no">' + (i + 1) + '</span><div><b class="pd-l-judul">' + aman(l.judul) + khusus + '</b>' +
+          '<p>' + (l.peranLabel ? chipPeranPd(l.peranLabel) + ' ' : '') + l.isi + '</p></div></li>';
+      }).join('') + '</ol>';
+    }
+    if (b.aturan) {
+      h += '<ol class="pd-aturan">' + b.aturan.map(function(a, i) { return '<li><span class="pd-l-no">' + (i + 1) + '</span><p>' + a + '</p></li>'; }).join('') + '</ol>';
+    }
+    if (b.catatan) h += '<div class="pd-catatan"><b>Catatan</b> — ' + b.catatan + '</div>';
+    if (!untukCetak) {
+      const buka = (b.buka || []).filter(function(x) { return bisaBukaPd(x.hal); });
+      if (buka.length) h += '<div class="pd-buka">' + buka.map(function(x) {
+        return '<button type="button" class="button secondary small" data-pd-buka="' + x.hal + '">' + aman(x.label) + ' ›</button>';
+      }).join('') + '</div>';
+      const i = daftar.indexOf(b), seb = daftar[i - 1], ber = daftar[i + 1];
+      h += '<div class="pd-nav">' +
+        (seb ? '<button type="button" class="pd-nav-btn" data-pd-bab="' + seb.id + '"><small>‹ Sebelumnya</small><b>' + aman(seb.judul) + '</b></button>' : '<span></span>') +
+        (ber ? '<button type="button" class="pd-nav-btn kanan" data-pd-bab="' + ber.id + '"><small>Berikutnya ›</small><b>' + aman(ber.judul) + '</b></button>' : '<span></span>') + '</div>';
+    }
+    return h;
+  }
+  function gambarPanduan() {
+    const nav = document.getElementById('pdDaftar'), isi = document.getElementById('pdIsi');
+    if (!nav || !isi) return;
+    const sel = document.getElementById('pdPeran');
+    if (sel) sel.value = lihatPanduan();
+    const daftar = babTerlihat();
+    if (!daftar.some(function(b) { return b.id === pdBabAktif; })) pdBabAktif = daftar.length ? daftar[0].id : '';
+    nav.innerHTML = daftar.length ? daftar.map(function(b) {
+      return '<button type="button" class="pd-bab' + (b.id === pdBabAktif ? ' aktif' : '') + '" data-pd-bab="' + b.id + '"' + (b.id === pdBabAktif ? ' aria-current="true"' : '') + '>' +
+        '<span class="pd-no">' + nomorBab(daftar, b) + '</span><span>' + aman(b.judul) + '</span></button>';
+    }).join('') : '<div class="pd-kosong">Tidak ada bab yang cocok.</div>';
+    const bab = daftar.filter(function(b) { return b.id === pdBabAktif; })[0];
+    isi.innerHTML = bab ? htmlBabPd(bab, daftar) : '<div class="pd-kosong">Ubah kata pencarian untuk menampilkan bab.</div>';
+    // HP: geser deretan bab agar bab yang dibuka terlihat
+    const aktif = nav.querySelector('.pd-bab.aktif');
+    if (aktif && nav.scrollWidth > nav.clientWidth) {
+      const kiri = nav.scrollLeft + aktif.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+      nav.scrollTo({ left: Math.max(0, kiri - nav.clientWidth / 2 + aktif.offsetWidth / 2), behavior: 'instant' });
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const b = e.target.closest('[data-pd-bab]');
+    if (b) {
+      pdBabAktif = b.dataset.pdBab;
+      gambarPanduan();
+      const isi = document.getElementById('pdIsi');
+      if (isi && window.matchMedia('(max-width: 900px)').matches) isi.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const buka = e.target.closest('[data-pd-buka]');
+    if (buka) {
+      const tujuan = buka.dataset.pdBuka.split(':');
+      if (tujuan[1]) ekspTabTerpilih = tujuan[1];
+      bukaHalaman(tujuan[0]);
+    }
+  });
+  document.getElementById('pdPeran').addEventListener('change', function() { pdLihat = this.value; gambarPanduan(); });
+  document.getElementById('pdCari').addEventListener('input', function() { pdKataCari = this.value.trim().toLocaleLowerCase('id'); gambarPanduan(); });
+  // Cetak / simpan PDF: semua bab yang sedang tampil (sesuai peran)
+  document.getElementById('pdCetak').addEventListener('click', function() {
+    const daftar = babTerlihat();
+    if (!daftar.length) return;
+    const lihat = lihatPanduan();
+    const gaya = 'body{font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;margin:0;padding:28px 34px;font-size:12.5px;line-height:1.55}' +
+      'h1{font-size:22px;margin:0}.sub{color:#475569;margin:4px 0 18px}.bab{page-break-inside:avoid;break-inside:avoid;border-top:2px solid #0f766e;padding-top:14px;margin-top:18px}' +
+      '.pd-eyebrow{color:#0f766e;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.pd-judul{font-size:17px;margin:2px 0 6px}' +
+      '.pd-untuk{display:flex;gap:5px;align-items:center;font-size:11px;color:#64748b;margin-bottom:6px}.pd-peran{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:800;border:1px solid}' +
+      '.pd-peran.A{color:#0f766e;border-color:#0f766e}.pd-peran.K{color:#4d7c0f;border-color:#4d7c0f}.pd-peran.S{color:#b45309;border-color:#b45309}' +
+      '.pd-ringkas{color:#334155;margin:0 0 8px}ol{list-style:none;padding:0;margin:0}.pd-l,.pd-aturan li{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #e2e8f0}' +
+      '.pd-l-no{flex:0 0 22px;height:22px;border-radius:6px;background:#0f766e;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center}' +
+      '.pd-l p,.pd-aturan p{margin:1px 0 0;color:#334155}.pd-khusus{margin-left:6px;font-size:10px;color:#b45309;font-weight:700}' +
+      '.pd-catatan{margin-top:8px;padding:8px 12px;border-left:3px solid #10b981;background:#ecfdf5}table{border-collapse:collapse;width:100%;margin:6px 0 8px}th,td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f1f5f9}' +
+      '@page{size:A4;margin:14mm}';
+    const dok = '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Panduan Pengguna Labsoma PPS</title><style>' + gaya + '</style></head><body>' +
+      '<h1>Panduan Pengguna — Labsoma PPS</h1><div class="sub">Laboratorium Soal-soal Madrasah · ' + (lihat ? 'untuk peran ' + NAMA_PERAN_PD[lihat] : 'semua peran') + ' · dicetak ' + aman(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })) + '</div>' +
+      daftar.map(function(b) { return '<section class="bab">' + htmlBabPd(b, daftar, true) + '</section>'; }).join('') + '</body></html>';
+    if (window.LabsomaAndroid) { LabsomaAndroid.cetakHtml(dok, 'Panduan Pengguna Labsoma'); return; }
+    let f = document.getElementById('pdBingkaiCetak');
+    if (f) f.remove();
+    f = document.createElement('iframe');
+    f.id = 'pdBingkaiCetak';
+    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(f);
+    const w = f.contentWindow;
+    w.document.open(); w.document.write(dok); w.document.close();
+    setTimeout(function() { w.focus(); w.print(); }, 350);
+  });
+
   // ===== MENU HP: semua menu sidebar dalam satu kartu (mengikuti hak akses peran) =====
   const IKON_MH = {
     grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
@@ -6598,6 +7139,7 @@
   // [halaman, judul, keterangan, ikon, (tab Input Nilai), (id penghitung di sidebar)]
   const DAFTAR_MENU_HP = [
     ['Menu Utama', [
+      ['panduan', 'Panduan Pengguna', 'Cara memakai aplikasi', 'buku'],
       ['progresGrafik', 'Progres & Grafik', 'Capaian tugas', 'grafik'],
       ['manajemenTugas', 'Manajemen Tugas', 'Atur tugas anggota', 'papan'],
       ['pengguna', 'Pengguna', 'Akun & peran', 'orang'],
@@ -7525,7 +8067,8 @@
     tanggalTugas:   { tab: 'tugas', induk: 'hubSoal' },
     tugasTerkait:   { tab: 'tugasTerkait' },
     hubDokumen:     { tab: 'dokumen' },
-    menuHp:         { tab: 'menu' }
+    menuHp:         { tab: 'menu' },
+    panduan:        { tab: 'menu', induk: 'menuHp' }
   };
   // Halaman yang dibuka dari Menu HP: tombol "Kembali" mengarah ke Menu
   ['dataMateri', 'tugasTerkait', 'pengguna', 'riwayat', 'progresGrafik', 'manajemenTugas'].forEach(function(h) {
@@ -7585,6 +8128,7 @@
       if (timerAnggota) { clearInterval(timerAnggota); timerAnggota = null; }
     }
     if (nama === 'menuHp' && typeof gambarMenuHp === 'function') gambarMenuHp();
+    if (nama === 'panduan' && typeof gambarPanduan === 'function') gambarPanduan();
     if ((nama === 'tugasUjian' || nama === 'rekapUjian') && typeof muatProgresNilaiKoreksi === 'function') muatProgresNilaiKoreksi();
     if (nama === 'progresGrafik') {
       if (typeof renderTampilanProgresHalamanLengkap === 'function') {
@@ -12392,6 +12936,7 @@
     };
     const urutan = [
       ambil('#sidebarNavDashboard') || ambil(':scope > button[data-page="dashboard"]'),
+      ambil('#sidebarNavPanduan'),
       ambil('#sidebarNavProgres') || ambil(':scope > button[data-page="progresGrafik"]'),
       ambil(':scope > button[data-page="pengguna"]'),
       ambil('#sidebarNavRiwayat'),
@@ -13030,7 +13575,7 @@
 
 
   /* ===== MANAJEMEN TUGAS, TUGAS TERKAIT & TAMPILAN SONIK ===== */
-  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'tugasTerkait', 'ekspedisi', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
+  const HALAMAN_SONIK = ['menuHp', 'panduan', 'hubDokumen', 'tugasTerkait', 'ekspedisi', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
   let sesiAktif = null;
   let mtDaftar = [];
   let mtTampil = [];   // tugas yang sedang tampil (dipakai Unduh Data)
