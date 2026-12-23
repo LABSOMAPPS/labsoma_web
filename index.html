@@ -1437,6 +1437,7 @@
     body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-page="batasPelajaran"],
     body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-page="dataMateri"],
     body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-page="tugasTerkait"],
+    body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-eksp-tab="saya"],
     body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-page="setorSoal"],
     body:not([data-peran="SONIK"]) .sidebar .nav-list > .sonik-sidebar-item[data-page="cetakTemplate"] { display: none !important; }
     body:not([data-peran]) .sidebar, body:not([data-peran]) .bottom-nav { visibility: hidden; }
@@ -3506,6 +3507,7 @@
     body[data-halaman="inputNilai"] .main > .topbar { display:none !important; }
     body[data-halaman="inputNilai"] #page-inputNilai.active { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; overflow:hidden; }
     body[data-halaman="inputNilai"] #inputNilaiFrame { width:100% !important; height:100dvh !important; min-height:100dvh !important; }
+    #ekspedisiFrame { height:calc(100dvh - 190px) !important; border-radius:12px !important; }
   }
 </style>
 <style id="templateSoalStyle">
@@ -4128,6 +4130,10 @@
           <span class="nav-icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
           <span>Tugas Terkait</span>
         </button>
+        <button class="nav-button sonik-sidebar-item" data-page="ekspedisi" data-eksp-tab="saya">
+          <span class="nav-icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span>Koreksi Hasil Ujian</span>
+        </button>
         <button class="nav-button sonik-sidebar-item" data-page="setorSoal">
           <span class="nav-icon-inline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span>
           <span>Setor Soal</span>
@@ -4254,6 +4260,11 @@
               <div class="nav-subgroup-menu" id="menu-koreksiUjian">
                 <button class="nav-button" data-page="tugasUjian">Tugas</button>
                 <button class="nav-button" data-page="rekapUjian">Rekap</button>
+                <button class="nav-button" data-page="ekspedisi" data-eksp-tab="jalan">Ekspedisi</button>
+                <button class="nav-button" data-page="ekspedisi" data-eksp-tab="rekap">Rekap Ekspedisi</button>
+                <button class="nav-button" data-page="ekspedisi" data-eksp-tab="fan">Data Fan</button>
+                <button class="nav-button" data-page="ekspedisi" data-eksp-tab="kor">Data Korektor</button>
+                <button class="nav-button" data-page="ekspedisi" data-eksp-tab="layar">Layar Ekspedisi</button>
               </div>
             </div>
           </div>
@@ -4630,6 +4641,11 @@
         <iframe id="inputNilaiFrame" title="Aplikasi Input Nilai" style="display:block; width:100%; height:calc(100vh - 125px); border:0; background:transparent;" allow="fullscreen"></iframe>
       </section>
 
+      <!-- PAGE: EKSPEDISI KOREKSI HASIL UJIAN (file ekspedisi.html) -->
+      <section class="page" id="page-ekspedisi">
+        <iframe id="ekspedisiFrame" title="Ekspedisi Koreksi Hasil Ujian" style="display:block; width:100%; height:calc(100vh - 125px); border:0; border-radius:16px; background:transparent;" allow="fullscreen"></iframe>
+      </section>
+
       <!-- PAGE HUB: TUGAS (Pusat Tugas Terpadu) -->
       <section class="page" id="page-hubTugas">
         <h1 class="page-heading">Modul Tugas</h1>
@@ -4730,6 +4746,10 @@
               <button class="hub-button" data-goto="rekapUjian">
                 <span class="hub-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
                 <span><strong>Rekap</strong><small>Hasil &amp; progres ujian</small></span>
+              </button>
+              <button class="hub-button" data-goto="ekspedisi" data-eksp-tab="jalan">
+                <span class="hub-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
+                <span><strong>Ekspedisi</strong><small>Perjalanan koreksi ujian</small></span>
               </button>
             </div>
           </div>
@@ -4865,6 +4885,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </span>
             <span><strong>Rekap</strong><small>Rekap hasil dan progres koreksi ujian</small></span>
+          </button>
+          <button class="hub-button" data-goto="ekspedisi" data-eksp-tab="jalan">
+            <span class="hub-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>
+            </span>
+            <span><strong>Ekspedisi</strong><small>Perjalanan paket koreksi dari Labsoma ke korektor</small></span>
           </button>
         </div>
       </section>
@@ -6467,6 +6493,7 @@
 
   let labsomaInputUnlocked = false;
   let halamanInputNilaiTerpilih = 'input';
+  let ekspTabTerpilih = 'jalan';
   function kirimPesanKeInputNilai(message) {
     const frame = document.getElementById('inputNilaiFrame');
     if (frame && frame.contentWindow) frame.contentWindow.postMessage(message, '*');
@@ -6586,7 +6613,8 @@
       ['batasPelajaran', 'Batas Pelajaran', 'Cakupan materi', 'buku'],
       ['tipeSoal', 'Tipe Soal', 'Bentuk soal', 'daftar'],
       ['dataMateri', 'Data Materi', 'Bahan ajar', 'berkas'],
-      ['tugasTerkait', 'Tugas Terkait', 'Tugas saya', 'papan']
+      ['tugasTerkait', 'Tugas Terkait', 'Tugas saya', 'papan'],
+      ['ekspedisi', 'Koreksi Hasil Ujian', 'Tugas koreksi saya', 'rekap', 'eksp:saya']
     ]],
     ['Pembuatan Soal', [
       ['tugas', 'Tugas', 'Penugasan soal', 'tambah'],
@@ -6605,7 +6633,10 @@
     ]],
     ['Koreksi Hasil Ujian', [
       ['tugasUjian', 'Tugas Koreksi', 'Koreksi hasil ujian', 'papan'],
-      ['rekapUjian', 'Rekap Ujian', 'Status koreksi', 'rekap']
+      ['rekapUjian', 'Rekap Ujian', 'Status koreksi', 'rekap'],
+      ['ekspedisi', 'Ekspedisi', 'Perjalanan koreksi', 'papan', 'eksp:jalan'],
+      ['ekspedisi', 'Rekap Ekspedisi', 'Jadwal & status', 'rekap', 'eksp:rekap'],
+      ['ekspedisi', 'Layar Ekspedisi', 'Tampilan TV', 'rekap', 'eksp:layar']
     ]],
     ['Input Nilai', [
       ['inputNilai', 'Input Nilai', 'Isi nilai siswa', 'pensil', 'input'],
@@ -6623,7 +6654,8 @@
 
   // Menu tampil hanya bila tombol yang sama di sidebar boleh dilihat peran ini
   function tombolSidebarTerlihat(halaman, tabInput) {
-    const pilih = tabInput ? '.sidebar [data-page="inputNilai"][data-input-tab="' + tabInput + '"]' : '.sidebar .nav-button[data-page="' + halaman + '"]';
+    const pilih = tabInput && tabInput.indexOf('eksp:') === 0 ? '.sidebar [data-page="ekspedisi"][data-eksp-tab="' + tabInput.slice(5) + '"]'
+      : tabInput ? '.sidebar [data-page="inputNilai"][data-input-tab="' + tabInput + '"]' : '.sidebar .nav-button[data-page="' + halaman + '"]';
     return Array.prototype.some.call(document.querySelectorAll(pilih), function(el) {
       for (let n = el; n && !n.classList.contains('sidebar'); n = n.parentElement) {
         if (n.classList.contains('nav-submenu') || n.classList.contains('nav-subgroup-menu')) continue;
@@ -6675,7 +6707,9 @@
     const tile = event.target.closest('[data-mh-buka]');
     if (tile) {
       if (tile.dataset.mhTab) {
-        const tombol = document.querySelector('.sidebar [data-page="inputNilai"][data-input-tab="' + tile.dataset.mhTab + '"]');
+        const t = tile.dataset.mhTab;
+        const tombol = document.querySelector(t.indexOf('eksp:') === 0 ? '.sidebar [data-page="ekspedisi"][data-eksp-tab="' + t.slice(5) + '"]'
+          : '.sidebar [data-page="inputNilai"][data-input-tab="' + t + '"]');
         if (tombol) { tombol.click(); return; }
       }
       bukaHalaman(tile.dataset.mhBuka);
@@ -7451,6 +7485,7 @@
   /* ===== PETA NAVIGASI & HIERARKI HALAMAN ===== */
   const PETA_HALAMAN = {
     inputNilai:     { tab: 'inputNilai' },
+    ekspedisi:      { tab: 'tugas', induk: 'hubUjian' },
 
     hubTugas:       { tab: 'tugas' },
     hubSoal:        { tab: 'tugas', induk: 'hubTugas' },
@@ -7520,6 +7555,7 @@
   function bukaHalaman(nama, dariRiwayat) {
     document.body.dataset.halaman = nama;
     if (nama === 'inputNilai' && typeof window.muatFrameInputNilai === 'function') window.muatFrameInputNilai();
+    if (nama === 'ekspedisi' && typeof window.muatFrameEkspedisi === 'function') window.muatFrameEkspedisi();
     const halamanSebelumnya = document.querySelector('.page.active');
     const modulInputAktif = halamanSebelumnya && halamanSebelumnya.id === 'page-inputNilai';
     if (modulInputAktif && nama !== 'inputNilai') kunciInputNilai();
@@ -7529,7 +7565,8 @@
     });
     document.querySelectorAll('.sidebar .nav-button').forEach(function(button) {
       let aktif = button.dataset.page === nama &&
-        (nama !== 'inputNilai' || button.dataset.inputTab === halamanInputNilaiTerpilih);
+        (nama !== 'inputNilai' || button.dataset.inputTab === halamanInputNilaiTerpilih) &&
+        (nama !== 'ekspedisi' || button.dataset.ekspTab === ekspTabTerpilih);
       if (aktif && nama === 'dashboard' && button.dataset.dashView) {
         // (perbaikan: variabel ini tidak pernah dibuat sehingga membuka Dashboard memicu error)
         aktif = (typeof tampilanDashboardAktif === 'undefined') || button.dataset.dashView === tampilanDashboardAktif;
@@ -7607,6 +7644,11 @@
         bukaHalaman('inputNilai');
         return;
       }
+      if (button.dataset.ekspTab) {
+        ekspTabTerpilih = button.dataset.ekspTab;
+        bukaHalaman('ekspedisi');
+        return;
+      }
       bukaHalaman(button.dataset.page);
     });
   });
@@ -7626,6 +7668,7 @@
 
   document.addEventListener('click', function(event) {
     const tujuan = event.target.closest('[data-goto]');
+    if (tujuan && tujuan.dataset.ekspTab) ekspTabTerpilih = tujuan.dataset.ekspTab;
     if (tujuan) bukaHalaman(tujuan.dataset.goto);
   });
 
@@ -11428,6 +11471,7 @@
     const terang = document.body.dataset.theme === 'light';
     document.getElementById('themeToggle').title = terang ? 'Ganti ke tema gelap' : 'Ganti ke tema terang';
     kirimPesanKeInputNilai({ type: 'labsoma-theme', theme: terang ? 'light' : 'dark' });
+    if (typeof window.kirimKonteksEkspedisi === 'function') window.kirimKonteksEkspedisi();
   }
 
   let temaTersimpan = 'dark';
@@ -12986,7 +13030,7 @@
 
 
   /* ===== MANAJEMEN TUGAS, TUGAS TERKAIT & TAMPILAN SONIK ===== */
-  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'tugasTerkait', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
+  const HALAMAN_SONIK = ['menuHp', 'hubDokumen', 'tugasTerkait', 'ekspedisi', 'inputNilai', 'pengumuman', 'dashboard', 'batasPelajaran', 'tipeSoal', 'setorSoal', 'dataMateri'];
   let sesiAktif = null;
   let mtDaftar = [];
   let mtTampil = [];   // tugas yang sedang tampil (dipakai Unduh Data)
@@ -15012,6 +15056,52 @@ window.muatFrameInputNilai = (function () {
   };
 })();
 if (document.body.dataset.halaman === 'inputNilai') window.muatFrameInputNilai();
+
+/* ===== EKSPEDISI KOREKSI HASIL UJIAN (ekspedisi.html, satu folder dengan index.html) =====
+   Halaman ekspedisi memakai token masuk Labsoma dan alamat server yang sama (API_URL). */
+(function () {
+  let sudah = false;
+  const frame = function () { return document.getElementById('ekspedisiFrame'); };
+  function konteks() {
+    let tok = ''; try { tok = localStorage.getItem('labsomaToken') || ''; } catch (e) {}
+    return { type: 'labsoma-eksp', token: tok, api: API_URL, theme: document.body.dataset.theme === 'light' ? 'light' : 'dark',
+      tab: ekspTabTerpilih, role: document.body.dataset.peran || '' };
+  }
+  window.kirimKonteksEkspedisi = function () {
+    const f = frame();
+    if (f && f.contentWindow && sudah) try { f.contentWindow.postMessage(konteks(), '*'); } catch (e) {}
+  };
+  window.muatFrameEkspedisi = function () {
+    const f = frame();
+    if (!f) return;
+    if (sudah) { window.kirimKonteksEkspedisi(); return; }
+    sudah = true;
+    fetch('ekspedisi.html', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (teks) { f.srcdoc = teks; })
+      .catch(function (e) {
+        sudah = false;
+        f.srcdoc = '<p style="font-family:sans-serif;color:#f87171;padding:24px">Gagal memuat Ekspedisi (' +
+          String(e.message || e).replace(/</g, '&lt;') + '). Periksa koneksi, atau pastikan file ekspedisi.html sudah diunggah ke GitHub.</p>';
+      });
+  };
+  window.addEventListener('message', function (event) {
+    const f = frame(), d = event.data;
+    if (!f || event.source !== f.contentWindow || !d) return;
+    if (d.type === 'labsoma-eksp-minta') { window.kirimKonteksEkspedisi(); return; }
+    if (d.type === 'labsoma-eksp-tab' && d.tab) {
+      ekspTabTerpilih = d.tab;
+      if (document.body.dataset.halaman === 'ekspedisi') document.querySelectorAll('.sidebar .nav-button[data-page="ekspedisi"]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.ekspTab === d.tab);
+      });
+      return;
+    }
+    if (d.type === 'labsoma-eksp-sesi-habis') {
+      try { localStorage.removeItem('labsomaToken'); } catch (e) {}
+      location.reload();
+    }
+  });
+})();
 </script>
 
 <script id="aplikasiAndroid">
