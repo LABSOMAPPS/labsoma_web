@@ -656,7 +656,8 @@
 
           <!-- INPUT MANUAL -->
           <div id="inputAreaManual" class="transition-all max-w-[200px] mx-auto mb-2">
-            <input type="text" id="scoreInputManual" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-3 py-3 text-center text-5xl font-jakarta font-black text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-inner transition-all placeholder:text-slate-300 uppercase" placeholder="0" oninput="syncManualToHidden()">
+            <input type="text" id="scoreInputManual" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-3 py-3 text-center text-5xl font-jakarta font-black text-slate-800 outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 shadow-inner transition-all placeholder:text-slate-300 uppercase" placeholder="00" maxlength="6" autocomplete="off" oninput="syncManualToHidden()">
+            <p class="text-[10px] text-slate-500 font-semibold text-center mt-1">Angka 2 digit, mis. <b>08</b> · atau A, I, S, ?</p>
           </div>
 
           <!-- INPUT KALKULATOR (Satu Baris) -->
@@ -669,7 +670,7 @@
                <!-- Kanan: Nilai Akhir Otomatis -->
                 <div class="bg-slate-800 rounded-xl p-2 sm:p-3 inline-flex flex-col items-center justify-center shadow-md border border-slate-700 flex-none">
                   <span class="text-slate-300 font-bold uppercase tracking-widest text-[9px] mb-1"> Nilai Akhir </span>
-                  <input type="number" id="scoreInputCalc" readonly class="bg-transparent text-center text-3xl sm:text-4xl font-jakarta font-black text-emerald-400 w-16 outline-none">
+                  <input type="text" id="scoreInputCalc" readonly class="bg-transparent text-center text-3xl sm:text-4xl font-jakarta font-black text-emerald-400 w-16 outline-none">
                 </div>
 
               </div>
@@ -2360,6 +2361,7 @@ loadInitialData();
        let pen = 0;
        document.querySelectorAll('.mistake-input').forEach((inp, i) => { pen += (parseFloat(inp.value) || 0) * calcWeights[i]; });
        let fin = Math.max(0, 100 - pen);
+       fin = fin >= 100 ? "100" : duaDigit(Math.round(fin * 100) / 100);   // otomatis 2 digit: 8 -> 08
        document.getElementById('scoreInputCalc').value = fin;
        document.getElementById('finalScoreToSave').value = fin;
     }
@@ -2493,6 +2495,27 @@ loadInitialData();
       document.getElementById("jumpRuangSelect").value = "";
     }
 
+    // ===== ATURAN NILAI: angka wajib 2 digit (00-99) atau 100; huruf A, I, S, ? tetap boleh =====
+    // manual  : 1 digit ditolak (8 harus diketik 08)
+    // otomatis: hasil kalkulator dilengkapi sendiri menjadi 2 digit (8 -> 08)
+    const PESAN_NILAI_2DIGIT = "Nilai harus 2 digit, misalnya 08 (bukan 8). Ketik 00-100 atau A, I, S, ?";
+    function duaDigit(n) {
+      const t = String(n);
+      const [utuh, pecahan] = t.split(".");
+      return (utuh.length < 2 ? utuh.padStart(2, "0") : utuh) + (pecahan ? "." + pecahan : "");
+    }
+    function cekNilai(nilai, otomatis) {
+      const v = String(nilai == null ? "" : nilai).trim(), up = v.toUpperCase();
+      if (["A", "I", "S", "?"].includes(up)) return { ok: true, nilai: up };
+      if (!/^\d+(\.\d+)?$/.test(v)) return { ok: false, pesan: PESAN_NILAI_2DIGIT };
+      const n = parseFloat(v);
+      if (n < 0 || n > 100) return { ok: false, pesan: "Nilai salah! Ketik angka 00-100 atau huruf A, I, S, ?" };
+      if (otomatis) return { ok: true, nilai: n === 100 ? "100" : duaDigit(Math.round(n * 100) / 100) };
+      const utuh = v.split(".")[0];
+      if (!(utuh.length === 2 || (utuh === "100" && n === 100))) return { ok: false, pesan: PESAN_NILAI_2DIGIT };
+      return { ok: true, nilai: v };
+    }
+
     // PERBAIKAN TOTAL: Fungsi Simpan Pakai API (Terima Angka & Huruf Alpa)
     async function saveScore() {
       if (!selectedSubject) return;
@@ -2512,23 +2535,15 @@ loadInitialData();
       const scoreValue = document.getElementById("finalScoreToSave").value.trim();
       if (scoreValue === "") return;
 
-      // --- VALIDASI PINTAR: Terima Angka ATAU Huruf A, I, S, ? ---
-      const upperScore = scoreValue.toUpperCase();
-      const validLetters = ["A", "I", "S", "?"];
-      const isLetter = validLetters.includes(upperScore);
-      const numScore = parseFloat(scoreValue);
-      
-      if (!isLetter) {
-        if (isNaN(numScore) || numScore < 0 || numScore > 100) {
-          showToast(" Nilai salah! Ketik angka (0-100) atau huruf A, I, S, ?", "error");
-          if (inputMode === 'manual') { document.getElementById("scoreInputManual").focus(); document.getElementById("scoreInputManual").select(); } 
-          else { const firstInp = document.querySelector('.mistake-input'); if (firstInp) { firstInp.focus(); firstInp.select(); } }
-          return; 
-        }
+      // --- VALIDASI: angka 2 digit (00-100) ATAU huruf A, I, S, ? ---
+      const hasilCek = cekNilai(scoreValue, inputMode === 'calc');
+      if (!hasilCek.ok) {
+        showToast(" " + hasilCek.pesan, "error");
+        if (inputMode === 'manual') { document.getElementById("scoreInputManual").focus(); document.getElementById("scoreInputManual").select(); }
+        else { const firstInp = document.querySelector('.mistake-input'); if (firstInp) { firstInp.focus(); firstInp.select(); } }
+        return;
       }
-      
-      // Jika yang diinput adalah huruf (a, i, s), pastikan tersimpan sebagai Huruf Besar
-      const finalScoreToSave = isLetter ? upperScore : scoreValue;
+      const finalScoreToSave = hasilCek.nilai;
       // -----------------------------------------------------------
 
       // 2. SIMPAN KE MEMORI LOKAL & UPDATE UI 
@@ -3503,10 +3518,11 @@ userRole = "SONIK";
     // TAMBAHAN BARU: Fungsi Eksekutor Simpan Nilai dari Tab Alpa secara Instan Latar Belakang
 async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
       const inputEl = document.getElementById(`inlineScoreInput_${rowNum}`);
-      const scoreValue = inputEl.value.trim();
+      let scoreValue = inputEl.value.trim();
       if (scoreValue === "") { showToast("Isi nilai dulu!", "error"); return; }
-      const numScore = parseFloat(scoreValue);
-      if (isNaN(numScore) || numScore < 0 || numScore > 100) { showToast(" Nilai salah! (0-100)", "error"); inputEl.focus(); inputEl.select(); return; }
+      const cekAlpa = cekNilai(scoreValue, false);
+      if (!cekAlpa.ok) { showToast(" " + cekAlpa.pesan, "error"); inputEl.focus(); inputEl.select(); return; }
+      scoreValue = cekAlpa.nilai;
       
       const targetStudent = masterStudentsData[masterIdx];
       const nilaiSebelumAlpa = targetStudent.scores[subjectName];
@@ -3972,11 +3988,11 @@ async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
           </td>
           
           <td class="p-1.5 md:p-2.5 text-center align-middle hidden md:table-cell">
-            <input type="number" id="komplenScore_${s.rowNum}" value="${valToInput}" class="w-16 ${inputBgClass} rounded px-2 py-1.5 text-center font-black text-slate-800 outline-none focus:border-orange-500 text-xs shadow-inner" placeholder="${placeholderText}">
+            <input type="text" maxlength="6" autocomplete="off" id="komplenScore_${s.rowNum}" value="${valToInput}" class="w-16 ${inputBgClass} rounded px-2 py-1.5 text-center font-black text-slate-800 outline-none focus:border-orange-500 text-xs shadow-inner" placeholder="${placeholderText}">
           </td>
           
           <td class="p-1.5 md:p-2.5 text-center align-middle table-cell md:hidden">
-            <input type="number" id="komplenScoreMob_${s.rowNum}" value="${valToInput}" class="w-14 ${inputBgClass} rounded p-1.5 text-center font-black text-slate-800 outline-none focus:border-orange-500 text-[11px] shadow-inner" placeholder="${placeholderText}">
+            <input type="text" maxlength="6" autocomplete="off" id="komplenScoreMob_${s.rowNum}" value="${valToInput}" class="w-14 ${inputBgClass} rounded p-1.5 text-center font-black text-slate-800 outline-none focus:border-orange-500 text-[11px] shadow-inner" placeholder="${placeholderText}">
           </td>
           
           <td class="p-1.5 md:p-2.5 text-center align-middle">
@@ -4004,22 +4020,14 @@ async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
       
       if (scoreValue === "") { showToast("Ketik nilai revisi terlebih dahulu!", "error"); return; }
       
-      // --- LOGIKA PINTAR: Terima Angka 0-100 ATAU Huruf A, I, S, ? ---
-      const upperScore = scoreValue.toUpperCase();
-      const validLetters = ["A", "I", "S", "?"];
-      const isLetter = validLetters.includes(upperScore);
-      const numScore = parseFloat(scoreValue);
-      
-      if (!isLetter) {
-        if (isNaN(numScore) || numScore < 0 || numScore > 100) { 
-          showToast(" Nilai salah! Ketik angka 0-100 atau A, I, S, ?", "error"); 
-          if (activeInput) { activeInput.focus(); activeInput.select(); } 
-          return; 
-        }
+      // --- VALIDASI: angka 2 digit (00-100) ATAU huruf A, I, S, ? ---
+      const cekRevisi = cekNilai(scoreValue, false);
+      if (!cekRevisi.ok) {
+        showToast(" " + cekRevisi.pesan, "error");
+        if (activeInput) { activeInput.focus(); activeInput.select(); }
+        return;
       }
-      
-      // Pastikan yang disimpan ke server adalah huruf besar
-      const finalScoreToSave = isLetter ? upperScore : scoreValue;
+      const finalScoreToSave = cekRevisi.nilai;
       // --------------------------------------------------------------
 
       const nilaiSebelumKomplen = targetStudent.scores[subjectName];
