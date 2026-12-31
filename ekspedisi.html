@@ -77,7 +77,7 @@ main{padding-bottom:120px;min-height:40vh}
 <div class="alat" id="alat">
 <input id="cari" type="search" placeholder="Cari fan atau korektor" aria-label="Cari fan atau korektor">
 <select id="urut" aria-label="Urutan"><option value="hari">Urut hari ujian</option><option value="desak">Paling mendesak</option></select>
-<button id="fTelat" aria-pressed="false">Telat</button><button id="bPilih" aria-pressed="false">Catat sekaligus</button><button id="bTambah">Tambah paket</button></div>
+<button id="fTelat" aria-pressed="false">Telat</button><button id="bPilih" aria-pressed="false">Catat sekaligus</button><button id="bTambah">Tambah paket</button><button id="bLengkapi" title="Buat paket dari Tugas Koreksi Hasil Ujian di Labsoma">Ambil dari tugas</button></div>
 <div class="alat" id="alat2"><label>Madrasah<select id="cb2"></select></label><button class="p" id="bXls">Unduh Excel</button><button id="bWa">Salin laporan WhatsApp</button></div>
 <div class="alat" id="alat3"><button class="p" id="bFan">Tambah fan</button><button id="bFanB">Tambah banyak fan</button></div>
 <div class="alat" id="alat4" style="margin-top:18px"><button id="bKor" hidden>Tambah korektor</button><button id="bKorB" hidden>Tambah banyak korektor</button><button id="bTugas">Tugaskan ke paket</button></div>
@@ -179,7 +179,7 @@ const layanan=(()=>{
   onSnapshot(cb,err){const f=()=>S?cb(hasil(c,w)):gagal&&err?.(gagal);L.add(f);setTimeout(()=>{if(L.has(f)&&(S||gagal))f()});return()=>L.delete(f)},
   add:async d=>{const id=c[0]+acak();await tulis({o:'set',c,id,d});return{id}}});
  const db={collection:c=>kol(c),doc:p=>{const[c,id]=p.split('/');return{set:d=>tulis({o:'set',c,id,d}),update:d=>tulis({o:'update',c,id,d}),delete:()=>tulis({o:'delete',c,id})}}};
- return{db,awal,boleh:()=>boleh,anggota:()=>Array.isArray(S?.anggota)?S.anggota:[],fanMateri:()=>Array.isArray(S?.fanMateri)?S.fanMateri:[],materiAktif:()=>!!S?.materiAktif,saya:()=>S?.saya||'',namaSaya:()=>S?.namaSaya||'',konteks(cb){cbK=cb;if(lastK)cb(lastK)},segar(){if(!akhir)return'';return Date.now()-akhir>3e5?'sambungan terputus sejak pukul '+jam12(new Date(akhir)):''}}
+ return{db,awal,boleh:()=>boleh,anggota:()=>Array.isArray(S?.anggota)?S.anggota:[],fanMateri:()=>Array.isArray(S?.fanMateri)?S.fanMateri:[],materiAktif:()=>!!S?.materiAktif,saya:()=>S?.saya||'',tugasUjian:()=>Array.isArray(S?.tugasUjian)?S.tugasUjian:[],namaSaya:()=>S?.namaSaya||'',konteks(cb){cbK=cb;if(lastK)cb(lastK)},segar(){if(!akhir)return'';return Date.now()-akhir>3e5?'sambungan terputus sejak pukul '+jam12(new Date(akhir)):''}}
 })();
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let LV=[],LN={};
@@ -266,7 +266,7 @@ function gambar(){if(ui.tab!==tabKirim){tabKirim=ui.tab;try{parent.postMessage({
  $('fHps').hidden=!(ui.ft||ui.ff||ui.fk);$('alat2').hidden=ui.tab!=='rekap'||!p;$('hero').hidden=ui.tab!=='jalan';$('alat3').hidden=ui.tab!=='fan'||!tulis||!db||layanan.materiAktif();$('alat4').hidden=ui.tab!=='kor'||!tulis||!db;$('bTugas').hidden=!p;
  const jt=a.filter(telat).length;$('fTelat').textContent='Telat ('+jt+')';$('fTelat').setAttribute('aria-pressed',ui.telat);$('fTelat').classList.toggle('d',jt>0&&!ui.telat);
  $('urut').value=ui.urut;$('bPilih').setAttribute('aria-pressed',mode);
- for(const i of['bAtur','bPilih','bTambah'])$(i).hidden=!tulis||!p||!db;
+ for(const i of['bAtur','bPilih','bTambah','bLengkapi'])$(i).hidden=!tulis||!p||!db;
  $('isi').className=mode&&ui.tab==='jalan'?'pilih':'';
  $('isi').innerHTML=!siap?`<div id="kosong"><p>${h(muat)}</p></div>`:ui.tab==='fan'?fanT():ui.tab==='kor'?kor():ui.tab==='saya'?(p?saya():`<div id="kosong"><p>${h(ui.thp)} ${h(ui.thn)} H belum disiapkan.</p></div>`):!p?`<div id="kosong"><p><b>${h(ui.thp)} ${h(ui.thn)} H belum disiapkan.</b><br>Daftar fan diambil dari data fan. Tanggal dan korektornya diisi khusus untuk tahap ini.</p>${tulis?`<button class="p" data-form="baru">Siapkan ${h(ui.thp)} ${h(ui.thn)} H</button>`:''}</div>`:ui.tab==='jalan'?jalan():rekap();
  $('kaki').hidden=!(mode&&ui.tab==='jalan');$('jml').textContent=pilih.size+' paket dipilih';$('kOk').disabled=!pilih.size;
@@ -286,7 +286,7 @@ ${p.lisan?'<span class="mut">Tidak masuk ekspedisi</span>':`<ol class="jalur">${
 ${p.lisan||!tulis?'<span></span>':s<4?`<button class="${p.selesai?'a':'p'}" data-aksi="${h(p.id)}" data-t="${nx[0]}">${{masuk:'Catat masuk',bagi:'Bagikan',selesai:'Catat selesai',serah:'Serahkan'}[nx[0]]}</button>`:'<span class="mut">Tuntas</span>'}
 <span class="ket">${[ket,ex].filter(Boolean).join(' · ')}${tulis&&p.kid&&awalK(p)&&!p.selesai&&!p.lisan?`<button class="ingat" data-form="ingat" data-id="${h(p.kid)}">Ingatkan</button>`:''}</span></div>`}
 function jalan(){
- const a=tampil();if(!a.length)return`<div id="kosong"><p>${PK.length?'Tidak ada paket yang cocok dengan saringan ini.':'Tahap ini belum punya paket. Isi dulu tab Fan, lalu tekan Tambah paket.'}</p></div>`;
+ const a=tampil();if(!a.length){const kosongLv=ui.lv&&!PK.some(p=>p.lvl===ui.lv),nt=tugasTahap().length;return`<div id="kosong"><p>${kosongLv?`<b>${h(LN[ui.lv])} belum punya paket di tahap ini.</b>`:PK.length?'Tidak ada paket yang cocok dengan saringan ini.':'<b>Tahap ini belum punya paket.</b>'}${(kosongLv||!PK.length)?'<br>'+(nt?nt+' tugas koreksi '+h(P().nama)+' ada di menu Tugas Koreksi Hasil Ujian. Paketnya bisa diambil langsung dari sana.':'Belum ada Tugas Koreksi Hasil Ujian untuk tahap '+h(P().nama)+'. Tambahkan dulu lewat Manajemen Tugas.'):''}</p>${tulis&&(kosongLv||!PK.length)&&nt?`<button class="p" data-form="lengkapi">Ambil paket dari tugas</button>`:''}</div>`}
  const hr=[...new Set(PK.map(p=>p.ujian))].sort();
  if(ui.urut==='desak'){const G=[['Telat dikoreksi',p=>telat(p)],['Sedang berjalan',p=>p.masuk&&!p.selesai],['Belum setor',p=>!p.lisan&&!p.masuk&&p.ujian<=acuan()],['Menunggu diserahkan',p=>p.selesai&&!p.serah],['Belum diujikan',p=>!p.lisan&&!p.masuk],['Tuntas',()=>true]];
   const g=G.map(()=>[]);a.forEach(p=>g[G.findIndex(x=>x[1](p))].push(p));return G.map((x,i)=>g[i].length?`<h2>${x[0]} <span>${g[i].length} paket</span></h2><div class="grup">`+g[i].sort((m,n)=>lewat(n)-lewat(m)).map(baris).join('')+'</div>':'').join('')}
@@ -340,6 +340,13 @@ async function idKor(n){n=n.trim();if(!n)return{korektor:'',kid:''};const k=KR.f
 const idb=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 /* hari ujian ke-n sejak tanggal mulai, Jumat dilewati */
 const hariKe=(m,n,g=geser())=>{let s=ser(m),i=0;for(;;s++){if(hari(hij(s),g)!=='Jumat'&&++i>=n)return hij(s)}};
+/* ---------- paket dari Tugas Koreksi Hasil Ujian Labsoma ---------- */
+const kunciT=v=>String(v||'').toLowerCase().replace(/^kelas\s+/,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+const tugasTahap=()=>{const S=P();if(!S)return[];return(layanan.tugasUjian()||[]).filter(t=>kunciT(t.tahap)===kunciT(S.nama)&&t.fan)};
+const lvT=t=>LV.find(x=>kunciT(x[1])===kunciT(t.tingkat)||kunciT(x[0])===kunciT(t.tingkat))?.[0]||'';
+/* madrasah: INDUK -> Induk; RANTING -> Ranting A, Ranting B; kosong -> semua madrasah di tingkat itu */
+const cabT=(t,l)=>{const m=kunciT(t.madrasah);return cbT(l).filter(c=>!m||kunciT(c.nama)===m||kunciT(c.nama).startsWith(m)||kunciT(c.id)===m).map(c=>c.id)};
+const kelasT=(t,l)=>{if(!t.kelas)return'';const k=kls(l).find(x=>kunciT(x.nama)===kunciT(t.kelas));return k?k.id:null};
 /* ---------- formulir ---------- */
 const FT=(id,l,v,o='')=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" value="${h(v)}" ${o}></div>`;
 const FS=(id,l,v,a)=>`<div class="f"><label for="${id}">${l}</label><select id="${id}">${a.map(([k,t])=>`<option value="${h(k)}" ${k===v?'selected':''}>${h(t)}</option>`).join('')}</select></div>`;
@@ -404,6 +411,20 @@ const F={
    const L=a.flatMap(f=>{const k=efK(f).filter(c=>uk.has(c));if(kls(f.lvl).length&&!k.length)return[];return ci.filter(b=>efC(f).includes(b)).flatMap(b=>(k.length?k:['']).map(c=>[f,c,b]))});if(!L.length)throw'Belum ada fan untuk pilihan ini. Isi dulu tab Fan.';
    await serentak(L,([f,c,b],i)=>{$('ok').textContent=`Menyiapkan ${i+1}/${L.length}`;return coba(()=>db.doc('paket/'+id+'-'+f.id+'-'+b+(c?'-'+c:'')).set({per:id,fid:f.id,lvl:f.lvl,cab:b,kelas:c,fan:f.nama,ujian:hariKe(m,ke[f.id+b]||ke[f.id]||f.hari||1,g),lisan:!!f.lisan,log:[]}))});
    await coba(()=>db.doc('periode/'+id).set({nama:ui.thp,tahun:+ui.thn,lembaga:PR[0]?.lembaga||'',batas:b===''?3:b,geser:g,tutup:'',mulai:m}));return`${ui.thp} ${ui.thn} H siap dengan ${L.length} paket.`}},
+ lengkapi:{html:()=>{const S=P(),T=tugasTahap(),per={};for(const t of T){const l=lvT(t),k=l||'?'+t.tingkat;(per[k]??={l,nama:l?LN[l]:t.tingkat||'(tanpa tingkat)',n:0})}for(const t of T)per[lvT(t)||'?'+t.tingkat].n++;
+  return`<h3>Ambil paket dari tugas</h3><p class="mut" style="margin:0">Paket ${h(S.nama)} ${h(S.tahun)} H dibuat dari menu <b>Tugas Koreksi Hasil Ujian</b> (tahap ${h(S.nama)}): satu paket untuk tiap fan, kelas, dan madrasah. Korektornya mengikuti anggota yang ditugaskan. Paket yang sudah ada dilewati; fan yang belum ada di Data Fan ditambahkan.</p>`+FH('x-mulai','Hari pertama ujian',S.mulai||acuan())+`<div class="f c"><span>Tingkat</span>${Object.values(per).map(x=>`<label><input type="checkbox" data-t="${h(x.l)}" ${x.l?(ui.lv?x.l===ui.lv:!PK.some(p=>p.lvl===x.l)||true)?'checked':'':'disabled'}>${h(x.nama)}&nbsp;<small class="mut">${x.n} tugas${x.l?' · '+PK.filter(p=>p.lvl===x.l).length+' paket':' · tingkat ini belum ada di ekspedisi'}</small></label>`).join('')||'<small class="red">Belum ada Tugas Koreksi Hasil Ujian untuk tahap ini.</small>'}</div>`+kaki('Ambil paket')},
+  async simpan(){const S=P(),per=ui.per,m=bacaH('x-mulai'),g=geser();if(!m)throw'Pilih hari pertama ujian.';
+   const pilihT=new Set([...document.querySelectorAll('#fm [data-t]')].filter(e=>e.checked).map(e=>e.dataset.t)),T=tugasTahap().filter(t=>pilihT.has(lvT(t)));if(!T.length)throw'Pilih minimal satu tingkat yang punya tugas.';
+   const fanBaru={},hariMaks={},rencana=[],lewat={kelas:0,madrasah:0};
+   for(const t of T){const l=lvT(t),kl=kelasT(t,l),cs=cabT(t,l);if(kl===null){lewat.kelas++;continue}if(!cs.length){lewat.madrasah++;continue}
+    let f=FN.find(x=>x.lvl===l&&kunciT(x.nama)===kunciT(t.fan))||fanBaru[l+'|'+kunciT(t.fan)];
+    if(!f){hariMaks[l]??=Math.max(0,...FN.filter(x=>x.lvl===l).map(x=>x.hari||0));f=fanBaru[l+'|'+kunciT(t.fan)]={id:'f'+idb(),nama:t.fan,lvl:l,cab:[],kelas:[],hari:++hariMaks[l],batas:'',lisan:false,baru:true}}
+    for(const b of cs){const id=per+'-'+f.id+'-'+b+(kl?'-'+kl:'');if(PK.some(p=>p.id===id||(p.fid===f.id&&p.cab===b&&(p.kelas||'')===kl))||rencana.some(r=>r.id===id))continue;rencana.push({id,f,b,kl})}}
+   if(!rencana.length)throw'Semua paket dari tugas ini sudah ada'+(lewat.kelas?' ('+lewat.kelas+' tugas dilewati karena kelasnya belum ada di ekspedisi)':'')+'.';
+   const FB=Object.values(fanBaru);await serentak(FB,f=>{const{id,baru,...d}=f;return coba(()=>db.doc('fan/'+id).set(d))});
+   await serentak(rencana,(r,i)=>{$('ok').textContent=`Membuat ${i+1}/${rencana.length}`;return coba(()=>db.doc('paket/'+r.id).set({per,fid:r.f.id,lvl:r.f.lvl,cab:r.b,kelas:r.kl,fan:r.f.nama,ujian:hariKe(m,r.f.hari||1,g),lisan:!!r.f.lisan,log:[{h:kini(),j:jam(),t:'Paket diambil dari Tugas Koreksi'}]}))});
+   if(!S.mulai)await coba(()=>db.doc('periode/'+per).update({mulai:m}));
+   return rencana.length+' paket dibuat dari tugas'+(FB.length?', '+FB.length+' fan baru ditambahkan':'')+(lewat.kelas||lewat.madrasah?'. Dilewati: '+[lewat.kelas&&lewat.kelas+' tugas (kelas belum ada)',lewat.madrasah&&lewat.madrasah+' tugas (madrasah tidak cocok)'].filter(Boolean).join(', '):'')+'.'}},
  fan:{html:id=>{const f=FN.find(x=>x.id===id)||{lvl:ui.lv||LV[0]?.[0],kelas:ui.kl&&ui.kl!=='-'?[ui.kl]:[]};const dm=dariMateri(id);return`<h3>${id?'Ubah fan':'Tambah fan'}</h3><p class="mut" style="margin:0">${dm?'Nama, tingkat, dan kelas mengikuti Data Materi Labsoma. Ubah di menu Data Materi.':'Berlaku untuk semua tahap ujian.'}</p>`+FT('x-nama','Nama fan atau materi',f.nama)+FS('x-lvl','Tingkat',f.lvl,LV)+ceks('Madrasah','x-cb','')+ceks('Kelas','x-kl','')+FT('x-hari','Diujikan pada hari ke-',f.hari??(Math.max(0,...FN.filter(x=>x.lvl===f.lvl).map(x=>x.hari||0))+1),'inputmode="numeric"')+FT('x-bts','Batas koreksi (hari sejak dibagikan)',f.batas,'inputmode="numeric" placeholder="Kosongkan untuk memakai bawaan: '+batas()+' hari"')+`<div class="f c"><label><input type="checkbox" id="x-lisan" ${f.lisan?'checked':''}>Ujian lisan, tanpa koreksi lembar</label></div>`+(P()?`<div class="f c"><label><input type="checkbox" id="x-pakai" ${P().tutup?'':'checked'}>Buat paketnya juga di ${h(P().nama)} ${h(P().tahun)} H</label></div>`:'')+kaki('Simpan',id&&!dm&&'Hapus fan')},
   siap(id){const f=FN.find(x=>x.id===id);isiK(f?(f.kelas?.length?f.kelas:true):ui.kl&&ui.kl!=='-'?[ui.kl]:true);isiC(awC(f));if(dariMateri(id)){$('x-nama').readOnly=true;$('x-lvl').disabled=true;document.querySelectorAll('#fm [data-k]').forEach(e=>e.disabled=true)}},
   async simpan(id){const f={nama:$('x-nama').value.trim(),lvl:$('x-lvl').value,cab:pilC(),kelas:pilK(),hari:ang('x-hari','Hari ujian')||1,batas:ang('x-bts','Batas koreksi'),lisan:$('x-lisan').checked};if(!f.nama)throw'Nama fan belum diisi.';if(!f.lvl)throw'Tambahkan tingkat dulu.';if(!f.cab.length)throw'Pilih minimal satu madrasah.';if(kls(f.lvl).length&&!f.kelas.length)throw'Pilih minimal satu kelas.';const cc=f.cab;f.cab=semC(f.lvl,cc);f.kelas=semK(f.lvl,f.kelas);if(dariMateri(id)){const o=FN.find(x=>x.id===id);f.nama=o.nama;f.lvl=o.lvl;f.kelas=o.kelas||[]}if(FN.some(x=>x.id!==id&&x.lvl===f.lvl&&tumpang(x.cab,f.cab)&&norm(x.nama)===norm(f.nama)))throw'Fan ini sudah ada di tingkat dan madrasah tersebut.';
@@ -518,7 +539,7 @@ const sar=(id,f)=>$(id).onchange=e=>{const v=e.target.value,l=ui[id];if(v==='=')
 sar('lv',i=>buka('tingkat',i));sar('cb',i=>buka('madrasah',i));$('cb2').onchange=e=>{ui.cb=e.target.value;ingat();gambar()};sar('kl',()=>buka('kelas',ui.lv));$('isi').addEventListener('click',form);
 $('cari').oninput=e=>{ui.q=e.target.value;gambar()};$('urut').onchange=e=>{ui.urut=e.target.value;ingat();gambar()};
 $('fTelat').onclick=()=>{ui.telat=!ui.telat;ui.pos=null;gambar()};$('bPilih').onclick=()=>{mode=!mode;pilih.clear();gambar()};
-$('bTambah').onclick=()=>buka('paket','');$('bFan').onclick=()=>buka('fan','');$('bFanB').onclick=()=>buka('banyak','fan');$('bKor').onclick=()=>buka('korektor',{id:''});$('bKorB').onclick=()=>buka('banyak','korektor');$('bTugas').onclick=()=>{ui.tab='jalan';mode=true;pilih.clear();gambar();$('kTahap').value='tugas'};$('bAtur').onclick=()=>buka('atur');
+$('bTambah').onclick=()=>buka('paket','');$('bLengkapi').onclick=()=>buka('lengkapi','');$('bFan').onclick=()=>buka('fan','');$('bFanB').onclick=()=>buka('banyak','fan');$('bKor').onclick=()=>buka('korektor',{id:''});$('bKorB').onclick=()=>buka('banyak','korektor');$('bTugas').onclick=()=>{ui.tab='jalan';mode=true;pilih.clear();gambar();$('kTahap').value='tugas'};$('bAtur').onclick=()=>buka('atur');
 $('bXls').onclick=excel;$('bWa').onclick=async()=>{try{await navigator.clipboard.writeText(laporan());pesan('Laporan disalin. Tempel di WhatsApp.')}catch{D={kind:'wa'};$('fm').innerHTML=`<h3>Laporan WhatsApp</h3><div class="f"><textarea id="x-wa" rows="14" readonly>${h(laporan())}</textarea></div><div class="akhir"><button type="button" id="btl">Tutup</button></div>`;D=null;$('btl').onclick=()=>$('dlg').close();$('dlg').showModal();$('x-wa').select()}};
 $('kTahap').innerHTML=[...TH,['tugas','Tetapkan korektor']].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 $('kSemua').onclick=()=>{tampil().filter(p=>!p.lisan).forEach(p=>pilih.add(p.id));gambar()};$('kOk').onclick=()=>buka('tahap',{ids:[...pilih],t:$('kTahap').value});
