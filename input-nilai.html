@@ -1711,7 +1711,7 @@
       };
     }
     // ===== URUTAN INPUT =====
-    // Fan biasa: urut NO IMDA. Fan yang ditandai "Fan Umum" (menu Data Fan): urut Kelas lalu Absen.
+    // Fan biasa: urut NO (nomor urut siswa). Fan yang ditandai "Fan Umum" (menu Data Fan): urut Kelas lalu Absen.
     let fanUmumPeta = {};   // { "Data_Tsanawiyah": ["bahasa indonesia", ...] }
     async function muatFanUmum() {
       try { fanUmumPeta = (await panggilAPI("getFanUmumInput", {})) || {}; } catch (e) { fanUmumPeta = fanUmumPeta || {}; }
@@ -1735,10 +1735,10 @@
       const umum = fanUmumAktif(fan);
       return daftar.slice().sort(function (a, b) {
         if (umum) return bandingKelas(a.kelas, b.kelas) || bandingAlami(a.abs, b.abs) || a.rowNum - b.rowNum;   // kelas A absen 1..akhir, lalu kelas B, dst.
-        return bandingAlami(a.no_imda, b.no_imda) || a.rowNum - b.rowNum;                                       // No IMDA
+        return bandingAlami(a.no, b.no) || a.rowNum - b.rowNum;                                                 // NO (nomor urut)
       });
     }
-    function labelUrutan(fan) { return fanUmumAktif(fan) ? " · urut Absen (Fan Umum)" : " · urut No IMDA"; }
+    function labelUrutan(fan) { return fanUmumAktif(fan) ? " · urut Absen (Fan Umum)" : " · urut NO"; }
 
 
     // ===== DATA INDUK SISWA: Unduh, Template & Impor =====
@@ -1753,7 +1753,7 @@
       const daftar = (typeof filteredSiswaData !== "undefined" && filteredSiswaData) ? filteredSiswaData : masterStudentsData;
       if (!daftar.length) { showToast("Tidak ada siswa yang cocok dengan filter.", "error"); return; }
       const kepala = KOLOM_SISWA.concat(activeTahap ? ["TAHAP UJIAN"] : []);
-      const baris = daftar.slice().sort((a, b) => bandingAlami(a.no_imda, b.no_imda) || a.rowNum - b.rowNum)
+      const baris = daftar.slice().sort((a, b) => bandingAlami(a.no, b.no) || a.rowNum - b.rowNum)
         .map(s => [s.no, s.abs, s.id_pps, s.nama, s.domisili, s.kelas, s.no_imda, s.ruang_imda].concat(activeTahap ? [activeTahap] : []));
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.aoa_to_sheet([kepala].concat(baris));
@@ -2618,8 +2618,8 @@ loadInitialData();
       const daftar = dataFanTersimpan.map(function(item, index) { return {item:item,index:index}; }).filter(function(entry) { const item=entry.item; return !cari || [item.tingkat,item.fan].some(function(v) { return String(v || "").toLocaleLowerCase("id").includes(cari); }); });
       if (!daftar.length) { body.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">' + (dataFanTersimpan.length ? 'Tidak ada fan yang cocok.' : 'Belum ada daftar fan.') + '</td></tr>'; return; }
       body.innerHTML = daftar.map(function(entry,index) { const item=entry.item; return '<tr class="border-b border-slate-100 hover:bg-slate-50/70"><td class="p-3 font-bold text-slate-400">'+(index+1)+'</td><td class="p-3 font-semibold">'+escapeDataFan(item.tingkat)+'</td><td class="p-3 font-bold text-emerald-700">'+escapeDataFan(item.fan)+'</td><td class="p-3">'+(userRole === "ADMIN"
-          ? '<button type="button" onclick="ubahFanUmum('+entry.index+')" title="Klik untuk mengganti urutan input fan ini" class="rounded-md border px-2.5 py-1.5 font-bold '+(item.umum ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 bg-slate-50 text-slate-600')+'">'+(item.umum ? 'Fan Umum · Absen' : 'Biasa · No IMDA')+'</button>'
-          : '<span class="font-semibold '+(item.umum ? 'text-amber-700' : 'text-slate-500')+'">'+(item.umum ? 'Fan Umum · Absen' : 'Biasa · No IMDA')+'</span>')+'</td><td class="p-3"><div class="flex justify-end gap-2"><button type="button" onclick="editDataFan('+entry.index+')" class="rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1.5 font-bold text-sky-700 hover:bg-sky-100">Edit</button><button type="button" onclick="hapusDataFan('+entry.index+')" class="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 hover:bg-rose-100">Hapus</button></div></td></tr>'; }).join("");
+          ? '<button type="button" onclick="ubahFanUmum('+entry.index+')" title="Klik untuk mengganti urutan input fan ini" class="rounded-md border px-2.5 py-1.5 font-bold '+(item.umum ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 bg-slate-50 text-slate-600')+'">'+(item.umum ? 'Fan Umum · Absen' : 'Biasa · NO')+'</button>'
+          : '<span class="font-semibold '+(item.umum ? 'text-amber-700' : 'text-slate-500')+'">'+(item.umum ? 'Fan Umum · Absen' : 'Biasa · NO')+'</span>')+'</td><td class="p-3"><div class="flex justify-end gap-2"><button type="button" onclick="editDataFan('+entry.index+')" class="rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1.5 font-bold text-sky-700 hover:bg-sky-100">Edit</button><button type="button" onclick="hapusDataFan('+entry.index+')" class="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 hover:bg-rose-100">Hapus</button></div></td></tr>'; }).join("");
     }
     let dataFanDialogMode="", dataFanDialogIndex=-1;
     function bukaDialogDataFan(mode,index) {
