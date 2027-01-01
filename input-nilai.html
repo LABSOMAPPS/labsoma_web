@@ -2498,6 +2498,9 @@ loadInitialData();
     // ===== ATURAN NILAI: angka wajib 2 digit (00-99) atau 100; huruf A, I, S, ? tetap boleh =====
     // manual  : 1 digit ditolak (8 harus diketik 08)
     // otomatis: hasil kalkulator dilengkapi sendiri menjadi 2 digit (8 -> 08)
+    // Teks (nama siswa/guru, nama fan seperti "Imla'") aman ditaruh sebagai argumen di onclick/onchange.
+    // Tanpa ini, tanda petik di nama membuat tombol/pilihan tidak bekerja.
+    function jsArg(v) { return JSON.stringify(String(v == null ? "" : v)).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
     const PESAN_NILAI_2DIGIT = "Nilai harus 2 digit, misalnya 08 (bukan 8). Ketik 00-100 atau A, I, S, ?";
     function duaDigit(n) {
       const t = String(n);
@@ -3036,9 +3039,9 @@ userRole = "SONIK";
           <td class="p-3 text-center align-middle"><div class="text-[10px] bg-white border border-slate-100 p-1.5 rounded-lg inline-block shadow-sm">${scheduleDisplay}</div></td>
           <td class="p-3 text-right align-middle">
             <div class="flex items-center justify-end gap-1.5 flex-wrap">
-              <button onclick="openScheduleModal(${t.rowNum}, '${t.nama}', '${t.tglMulai}', '${t.tglSelesai}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold px-3 py-1.5 rounded text-[10px] transition-all active:scale-95 border border-emerald-200"> Atur Jadwal</button>
+              <button onclick="openScheduleModal(${t.rowNum}, ${jsArg(t.nama)}, ${jsArg(t.tglMulai)}, ${jsArg(t.tglSelesai)})" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold px-3 py-1.5 rounded text-[10px] transition-all active:scale-95 border border-emerald-200"> Atur Jadwal</button>
               <button onclick='openFormGuruModal("edit", ${dataJson})' class="bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold px-3 py-1.5 rounded text-[10px] transition-all active:scale-95">EDIT</button>
-              <button onclick="confirmDeleteGuru(${t.rowNum}, '${t.nama}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-3 py-1.5 rounded text-[10px] transition-all active:scale-95">HAPUS</button>
+              <button onclick="confirmDeleteGuru(${t.rowNum}, ${jsArg(t.nama)})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-3 py-1.5 rounded text-[10px] transition-all active:scale-95">HAPUS</button>
             </div>
           </td>`;
         if(tbodyGuru) tbodyGuru.appendChild(trGuru);
@@ -3054,7 +3057,7 @@ userRole = "SONIK";
               <div class="flex justify-between items-center gap-2 mb-1">
                 <span>${duty.subject} (Kls ${duty.className})</span>
                 <span class="px-1 rounded-sm font-black ${dProgress === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-700'}">${dProgress}%</span>
-                <button onclick="removeDuty(${t.rowNum}, ${duty.originalIndex}, '${t.nama}', '${duty.subject}', '${duty.className}')" class="text-rose-500 hover:text-rose-700 font-bold px-0.5 rounded text-xs leading-none" title="Hapus Tugas">&times;</button>
+                <button onclick="removeDuty(${t.rowNum}, ${duty.originalIndex}, ${jsArg(t.nama)}, ${jsArg(duty.subject)}, ${jsArg(duty.className)})" class="text-rose-500 hover:text-rose-700 font-bold px-0.5 rounded text-xs leading-none" title="Hapus Tugas">&times;</button>
               </div>
               <span class="text-[8px] text-slate-400 font-bold uppercase tracking-widest leading-none">${duty.tingkatan}</span>
             </div>`;
@@ -3070,7 +3073,7 @@ userRole = "SONIK";
             <td class="p-3 align-middle max-w-sm break-words">${tasksHTML || '<span class="text-slate-400 italic text-[10px]">Belum memiliki tugas di tingkatan ini.</span>'}</td>
             <td class="p-3 text-center align-middle"><div class="text-[11px] font-black ${tProgress === 100 ? 'text-emerald-600' : 'text-slate-700'}">${tProgress}%</div><div class="text-[9px] text-slate-400 font-bold">${t.detailProgress}</div></td>
             <td class="p-3 text-right align-middle">
-              <button onclick="openDutyModal(${t.rowNum}, '${t.nama}')" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold px-3 py-1.5 rounded-lg text-[10px] transition-all active:scale-95 shadow-sm whitespace-nowrap border border-sky-200">+ Tambah Tugas</button>
+              <button onclick="openDutyModal(${t.rowNum}, ${jsArg(t.nama)})" class="bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold px-3 py-1.5 rounded-lg text-[10px] transition-all active:scale-95 shadow-sm whitespace-nowrap border border-sky-200">+ Tambah Tugas</button>
             </td>
           `;
           if(tbodyTugas) tbodyTugas.appendChild(trTugas);
@@ -3450,7 +3453,7 @@ userRole = "SONIK";
           badgeClass = "bg-pink-100 text-pink-800 border-pink-300 font-black tracking-wider";
         }
 
-        const masterIdx = masterStudentsData.findIndex(ms => ms.id_pps === s.id_pps);
+        const masterIdx = masterStudentsData.indexOf(s);
 
         tr.innerHTML = `
           <td class="p-3 text-center align-middle font-bold text-slate-400 border-l-4 border-l-transparent group-hover:border-l-teal-500">${s.no}</td>
@@ -3464,7 +3467,7 @@ userRole = "SONIK";
             <div class="text-[10px] text-slate-400 font-medium">ID: ${s.id_pps || '-'} <span class="text-slate-300 mx-1.5">|</span> No imda.${s.no_imda}</div>
           </td>
           <td class="p-3 text-center align-middle">
-            <select onchange="saveKeteranganAlpa(${masterIdx}, '${subj}', this)" onclick="event.stopPropagation()" class="w-full bg-white border border-slate-300 text-slate-600 text-[11px] font-bold rounded p-1.5 outline-none focus:border-indigo-500 cursor-pointer shadow-sm">
+            <select onchange="saveKeteranganAlpa(${masterIdx}, ${jsArg(subj)}, this)" onclick="event.stopPropagation()" class="w-full bg-white border border-slate-300 text-slate-600 text-[11px] font-bold rounded p-1.5 outline-none focus:border-indigo-500 cursor-pointer shadow-sm">
                <option value="" disabled ${(!valStr || valStr === "0") ? 'selected' : ''}>Pilih...</option>
                <option value="A" ${valStr === "A" ? 'selected' : ''}>A alpa</option>
                <option value="I" ${valStr === "I" ? 'selected' : ''}>I izin</option>
@@ -3797,7 +3800,7 @@ async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
           <td class="p-2.5 text-center">
             <div class="flex items-center justify-center gap-1.5">
               <button onclick='openFormSiswaModal("edit", ${dataJson})' class="bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold px-2 py-1 rounded text-[10px] transition-all">EDIT</button></br>
-              <button onclick="confirmDeleteSiswa(${s.rowNum}, '${s.nama}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-2 py-1 rounded text-[10px] transition-all">HAPUS</button>
+              <button onclick="confirmDeleteSiswa(${s.rowNum}, ${jsArg(s.nama)})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-2 py-1 rounded text-[10px] transition-all">HAPUS</button>
             </div>
           </td>
         `;
@@ -3996,7 +3999,7 @@ async function saveInlineAlpaScore(rowNum, masterIdx, subjectName) {
           </td>
           
           <td class="p-1.5 md:p-2.5 text-center align-middle">
-            <button onclick="saveKomplenScore(${masterIdx}, '${safeSubj}')" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-2 py-1.5 md:px-2.5 md:py-2 rounded-lg text-[9px] md:text-[10px] transition-all active:scale-95 shadow-sm w-full leading-tight">
+            <button onclick="saveKomplenScore(${masterIdx}, ${jsArg(subj)})" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-2 py-1.5 md:px-2.5 md:py-2 rounded-lg text-[9px] md:text-[10px] transition-all active:scale-95 shadow-sm w-full leading-tight">
               SIMPAN
             </button>
           </td>
